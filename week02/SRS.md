@@ -1,118 +1,109 @@
-# Software Requirements Specification — *project title*
-
-<!--
-WHAT THIS DOCUMENT IS
-The requirements of your product, written so that someone else could build it, and so
-that you can test it in Week 9. PROPOSAL.md says why and what, in a few paragraphs; this
-says exactly what the system must do. A page or two — not thirty.
-
-RULES
-- Keep the headings. Write under them.
-- Requirement ids are the ones in requirements.json: REQ-001, REQ-002 … Every id there
-  appears here, and nothing appears here that is not there. Ids never change after this
-  week; design, tests and the traceability matrix all point at them.
-- The examples in the comments describe one invented project, "StudyRoom" (booking a
-  library study room). They show the level of detail wanted; write about your project.
-  Comments are invisible on GitHub and not counted by the checker.
--->
+# Software Requirements Specification — SportSync
 
 ## 1. Purpose and scope
-
-<!--
-WHAT: two or three sentences — what the system is for, who uses it, and what is outside
-it. Copy the "does NOT do" sentence from PROPOSAL.md §4; scope is where it belongs.
-EXAMPLE: "StudyRoom lets Atlas University students book the library's twelve study rooms
-and lets the librarian manage the bookings. It covers study rooms only; computers, group
-spaces, payments and the library catalogue are out of scope."
--->
+SportSync; futbol, basketbol, koşu, yüzme ve triatlon sporcuları için branş bazlı antrenman ajandası sunan ve yerel spor buluşmaları organize eden mobil ve web platformudur. Sporcular mobil uygulamadan günlük antrenmanlarını takip eder, çevrelerindeki maç/koşu etkinliklerine katılır; organizatörler web veya mobilden etkinlik açıp katılım yoklaması yapar. Katılım taahhütlerine uyum ise IMDb benzeri bir "Güvenilirlik Puanı" ile izlenerek mazeretsiz gelmeyen profiller sistemde filtrelenir. SportSync bilinçli olarak halı saha/salon kiralama ödemesi almaz, canlı akıllı saat telemetrisi (anlık nabız, kadans, GPS harita çizimi) işlemez ve tıbbi diyetisyenlik tavsiyesi vermez.
 
 ## 2. Actors
-
-<!--
-WHAT: every kind of person and every outside system that interacts with yours, one line
-each: who they are and what they want from the system. Include the e-mail/OTP service
-that sends login codes, any third-party API, and the app store.
-EXAMPLE:
-- Student — finds a free room, books it, checks in.
-- Librarian — sees the day's bookings, blocks a room for cleaning or an event.
-- E-mail service — delivers the login code.
-- App store — distributes the mobile app.
--->
+* **Sporcu** — Mobil uygulamadan branş seçip antrenman ajandasını takip eden, spor buluşması arayan ve katılan kullanıcı.
+* **Organizatör** — Web veya mobilden yeni spor buluşması oluşturan, davet gönderen ve etkinlik bitiminde katılım yoklamasını alan kullanıcı.
+* **E-posta Servisi** — Şifresiz giriş sürecinde kullanıcıya 6 haneli tek kullanımlık doğrulama kodunu (OTP) ileten harici SMTP servisi.
+* **Google Play Store** — Sporcuların mobil istemciyi indireceği halka açık mağaza.
 
 ## 3. Use cases
 
-<!--
-WHAT: at least three use cases. A use case is one thing an actor achieves, from start to
-finish — "book a room", not "press the button". Write each one in this shape:
+### UC1 — E-posta OTP ile Giriş Yapma
+* **Actor:** Sporcu / Organizatör. **Requirements:** REQ-001, REQ-008.
+* **Main flow:**
+  1. Kullanıcı arayüzde e-posta adresini girer ve "Giriş Kodu Gönder" butonuna tıklar.
+  2. Sistem e-posta servisi üzerinden 6 haneli tek kullanımlık kod (OTP) iletir.
+  3. Kullanıcı 5 dakika içinde gelen kodu arayüze girer.
+  4. Sunucu kodu doğrular, JWT oturum anahtarını oluşturur ve kullanıcıyı ana sayfaya yönlendirir.
+* **What can go wrong:** Kod 3 kez hatalı girilirse veya 5 dakikalık geçerlilik süresi dolarsa kod iptal edilir ve sistem 15 dakika yeni istekleri kilitler.
 
-  UC1 — Book a room
-  Actor: Student.  Requirements: REQ-002, REQ-003.
-  Main flow: 1. The student opens the app, already logged in (UC0).
-             2. The app shows today's rooms as free or busy, by hour.
-             3. The student picks a free slot of up to two hours and confirms.
-             4. The server stores the booking; the slot shows as busy for everyone.
-  What can go wrong: the slot was taken a second earlier — the app says so and shows
-             the next free slot; the student already has a booking at that time — refused.
+### UC2 — Branş Seçimi ve Günlük Antrenman Ajandası Takibi
+* **Actor:** Sporcu. **Requirements:** REQ-002, REQ-006.
+* **Main flow:**
+  1. Sporcu mobil uygulamadan ilgilendiği spor dalını (ör. Koşu, Yüzme, Futbol) seçer.
+  2. Sistem o branşa ait haftalık ve günlük antrenman ajandasını ekrana getirir.
+  3. Sporcu bugünün antrenmanını yaptığında "Tamamlandı" seçeneğine basar.
+  4. Durum sunucuda güncellenir ve kullanıcının haftalık gelişim yüzdesi 2 saniye içinde artırılır.
+* **What can go wrong:** Cihazda geçici internet kesintisi olursa tamamlanma durumu yerel belleğe yazılır, ilk bağlantıda sunucuya senkronize edilir.
 
-Then ONE use case diagram in Mermaid, directly under this comment: the actors outside,
-the use cases as rounded nodes UC([…]) inside a box that is your system. The checker counts
-the ([…]) nodes: at least three. The block below is an example: replace every line of it
-and delete the EXAMPLE line, or the checker treats it as missing.
--->
+### UC3 — Spor Buluşması Oluşturma ve Davet Etme
+* **Actor:** Organizatör. **Requirements:** REQ-003.
+* **Main flow:**
+  1. Organizatör arayüzde "Yeni Etkinlik" formunu açar.
+  2. Branş, tarih, saat, konum ve hedef yaş aralığını belirler.
+  3. "Etkinliği Yayınla" butonuna tıklar.
+  4. Sunucu etkinliği kaydeder; etkinlik yerel harita ve liste ekranında diğer sporcuların katılımına açılır.
+* **What can go wrong:** Konum veya tarih/saat alanı boş bırakıldığında form kaydedilmez ve eksik alanların altında uyarı görüntülenir.
+
+### UC4 — Katılım Yoklaması Alma ve Güvenilirlik Puanı Güncelleme
+* **Actor:** Organizatör. **Requirements:** REQ-004, REQ-005.
+* **Main flow:**
+  1. Organizatör tamamlanan etkinliğin detayından "Yoklama Al" ekranını açar.
+  2. Buluşmaya gelen ve mazeretsiz gelmeyen katılımcıları işaretler.
+  3. "Yoklamayı Onayla" butonuna basar.
+  4. Sunucu yoklamayı kaydeder ve mazeretsiz gelmeyen katılımcıların güvenilirlik puanından 1 puan düşerek profillerine yansıtır.
+* **What can go wrong:** Katılımcı etkinlik saatinden en az 2 saat önce sistem üzerinden mazeret bildirip çekilmişse puan düşüşü uygulanmaz.
 
 ```mermaid
-%% EXAMPLE — replace this whole block with your own diagram
 flowchart LR
-  ST[Student]
-  LI[Librarian]
-  subgraph SYS[StudyRoom]
-    UC0([Log in with e-mail code])
-    UC1([Book a room])
-    UC2([Check in])
-    UC3([Block a room])
-  end
-  ST --- UC0
-  ST --- UC1
-  ST --- UC2
-  LI --- UC0
-  LI --- UC3
-  UC0 --- EM[E-mail service]
+    O[Organizatör]
+    S[Sporcu]
+    subgraph SYS[SportSync Platformu]
+        UC1([UC1: E-posta OTP ile Giriş Yapma])
+        UC2([UC2: Branş Seçimi ve Ajanda Takibi])
+        UC3([UC3: Spor Buluşması Oluşturma])
+        UC4([UC4: Yoklama Alma ve Puan Güncelleme])
+    end
+    O --- UC1
+    O --- UC3
+    O --- UC4
+    S --- UC1
+    S --- UC2
+    S --- UC3
+    UC1 --- EM[E-posta Servisi]
 ```
-
 ## 4. Functional requirements
+REQ-001 — Kullanıcı sisteme e-posta adresine gönderilen 6 haneli tek kullanımlık doğrulama kodu (OTP) ile şifresiz giriş yapar. — must — UC1
 
-<!--
-WHAT: what the system does. One line per requirement, the same as in requirements.json:
-id — description — priority — the use case it belongs to. Then its acceptance criterion
-on the next line: the test that proves it is met.
-EXAMPLE:
-- REQ-002 — A student books a free slot of 30 to 120 minutes in a room. — must — UC1
-  Acceptance: a booking for a free slot is saved and shown as busy on every client; a
-  booking longer than 120 minutes or for a busy slot is refused with a message.
-At least five.
--->
+Acceptance: Kullanıcıya iletilen kod 5 dakika içinde girildiğinde oturum açılır; 3 hatalı denemede sistem 15 dakika kilitlenir.
+
+REQ-002 — Sporcu ilgilendiği spor branşını seçerek gün gün antrenman planını ve ajandasını görüntüler, tamamlanan günleri işaretler. — must — UC2
+
+Acceptance: Branş seçildiğinde antrenman takvimi listelenir; tamamlandı butonuna basıldığında durum 2 saniyede güncellenir.
+
+REQ-003 — Organizatör branş, tarih, saat, konum ve yaş aralığı belirterek yeni bir spor buluşması etkinliği oluşturur. — must — UC3
+
+Acceptance: Tüm zorunlu alanlar doldurulup yayınlandığında etkinlik arama listesinde anında görünür hale gelir.
+
+REQ-004 — Organizatör buluşma sonrasında katılımcıların yoklamasını alarak mazeretsiz gelmeyen kişileri sisteme işler. — should — UC4
+
+Acceptance: Yoklama ekranında mazeretsiz gelmeyenler seçilip onaylandığında yoklama veritabanına zaman damgasıyla kaydedilir.
+
+REQ-005 — Sistem, etkinliğe mazeretsiz katılmayan kullanıcının güvenilirlik puanını düşürür ve profilinde gösterir. — should — UC4
+
+Acceptance: Yoklama onaylandığı anda gelmeyen kullanıcının güven puanı 1 puan düşürülür ve profil sayfasında anında güncellenir.
 
 ## 5. Non-functional requirements
+REQ-006 — Mobil uygulama, en az 360x640 piksel çözünürlüğe sahip telefon ekranlarında yatay kaydırma gerektirmeden dikey eksende tam uyumlu çalışır. — must — UC2
 
-<!--
-WHAT: how well the system does it — speed, capacity, security, privacy, language,
-availability, cost. Each with a number or a yes/no test, never an adjective alone.
-"Fast" is not a requirement; "the free/busy screen loads in under two seconds on 4G" is.
-One is fixed for everyone: every screen is usable on a phone about 390 px wide without
-horizontal scrolling. Keep it.
-EXAMPLE:
-- REQ-008 — A booking made on one client is visible on every other client within five
-  seconds. — must
-  Acceptance: book on the phone, watch the web page; measured ten times, all under five seconds.
-At least three.
--->
+Acceptance: Mobil test cihazlarında arayüz bileşenleri taşma yapmaz, ajanda ve form butonları dokunmatik kontrollerle rahatça kullanılır.
+
+REQ-007 — Sunucu REST API uç noktaları, eşzamanlı 50 etkinlik sorgusu altında ortalama 500 milisaniyenin altında yanıt verir. — should
+
+Acceptance: Yapılan 50 eşzamanlı konum ve branş filtreleme testinde p95 yanıt süresi 500 ms sınırını aşmaz ve %0 hata oranı elde edilir.
+
+REQ-008 — Kullanıcı OTP kodları ve oturum anahtarları (JWT) veritabanında düz metin tutulmaz, SHA-256 tabanlı güvenli algoritmalarla korunur. — must — UC1
+
+Acceptance: Veritabanı ve ağ trafiği incelendiğinde oturum belirteçleri ve OTP kodları düz metin olarak izlenemez.
 
 ## 6. Constraints and assumptions
+Mobil uygulama Google Play Store üzerinden Android platformu için yayınlanacaktır (hedef Android 10+).
 
-<!--
-WHAT: what you take as given and cannot change — the store you will publish on, the
-devices you own, the hosting you can afford, the model sizes your laptop can run, the
-term calendar, rules of the organisation (the library's opening hours, say).
-EXAMPLE: "Published on Google Play only; I own an Android phone and no Mac. Free hosting
-tier (the server may sleep after 15 minutes idle). The library is open 08:30–22:00."
--->
+Web istemcisi modern masaüstü tarayıcılarda (Chrome, Edge, Firefox) çalışacak şekilde geliştirilir.
+
+Sunucu katmanı Python FastAPI altyapısıyla çalışır; veri tabanı olarak PostgreSQL kullanılır.
+
+Kullanıcıların aktif internet bağlantısı ve geçerli bir e-posta adresine sahip olduğu varsayılır.

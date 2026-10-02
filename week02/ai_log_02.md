@@ -1,63 +1,32 @@
 # Week 2 — AI log
 
-> **Worth 2 points, and a person reads it.** Not graded on how much or how little you
-> used AI — on whether you noticed something. The Evidence block is not optional: a
-> claim with nothing pasted under it earns nothing.
->
-> Delete these quoted instructions before you commit.
+### What I used AI for
+PROPOSAL.md belgemin §3 (Problem) ve §4 (Çözüm) bölümlerini alarak iki farklı yapay zekâ asistanına (ChatGPT ve Claude) aynı istemi (prompt) verdim: "Aşağıdaki problem ve çözüm açıklamasına dayanarak projem (SportSync) için 5 işlevsel, 3 işlevsel olmayan toplam 8 yazılım gereksinimi üret. Her birine must/should/could önceliği ve somut bir kabul ölçütü (acceptance criterion) ekle."
 
-<!--
-THIS WEEK'S TASK
-1. Take your PROPOSAL.md §1–§4 as they stand.
-2. Give two different assistants (Claude, ChatGPT, Gemini, Copilot … any two) the SAME
-   prompt, for example:
-     "Here is the problem and solution of my app: <paste §3 and §4>. Write eight
-      software requirements for it — five functional, three non-functional — each with
-      a priority (must/should/could) and an acceptance criterion."
-3. Compare the two answers with each other and with your own §4.
-4. Find ONE requirement that is wrong for YOUR product and write it up below.
+### What it got right
+Her iki asistan da mobil arayüzün ekran boyutlarına uyumlu olması (REQ-006), e-posta OTP ile güvenli giriş yapılması (REQ-001) ve sporcuların branş seçerek gün gün antrenman ajandasını takip etmesi (REQ-002) kısımlarını doğru kurguladı. Antrenmanların tamamlandı olarak işaretlenmesi mantığını koruyarak gereksinim listeme dahil ettim.
 
-WHAT "WRONG" LOOKS LIKE — typical errors worth reporting:
-- a feature you never mentioned and do not want ("users can pay by credit card");
-- a requirement that contradicts your §4 "does NOT do" sentence;
-- data you do not have ("integrates with the university student system");
-- a non-functional requirement with no number ("the system shall be fast and secure");
-- everything marked "must";
-- an acceptance criterion nobody could test ("users are satisfied").
+### What it got wrong, or what I had to correct
+ChatGPT, halı saha ve spor salonu kiralama süreçleri için sistemin uygulama içi kredi kartı/Stripe ödeme altyapısı barındırması gerektiğini ve tüm gereksinimleri "must" olarak işaretlediğini belirtti. Claude ise koşu ve yüzme antrenmanları sırasında Apple Watch/Garmin akıllı saatlerinden Bluetooth üzerinden canlı nabız ve GPS telemetrisi çekilmesini zorunlu kıldı.
 
-WEAK:   "ChatGPT was helpful and gave me good requirements. Some were not relevant."
-STRONG: "Both assistants added 'the student can pay a deposit to hold a room'. StudyRoom
-         takes no payments — §4 says so. Gemini also marked all eight requirements 'must'.
-         I removed the deposit, kept Claude's check-in timeout as REQ-004 with my own
-         acceptance test, and re-prioritised: three musts, three shoulds, two coulds."
--->
+Bu durum teklifimin §4 (Neyi Yapmadığı) ve §6 bölümleriyle doğrudan çelişmektedir:
+* Teklifimin §4 sınırlarında SportSync'in bir ticari ödeme/rezervasyon aracı olmadığı açıkça belirtilmiştir; nakit veya kart akışı yönetilmeyecektir.
+* 10 haftalık dönem projesinde akıllı saat donanım sensör entegrasyonu (canlı nabız, GPS telemetrisi) projenin kapsamını gereksiz yere şişirmekte ve donanım bağımlılığı yaratmaktadır.
+* Projenin asıl çekirdek değeri olan "etkinliğe gelmeyenlerin güvenilirlik puanının düşürülmesi" mantığı atlanmıştı; bu nedenle modellerin önerdiği ödeme ve sensör gereksinimleri elenerek yerine yoklama alma (REQ-004) ve güvenilirlik puanı düşüşü (REQ-005) eklendi.
 
-**What I used AI for**
+### Evidence — the actual exchange
+```text
+Kullanıcı İstemi:
+"SportSync uygulamasının problem ve çözüm özeti şudur: Amatör sporcular seviyesine uygun partner ve eksik oyuncu bulamıyor, en büyük sorun mazeretsiz etkinliğe katılmama durumudur. Branş bazlı ajanda ve güvenilirlik puanı vardır. Ödeme ve canlı saat telemetrisi yoktur. Öncelikleri ve kabul kriterleriyle 8 gereksinim yaz."
 
-<!-- Which two assistants, and the prompt you gave both. -->
-
-**What it got right**
-
-<!-- Which of its requirements you kept, and why they were right for your product. -->
-
-**What it got wrong, or what I had to correct**
-
-<!-- The one wrong requirement: what it said, and why it is wrong for YOUR product —
-point at the section of your proposal it contradicts. -->
-
-**Evidence — the actual exchange**
-
-```
-<!-- Paste the prompt you sent and the answer you got back. Trim it to the ten or
-     fifteen lines that show the error. Keep the wording exactly as it was. -->
+ChatGPT Çıktısı:
+- REQ-004: Kullanıcılar uygulama içerisinden Stripe altyapısıyla halı saha veya tesis kiralama bedelini online ödemelidir. Öncelik: must.
+- REQ-005: Koşu esnasında akıllı saat sensörlerinden gelen anlık nabız, kadans ve GPS verileri canlı grafiğe dökülmelidir. Öncelik: must.
+Kabul Ölçütü: "Kullanıcı kart bilgilerini girer, ödeme onaylanır; koşu başladığında Apple Watch verileri harita üzerinde anlık çizilir."
 ```
 
-**How I noticed**
+### How I noticed
+PROPOSAL.md dosyamın §4 (Scope Boundaries / Neyi Yapmadığı) kısımları ile asistanların çıktısını karşılaştırdığımda fark ettim. Modelin önerdiği gereksinimler uygulansaydı, sistem bir spor topluluk ajandası olmaktan çıkıp finansal ödeme aracı ve karmaşık donanım sürücüsü gerektiren bir yapıya dönüşecekti. Bu durum projenin teslim edilebilirliğini imkânsız kılacaktı.
 
-<!-- Compared with §4? Compared the two assistants? Tried to write an acceptance test
-and could not? Say which. -->
-
-**What I learned this week**
-
-<!-- One or two sentences: what you will do differently next time you ask an AI for
-requirements or a design. -->
+### What I learned this week
+Yapay zekâ modelleri spor ve fitness denildiğinde genel geçer ticari kalıpları (online ödeme entegrasyonları, akıllı saat sensör takibi gibi) projenin sınırlarını dikkate almadan otoriter bir şekilde önerebilmektedir. Bir sonraki aşamada modele istem verirken nelerin kapsam dışı olduğunu ve projenin spesifik iş mantığını (güvenilirlik puanı ve yoklama mekanizması) baştan kural olarak dayatmam gerektiğini öğrendim.
