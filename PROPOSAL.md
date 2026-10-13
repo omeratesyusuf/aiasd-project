@@ -22,7 +22,7 @@ Amatör sporcular ve takım sporu yapanlar, seviye ve yaşlarına uygun spor par
 Kullanıcı e-posta OTP ile giriş yapar; koşu, yüzme veya futbol gibi branşını seçerek gün gün gelişim ajandasına erişir. Sporcular konum, branş ve yaş filtresiyle etkinlik oluşturup spor arkadaşı davet edebilir. Etkinlik bitiminde kaptan yoklama yapar; etkinliğe mazeretsiz gelmeyenlerin IMDb benzeri "Güvenilirlik Puanı" düşürülür, sözünde duranlarınki artar. Düşük puanlılar güven vermediği için topluluk tarafından elenir. SportSync bilinçli olarak halı saha/salon kiralama ödemesi almaz, canlı akıllı saat telemetrisi (anlık nabız, kadans) işlemez ve tıbbi diyetisyenlik tavsiyesi vermez.
 
 ### 5. How it works (about 600 characters + one diagram)
-Kullanıcılar e-postalarına gelen tek kullanımlık kod (OTP) ile şifresiz oturum açar. Sporcular mobil uygulamadan branş seçip antrenman ajandasını tamamlar veya harita/liste üzerinden yerel spor buluşmalarına katılım talebi gönderir. Organizatörler web veya mobilden etkinlik detaylarını (branş, konum, yaş aralığı) yönetir ve maç sonrası katılım yoklamasını işler. Python FastAPI sunucusu iş mantığını ve puanlama algoritmasını yönetir; kullanıcı profilleri, ajanda takvimleri, etkinlikler ve güven puanları ilişkisel PostgreSQL veritabanında saklanır.
+Kullanıcılar e-postalarına gelen tek kullanımlık kod (OTP) ile şifresiz oturum açar. Sporcular mobil uygulamadan branş seçip antrenman ajandasını tamamlar veya harita/liste üzerinden yerel spor buluşmalarına katılım talebi gönderir. Organizatörler web veya mobilden etkinlik detaylarını (branş, konum, yaş aralığı) yönetir ve maç sonrası katılım yoklamasını işler. Python FastAPI sunucusu iş mantığını ve puanlama algoritmasını yönetir; kullanıcı profilleri, ajanda takvimleri, etkinlikler ve güven puanları ilişkisel PostgreSQL veritabanında saklanır.The system consists of three parts: a mobile application, a web interface, and a server API.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
     SYS -->|tek kullanımlık giriş kodu iletir| MAIL[E-posta / SMTP Servisi]
     SYS -.->|mobil uygulama yayınlanır| STORE[Google Play Store]
 ```
-## 6. Technologies (about 300 characters)
+### 6. Technologies (about 300 characters)
 Mobil: Flutter (Dart) — Android 10+ hedefli sporcu arayüzü ve ajanda
 
 Web: React / Next.js — Organizatör ve profil yönetim paneli
@@ -41,7 +41,7 @@ Veri Tabanı: PostgreSQL — Kullanıcı, etkinlik, ajanda ve puan geçmişi sak
 
 Dış Servis: SMTP E-posta Servisi — Giriş doğrulaması için OTP iletimi
 
-## 7. Success criteria (about 400 characters)
+### 7. Success criteria (about 400 characters)
 1 kullanıcı, e-posta OTP kodunu talep ettikten sonra en geç 60 saniye içinde sisteme başarıyla giriş yapabilmelidir.
 
 1 organizatör; branş, konum ve tarih belirterek 90 saniyeden kısa sürede yeni bir spor buluşması oluşturabilmelidir.

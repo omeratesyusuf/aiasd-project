@@ -2,11 +2,11 @@
   {
     "student_id": "240501019",
     "role": "stakeholder",
-    "statement": "Halı saha veya koşu buluşmalarında mazeretsiz gelmeyenlerin güvenilirlik puanının düşürülmesinin çok caydırıcı olacağını, ancak acil durumlar için etkinlikten 2 saat öncesine kadar cezasız iptal hakkı olması gerektiğini belirtti."
+    "what": "Bu ogrenci SportSync uygulamasinin guvenilirlik sistemi hakkinda geri bildirim verdi. Etkinlige mazeretsiz gelmeyenlerin puaninin dusurulmesini ve iki saat oncesine kadar cezasiz iptal hakki verilmesini onerdi."
   },
   {
     "student_id": "240501023",
     "role": "stakeholder",
-    "statement": "Triatlon veya yüzme gibi branşlarda sporcuların antrenman seviyelerinin çok farklı olabileceğini, bu nedenle etkinlik oluştururken başlangıç/orta/ileri seviye filtresi eklenmesinin faydalı olacağını söyledi."
+    "what": "Bu ogrenci SportSync uygulamasinda sporcu seviyeleri hakkinda geri bildirim verdi. Triatlon ve yuzme etkinliklerinde baslangic, orta ve ileri seviye filtresi eklenmesini onerdi."
   }
 ]
