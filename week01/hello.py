@@ -19,10 +19,20 @@ import sys
 def main() -> None:
     print("Python " + sys.version.split()[0])
 
-    # TODO: read a name with input()
-    # TODO: build a list of something — greetings, courses, languages, your choice
-    # TODO: loop over the list and print each item with an f-string that
-    #       includes the name you read
+    
+# SportSync - Week 1 Python Practice
+
+sports = ["Koşu", "Yüzme", "Futbol", "Basketbol", "Triatlon"]
+
+name = input("Adınız nedir? ")
+
+print(f"Merhaba {name}! SportSync'e hoş geldiniz.")
+
+print("Spor branşları:")
+
+for sport in sports:
+    print(f"- {sport}")
+
 
 
 if __name__ == "__main__":
