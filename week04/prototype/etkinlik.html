@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportSync - Etkinlik Oluştur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- serves: REQ-003, REQ-006 -->
+
+    <main class="phone">
+        <h1>SportSync</h1>
+        <h2>Etkinlik Oluştur</h2>
+
+        <p>Yeni bir spor etkinliği oluşturabilirsin.</p>
+
+        <form action="etkinlik-sonuc.html">
+
+            <label for="spor">Spor seç:</label>
+            <select id="spor" name="spor" required>
+                <option value="">Spor seçiniz</option>
+                <option>Futbol</option>
+                <option>Basketbol</option>
+                <option>Koşu</option>
+                <option>Yüzme</option>
+                <option>Triatlon</option>
+            </select>
+
+            <p><label for="tarih">Tarih:</label></p>
+            <input type="date" id="tarih" name="tarih" required>
+
+            <p><label for="saat">Saat:</label></p>
+            <input type="time" id="saat" name="saat" required>
+
+            <p><label for="konum">Konum:</label></p>
+            <input type="text" id="konum" name="konum"
+                   placeholder="Örn: Bakırköy" required>
+
+            <p><label for="yas">Yaş aralığı:</label></p>
+            <select id="yas" name="yas" required>
+                <option value="">Yaş aralığı seç</option>
+                <option>18-25</option>
+                <option>26-35</option>
+                <option>36-45</option>
+                <option>46+</option>
+            </select>
+
+            <p>
+                <button type="submit">Etkinlik Oluştur</button>
+            </p>
+        </form>
+
+        <p><a href="home.html">Ana sayfaya dön</a></p>
+    </main>
+</body>
+</html>
