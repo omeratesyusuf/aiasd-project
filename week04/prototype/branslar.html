@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportSync - Branş Seçimi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- serves: REQ-002, REQ-006 -->
+
+  <main class="phone">
+    <h1>SportSync</h1>
+    <h2>Spor Branşı Seç</h2>
+
+    <p>Hangi sporun antrenman ajandasını görmek istiyorsun?</p>
+
+    <form action="ajanda.html">
+      <label for="brans">Spor branşı</label>
+      <select id="brans" name="brans" required>
+        <option value="">Branş seçiniz</option>
+        <option value="futbol">Futbol</option>
+        <option value="basketbol">Basketbol</option>
+        <option value="kosu">Koşu</option>
+        <option value="yuzme">Yüzme</option>
+        <option value="triatlon">Triatlon</option>
+      </select>
+
+      <button class="button" type="submit">
+        Ajandayı Gör
+      </button>
+    </form>
+
+    <p><a href="home.html">Ana Sayfaya Dön</a></p>
+  </main>
+</body>
+</html>
