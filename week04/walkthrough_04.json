@@ -10,11 +10,41 @@
     "You write the notes yourself, by hand, in your own words. No assistant writes, translates or corrects them, not even for the grammar. Your English or Turkish is not graded; a person reads them.",
     "Add as many objects as you need. You may delete this block once you have read it; the checker ignores it."
   ],
+   
   "week": 4,
   "runs": [
-    { "tc": "", "tester": "", "round": 1, "result": "", "note": "" },
-    { "tc": "", "tester": "", "round": 1, "result": "", "note": "" },
-    { "tc": "", "tester": "", "round": 1, "result": "", "note": "" },
-    { "tc": "", "tester": "", "round": 1, "result": "", "note": "" }
+    {
+      "tc": "TC-001-01",
+      "tester": "240501023",
+      "round": 1,
+      "result": "pass",
+      "note": "Giriş kodunu yazdıktan sonra ana sayfa açıldı, herhangi bir sorun yaşamadım."
+    },
+    {
+      "tc": "TC-001-02",
+      "tester": "240501023",
+      "round": 1,
+      "result": "pass",
+      "note": "Yanlış kod girdiğimde hata mesajı çıktı ve giriş yapamadım."
+    },
+    {
+      "tc": "TC-002-01",
+      "tester": "240501023",
+      "round": 1,
+      "result": "pass",
+      "note": "Triatlon branşını seçtim, ajanda açıldı ve antrenman günlerini görebildim."
+    },
+    {
+      "tc": "TC-003-01",
+      "tester": "240501023",
+      "round": 1,
+      "result": "pass",
+      "note": "Etkinlik oluşturma ekranı açıldı. Ancak farklı yaş aralığı seçtiğimde sonuç ekranında yine 18-25 yazıyordu."
+    }
   ]
 }
+
+  
+
+
+

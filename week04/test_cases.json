@@ -45,15 +45,36 @@
       ],
       "expected": "No screen has a horizontal scroll bar, no text is cut off, and every button can be reached."
     },
-    {
-      "id": "TC-002-01",
-      "req": "REQ-002",
-      "title": "…",
-      "precondition": "…",
-      "steps": [
-        "…"
-      ],
-      "expected": "…"
-    }
+    
+{
+  "id": "TC-002-01",
+  "req": "REQ-002",
+  "title": "Antrenman ajandasini goruntuleme",
+  "precondition": "Kullanici ana sayfada",
+  "steps": [
+    "Brans secme sayfasini ac",
+    "Triatlon bransini sec",
+    "Ajandayi Gor butonuna bas"
+  ],
+  "expected": "Antrenmanlarim sayfasi acilir. Pazartesi 750 metre yuzme, Carsamba 20 km bisiklet ve Pazar 5 km kosu gorunur."
+},
+{
+  "id": "TC-003-01",
+  "req": "REQ-003",
+  "title": "Spor etkinligi olusturma",
+  "precondition": "Kullanici ana sayfada",
+  "steps": [
+    "Etkinlik Olustur sayfasini ac",
+    "Spor olarak Triatlon sec",
+    "Tarih olarak 20 Ekim 2026 sec",
+    "Saat olarak 10:00 sec",
+    "Konum alanina Bakirkoy yaz",
+    "Yas araligi olarak 18-25 sec",
+    "Etkinlik Olustur butonuna bas"
+  ],
+  "expected": "Etkinlik Olusturuldu sayfasi acilir ve ornek triatlon etkinliginin bilgileri gorunur."
+}
+
+
   ]
 }
