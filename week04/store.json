@@ -10,6 +10,10 @@
     "Never write a password, a card number or an ID number in this file or anywhere else in the repository.",
     "You may delete this block once you have read it; the checker ignores it."
   ],
-  "store": "Google Play",
-  "S1": { "date": "", "developer_name": "", "status": "", "evidence": "" }
-}
+  "store": "Apple App Store",
+  "S1": {
+  "date": "2026-10-17",
+  "developer_name": "Ömer Yusuf Ateş",
+  "status": "applied",
+  "evidence": "apple-basvuru.png"
+}}

@@ -50,7 +50,7 @@ Yoklama sonrası gelmediği işaretlenen kullanıcının güvenilirlik puanı si
 
 ### 12. Target app store (about 300 characters)
 
-Google Play
+Apple App Store
 
 ## Change log
 - 2026-10-17 | TC-002-02 |  Branş seçilmeden ajandaya geçilmeye çalışıldığında ne olacağını kontrol eden test ekledim.
@@ -58,3 +58,4 @@ Google Play
 - 2026-10-17 | TC-003-02 | Etkinlik oluştururken seçilen yaş aralığının sonuç ekranında doğru gösterilip gösterilmediğini kontrol eden test ekledim.
 
 - 2026-10-17 | §12 | Google Play'i başvuru sürecinin daha kolay olacağını düşündüğün için ilk mağaza olarak seçtim.Apple cihaz da kullandığın için SportSync'i iPhone'unda da kullanmak istiyorum.İleride Apple App Store'da da yayımlamayı planlıyorum.
+- 2026-10-17 | §12 | Uygulama mağazasını Google Play'den Apple App Store'a değiştirdim. Apple Developer Program başvurusunu yaptım.
