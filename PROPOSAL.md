@@ -46,4 +46,15 @@ Dış Servis: SMTP E-posta Servisi — Giriş doğrulaması için OTP iletimi
 
 1 organizatör; branş, konum ve tarih belirterek 90 saniyeden kısa sürede yeni bir spor buluşması oluşturabilmelidir.
 
-Yoklama sonrası gelmediği işaretlenen kullanıcının güvenilirlik puanı sistem tarafından 3 saniye içinde düşürülmeli ve profilinde güncellenmelidir.
+Yoklama sonrası gelmediği işaretlenen kullanıcının güvenilirlik puanı sistem tarafından 3 saniye içinde düşürülmeli ve profilinde güncellenmelidir.S
+
+### 12. Target app store (about 300 characters)
+
+Google Play
+
+## Change log
+- 2026-10-17 | TC-002-02 |  Branş seçilmeden ajandaya geçilmeye çalışıldığında ne olacağını kontrol eden test ekledim.
+
+- 2026-10-17 | TC-003-02 | Etkinlik oluştururken seçilen yaş aralığının sonuç ekranında doğru gösterilip gösterilmediğini kontrol eden test ekledim.
+
+- 2026-10-17 | §12 | Google Play'i başvuru sürecinin daha kolay olacağını düşündüğün için ilk mağaza olarak seçtim.Apple cihaz da kullandığın için SportSync'i iPhone'unda da kullanmak istiyorum.İleride Apple App Store'da da yayımlamayı planlıyorum.

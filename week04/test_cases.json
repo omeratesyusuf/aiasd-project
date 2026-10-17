@@ -73,7 +73,33 @@
     "Etkinlik Olustur butonuna bas"
   ],
   "expected": "Etkinlik Olusturuldu sayfasi acilir ve ornek triatlon etkinliginin bilgileri gorunur."
+},
+{
+  
+  "id": "TC-002-02",
+  "req": "REQ-002",
+  "title": "Brans secilmeden ajandaya gecis",
+  "precondition": "Kullanici brans secme sayfasinda",
+  "steps": [
+    "Herhangi bir brans secme",
+    "Ajandayi Gor butonuna bas"
+  ],
+  "expected": "Brans secilmedigi icin kullaniciya uyari gosterilir ve ajanda acilmaz."
+},
+{
+  "id": "TC-003-02",
+  "req": "REQ-003",
+  "title": "Yas araliginin yanlis gosterilmesi",
+  "precondition": "Kullanici etkinlik olusturma sayfasinda",
+  "steps": [
+    "Spor olarak Triatlon sec",
+    "Yas araligi olarak 26-35 sec",
+    "Diger zorunlu alanlari doldur",
+    "Etkinlik Olustur butonuna bas"
+  ],
+  "expected": "Etkinlik sonuc ekraninda secilen 26-35 yas araligi gorunur."
 }
+
 
 
   ]

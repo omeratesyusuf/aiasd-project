@@ -11,6 +11,6 @@
   ],
   "week": 4,
   "members": [
-    { "student_id": "240501023", "role": "collaborator", "what": "Etkinlik oluştururken farklı bir yaş aralığı seçtim ama sonuç ekranında hep 18-25 yazıyordu.", "accepted": null, "why": "" }
+    { "student_id": "240501023", "role": "collaborator", "what": "Etkinlik oluştururken farklı bir yaş aralığı seçtim ama sonuç ekranında hep 18-25 yazıyordu.", "accepted": false, "why": "Sorunu fark ettim ancak eklemek istediğim başka detaylar olduğu için gelecek haftaya bıraktım" }
   ]
 }
