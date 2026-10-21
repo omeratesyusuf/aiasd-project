@@ -13,3 +13,16 @@ def test_TC_001_01_login_code_request():
     )
 
     assert response.status_code == 200
+
+
+def test_TC_001_02_login_verify():
+    """REQ-001: OTP doğrulama testi."""
+    response = client.post(
+        "/auth/verify",
+        json={
+            "email": "test@example.com",
+            "code": "123456"
+        }
+    )
+
+    assert response.status_code == 200
