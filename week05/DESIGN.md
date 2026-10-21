@@ -36,10 +36,11 @@ Delete this comment when you are done.
 
 | Component | What it does | REQ |
 |---|---|---|
-| Server: login | Sends a 4-digit code to an e-mail address, checks it and gives a token | REQ-001 |
-| [component] | [what it does, in one sentence] | [REQ-…] |
-| [component] | [what it does, in one sentence] | [REQ-…] |
-| [component] | [what it does, in one sentence] | [REQ-…] |
+| server/auth.py | Kullanıcıların e-posta ile OTP kodu almasını ve şifresiz giriş yapmasını sağlar. | REQ-001 |
+| server/schedule.py | Spor branşlarına göre etkinlik ajandasını yönetir. | REQ-002 |
+| server/database.py | Kullanıcıların ve spor etkinliklerinin bilgilerini saklar. | REQ-001, REQ-002 |
+| web/ | Kullanıcıların SportSync uygulamasına tarayıcı üzerinden erişmesini sağlar. | REQ-001, REQ-002 |
+| mobile/ | Kullanıcıların SportSync uygulamasına telefon üzerinden erişmesini sağlar. | REQ-001, REQ-002 |
 
 ## Architecture
 
