@@ -1,25 +1,43 @@
+
 """
-server/main.py: the server of your project (FastAPI).
-AIASD · Atlas University · Fall 2026-27 · Week 5
-
-Run it from the root of your repository:
-
-    uvicorn server.main:app --reload
-
-then open http://127.0.0.1:8000/docs in the browser: FastAPI lists every endpoint there,
-and you can try each one. Stop the server with Ctrl+C.
-
-The rule of this file: every endpoint here is a row of week05/api.md, with the same method
-and the same path, and every row of week05/api.md is an endpoint here. The checker
-compares the two.
+SportSync - FastAPI Server
+Week 5: Server skeleton
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, EmailStr
 
-app = FastAPI(title="My project")  # TODO: the name of your project
+app = FastAPI(title="SportSync")
+
+
+class CodeRequest(BaseModel):
+    email: EmailStr
+
+
+class VerifyRequest(BaseModel):
+    email: EmailStr
+    code: str
 
 
 @app.get("/health")
 def health() -> dict:
-    """The server is running. A technical endpoint: it serves no requirement."""
+    """Technical endpoint: checks whether the server is running."""
     return {"status": "ok"}
+
+
+@app.post("/auth/code")
+def request_code(body: CodeRequest) -> dict:
+    """REQ-001: Requests an OTP by email. Implemented in Week 6."""
+    raise HTTPException(
+        status_code=501,
+        detail="Not implemented yet: Week 6"
+    )
+
+
+@app.post("/auth/verify")
+def verify_code(body: VerifyRequest) -> dict:
+    """REQ-001: Verifies the OTP and signs in. Implemented in Week 6."""
+    raise HTTPException(
+        status_code=501,
+        detail="Not implemented yet: Week 6"
+    )
