@@ -1,13 +1,6 @@
 # Design — the title from PROPOSAL.md §1
 
-> **You write this file.** An assistant may propose components; the decisions are yours:
-> which parts your product has, what each one does, and which requirements each one serves.
->
-> **Bu dosyayı siz yazarsınız.** Bir asistan bileşen önerebilir; kararlar sizindir: ürününüzün
-> hangi parçalardan oluştuğu, her birinin ne yaptığı ve her birinin hangi gereksinimlere
-> hizmet ettiği.
->
-> Delete these quoted lines before you commit. / Commit etmeden önce bu alıntı satırlarını silin.
+
 
 <!--
 IN THE LECTURE: the Components table, with at least four components.
@@ -41,14 +34,27 @@ Delete this comment when you are done.
 | server/database.py | Kullanıcıların ve spor etkinliklerinin bilgilerini saklar. | REQ-001, REQ-002 |
 | web/ | Kullanıcıların SportSync uygulamasına tarayıcı üzerinden erişmesini sağlar. | REQ-001, REQ-002 |
 | mobile/ | Kullanıcıların SportSync uygulamasına telefon üzerinden erişmesini sağlar. | REQ-001, REQ-002 |
+| server/events.py | Kullanıcıların branş, tarih, saat, konum ve yaş aralığı belirterek spor buluşması oluşturmasını ve etkinliklerin harita ile listede gösterilmesini sağlar. | REQ-003 |
 
 ## Architecture
 
 <!-- By Saturday: your components, and an arrow for every "talks to". GitHub draws it.
      The two lines that begin with %% are an example: delete them and write your own. -->
 
+
 ```mermaid
-flowchart LR
-    %% web[Web client] --> login[Server: login]
-    %% login --> mail[E-mail sender]
+flowchart TD
+    A[Web ve Mobil Arayüz]
+    B[Kimlik Dogrulama - Auth]
+    C[Spor Ajandasi - Schedule]
+    D[Etkinlik Yonetimi - Events]
+    E[Veritabani - Database]
+
+    A --> B
+    A --> C
+    A --> D
+    B --> E
+    C --> E
+    D --> E
 ```
+

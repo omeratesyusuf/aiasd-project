@@ -26,3 +26,18 @@ def test_TC_001_02_login_verify():
     )
 
     assert response.status_code == 200
+
+def test_TC_006_01_health_check():
+    """TC-006-01: Sunucunun çalıştığını kontrol eder."""
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+def test_TC_001_03_invalid_email():
+    """REQ-001: Geçersiz e-posta reddedilmelidir."""
+    response = client.post(
+        "/auth/code",
+        json={"email": "gecersiz-email"}
+    )
+
+    assert response.status_code == 422
