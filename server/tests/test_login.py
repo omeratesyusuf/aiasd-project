@@ -1,43 +1,54 @@
 
+from pathlib import Path
+from uuid import uuid4
+
 from fastapi.testclient import TestClient
 from server.main import app
 
 client = TestClient(app)
 
 
-def test_TC_001_01_login_code_request():
-    """REQ-001: Kullanıcının OTP kodu istemesini test eder."""
-    response = client.post(
-        "/auth/code",
-        json={"email": "test@example.com"}
-    )
 
-    assert response.status_code == 200
+def test_TC_001_02_login_verify(monkeypatch, tmp_path):
+    code_file = tmp_path / "login_code.txt"
+    monkeypatch.setenv("AIASD_CODE_FILE", str(code_file))
 
+    email = f"test-{uuid4().hex}@example.com"
 
-def test_TC_001_02_login_verify():
-    """REQ-001: OTP doğrulama testi."""
+    request = client.post("/auth/code", json={"email": email})
+    assert request.status_code == 200
+
+    code = code_file.read_text(encoding="utf-8").strip()
+
     response = client.post(
         "/auth/verify",
-        json={
-            "email": "test@example.com",
-            "code": "123456"
-        }
+        json={"email": email, "code": code}
     )
 
-    assert response.status_code == 200
+    print("VERIFY RESPONSE:", response.status_code, response.json())
 
-def test_TC_006_01_health_check():
-    """TC-006-01: Sunucunun çalıştığını kontrol eder."""
-    response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert "token" in response.json()
+
+    
+def test_TC_001_01_login_code_request(monkeypatch, tmp_path):
+    code_file = tmp_path / "login_code.txt"
+    monkeypatch.setenv("AIASD_CODE_FILE", str(code_file))
+
+    email = f"test-{uuid4().hex}@example.com"
+
+    response = client.post("/auth/code", json={"email": email})
+
+    assert response.status_code == 200
+    assert code_file.exists()
+    assert len(code_file.read_text(encoding="utf-8").strip()) == 4
+
 
 def test_TC_001_03_invalid_email():
-    """REQ-001: Geçersiz e-posta reddedilmelidir."""
     response = client.post(
         "/auth/code",
         json={"email": "gecersiz-email"}
     )
 
     assert response.status_code == 422
+

@@ -12,6 +12,6 @@
   ],
   "week": 6,
   "members": [
-    { "student_id": "", "role": "attacker", "tried": "", "happened": "", "accepted": null, "why": "" }
+    { "student_id": "240501023", "role": "attacker", "tried": "Sahte bir token kullanarak /sports adresine GET isteği göndermeyi denedim.", "happened": "Sunucu 401 durum koduyla cevap verdi. Sahte token ile erişim sağlanamadı.", "accepted": false, "why": "Sunucu sahte token'ı reddettiği için bu denemede bir güvenlik açığı tespit edilmedi." }
   ]
 }

@@ -10,7 +10,7 @@
   "login":  "POST /auth/verify",
   "me": "GET /auth/me",
   "email_field": "email",
-  "code_field": "code.",
+  "code_field": "code",
   "token_field": "token",
   "test_email_domain": "example.com",
   "email_must_end_with": "",
