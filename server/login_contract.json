@@ -8,11 +8,11 @@
   ],
   "request_code":  "POST /auth/code",
   "login":  "POST /auth/verify",
-  "me": "email",
-  "email_field": "[the name of the e-mail field, such as email]",
-  "code_field": "[the name of the code field, such as code]",
-  "token_field": "[the name of the token field in the login answer, such as token]",
+  "me": "GET /auth/me",
+  "email_field": "email",
+  "code_field": "code.",
+  "token_field": "token",
   "test_email_domain": "example.com",
   "email_must_end_with": "",
-  "app_name": "[the name of your app, as the e-mail with the code shows it]"
+  "app_name": "SportSync"
 }
