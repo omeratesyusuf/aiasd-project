@@ -1,4 +1,3 @@
-
 """
 SportSync - FastAPI Server
 Week 6: Course login integration
@@ -16,6 +15,7 @@ app = FastAPI(title="SportSync")
 app.include_router(course_login.router)
 app.include_router(sports_router)
 
+
 @app.get("/health")
 def health() -> dict:
     """Sunucunun çalışıp çalışmadığını kontrol eder."""
@@ -23,4 +23,3 @@ def health() -> dict:
 
 
 app.mount("/web", StaticFiles(directory="web", html=True), name="web")
-

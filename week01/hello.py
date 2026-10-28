@@ -19,7 +19,7 @@ import sys
 def main() -> None:
     print("Python " + sys.version.split()[0])
 
-    
+
 # SportSync - Week 1 Python Practice
 
 sports = ["Koşu", "Yüzme", "Futbol", "Basketbol", "Triatlon"]
@@ -32,7 +32,6 @@ print("Spor branşları:")
 
 for sport in sports:
     print(f"- {sport}")
-
 
 
 if __name__ == "__main__":
