@@ -1,8 +1,8 @@
 
-from pathlib import Path
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+
 from server.main import app
 
 client = TestClient(app)

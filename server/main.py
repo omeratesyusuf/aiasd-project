@@ -5,8 +5,11 @@ Week 6: Course login integration
 """
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
 from server import course_login
 from server.sports import router as sports_router
+
 app = FastAPI(title="SportSync")
 
 # Hocanın hazır giriş sistemini sunucuya ekliyoruz.
@@ -18,7 +21,6 @@ def health() -> dict:
     """Sunucunun çalışıp çalışmadığını kontrol eder."""
     return {"status": "ok"}
 
-from fastapi.staticfiles import StaticFiles
 
 app.mount("/web", StaticFiles(directory="web", html=True), name="web")
 
