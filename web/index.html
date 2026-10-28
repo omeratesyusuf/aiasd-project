@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SportSync - Spor Branşları</title>
+</head>
+<body>
+    <!-- serves: REQ-002 -->
+    <h1>SportSync</h1>
+    <h2>Spor Branşları</h2>
+    <p>Giriş yaptıktan sonra spor branşlarını görüntüleyebilirsin.</p>
+
+    <input id="token" placeholder="Giriş tokenini gir">
+    <button onclick="loadSports()">Branşları Göster</button>
+    <ul id="sports"></ul>
+    <p id="message"></p>
+
+    <script>
+        async function loadSports() {
+            const token = document.getElementById("token").value.trim();
+            const response = await fetch("/sports", {
+                headers: { "Authorization": "Bearer " + token }
+            });
+            const message = document.getElementById("message");
+            const list = document.getElementById("sports");
+            list.innerHTML = "";
+
+            if (!response.ok) {
+                message.textContent = "Giriş gerekli. HTTP " + response.status;
+                return;
+            }
+
+            const data = await response.json();
+            message.textContent = "Spor branşları yüklendi.";
+            data.sports.forEach(sport => {
+                const item = document.createElement("li");
+                item.textContent = sport;
+                list.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -18,3 +18,7 @@ def health() -> dict:
     """Sunucunun çalışıp çalışmadığını kontrol eder."""
     return {"status": "ok"}
 
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/web", StaticFiles(directory="web", html=True), name="web")
+
