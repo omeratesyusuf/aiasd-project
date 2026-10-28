@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SportSync - Giriş</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 320px;
+            box-shadow: 0 6px 24px #00000015;
+        }
+        h1 { color: #2563eb; }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+        input { border: 1px solid #cbd5e1; }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #message { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <!-- serves: REQ-001 -->
+    <div class="card">
+        <h1>SportSync</h1>
+        <h2>Giriş Yap</h2>
+
+        <input id="email" type="email"
+               placeholder="E-posta adresin">
+
+        <button onclick="sendCode()">
+            Doğrulama Kodu Gönder
+        </button>
+
+        <input id="code" type="text"
+               inputmode="numeric" maxlength="4"
+               placeholder="4 haneli kod">
+
+        <button onclick="login()">
+            Giriş Yap
+        </button>
+
+        <p id="message" role="status"></p>
+    </div>
+
+    <script>
+        const message = document.getElementById("message");
+
+        async function sendCode() {
+            const email = document.getElementById("email").value.trim();
+
+            try {
+                const response = await fetch("/auth/code", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email })
+                });
+
+                message.textContent = response.ok
+                    ? "Kod istendi. E-postanı kontrol et."
+                    : "Kod gönderilemedi. HTTP " + response.status;
+            } catch (error) {
+                message.textContent = "Sunucuya bağlanılamadı.";
+            }
+        }
+
+        async function login() {
+            const email = document.getElementById("email").value.trim();
+            const code = document.getElementById("code").value.trim();
+
+            try {
+                const response = await fetch("/auth/verify", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email, code: code })
+                });
+
+                if (!response.ok) {
+                    message.textContent = "Giriş başarısız. HTTP " + response.status;
+                    return;
+                }
+
+                const data = await response.json();
+                sessionStorage.setItem("token", data.token);
+                window.location.href = "/web/index.html";
+            } catch (error) {
+                message.textContent = "Sunucuya bağlanılamadı.";
+            }
+        }
+    </script>
+</body>
+</html>

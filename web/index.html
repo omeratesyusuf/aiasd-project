@@ -1,43 +1,105 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SportSync - Spor Branşları</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 24px;
+        }
+        .card {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px #00000015;
+        }
+        h1 { color: #2563eb; }
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+        li { padding: 8px 0; }
+    </style>
 </head>
 <body>
     <!-- serves: REQ-002 -->
-    <h1>SportSync</h1>
-    <h2>Spor Branşları</h2>
-    <p>Giriş yaptıktan sonra spor branşlarını görüntüleyebilirsin.</p>
+    <div class="card">
+        <h1>SportSync</h1>
+        <h2>Spor Branşları</h2>
 
-    <input id="token" placeholder="Giriş tokenini gir">
-    <button onclick="loadSports()">Branşları Göster</button>
-    <ul id="sports"></ul>
-    <p id="message"></p>
+        <p>Hoş geldin! Spor branşlarını görüntüleyebilirsin.</p>
+
+        <button onclick="loadSports()">Branşları Göster</button>
+        <button onclick="logout()">Çıkış Yap</button>
+
+        <ul id="sports"></ul>
+        <p id="message" role="status"></p>
+    </div>
 
     <script>
-        async function loadSports() {
-            const token = document.getElementById("token").value.trim();
-            const response = await fetch("/sports", {
-                headers: { "Authorization": "Bearer " + token }
-            });
-            const message = document.getElementById("message");
-            const list = document.getElementById("sports");
-            list.innerHTML = "";
+        const token = sessionStorage.getItem("token");
 
-            if (!response.ok) {
-                message.textContent = "Giriş gerekli. HTTP " + response.status;
+        if (!token) {
+            window.location.replace("/web/login.html");
+        }
+
+        async function loadSports() {
+            const savedToken = sessionStorage.getItem("token");
+
+            if (!savedToken) {
+                window.location.replace("/web/login.html");
                 return;
             }
 
-            const data = await response.json();
-            message.textContent = "Spor branşları yüklendi.";
-            data.sports.forEach(sport => {
-                const item = document.createElement("li");
-                item.textContent = sport;
-                list.appendChild(item);
-            });
+            const message = document.getElementById("message");
+            const list = document.getElementById("sports");
+            list.replaceChildren();
+
+            try {
+                const response = await fetch("/sports", {
+                    headers: {
+                        "Authorization": "Bearer " + savedToken
+                    }
+                });
+
+                if (response.status === 401) {
+                    sessionStorage.removeItem("token");
+                    window.location.replace("/web/login.html");
+                    return;
+                }
+
+                if (!response.ok) {
+                    message.textContent = "Hata: HTTP " + response.status;
+                    return;
+                }
+
+                const data = await response.json();
+                message.textContent = "Spor branşları yüklendi.";
+
+                data.sports.forEach(sport => {
+                    const item = document.createElement("li");
+                    item.textContent = sport;
+                    list.appendChild(item);
+                });
+            } catch (error) {
+                message.textContent = "Sunucuya bağlanılamadı.";
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem("token");
+            window.location.replace("/web/login.html");
         }
     </script>
 </body>
