@@ -1,0 +1,33 @@
+from datetime import date, time
+from itertools import count
+
+from fastapi import APIRouter
+from pydantic import BaseModel, Field
+
+router = APIRouter(prefix="/events", tags=["events"])
+
+events = []
+next_id = count(1)
+
+
+class EventCreate(BaseModel):
+    sport: str
+    date: date
+    time: time
+    location: str = Field(min_length=1)
+    age_range: str
+
+
+@router.post("", status_code=201)
+def create_event(event: EventCreate):
+    new_event = {
+        "id": next(next_id),
+        **event.model_dump(mode="json"),
+    }
+    events.append(new_event)
+    return new_event
+
+
+@router.get("")
+def list_events():
+    return {"events": events}

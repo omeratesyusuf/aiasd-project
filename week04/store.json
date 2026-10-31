@@ -16,4 +16,15 @@
   "developer_name": "Ömer Yusuf Ateş",
   "status": "applied",
   "evidence": "apple-basvuru.png"
-}}
+},
+  
+  "S2": {
+    "date": "2026-10-31",
+    "app_name": "SportSync",
+    "package": "com.omerates.sportsync",
+    "evidence": "apple-s2.png"
+  }
+}
+
+
+
