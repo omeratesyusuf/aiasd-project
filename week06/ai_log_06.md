@@ -56,40 +56,47 @@ Delete this comment when you are done.
 
 ## The assistant, and what I gave it
 
-[Which assistant; which files or rules you gave it; one or two sentences.]
+ChatGPT; server/events.py; POST /events; etkinlik oluşturma endpoint'ine yönelik üç güvenlik saldırısı.
 
 ## The three attacks, and what my server did
 
-1. [The first attack, and what your server did: the status code.]
-2. [The second attack, and what your server did.]
-3. [The third attack, and what your server did.]
+1.Token göndermeden etkinlik oluşturma: 201 Created.
+2. Konum alanına yalnızca boşluk yazma: 201 Created.
+3. Spor türünü invalid_sport_xyz yapma: 201 Created.
 
 ## The one I fixed
 
-[What you changed, and the test, with its test case id, that now catches it.]
+Konum doğrulaması; server/events.py; Pydantic field_validator; boşlukların temizlenmesi; boş konumun reddedilmesi; önce 201, sonra 422; test dosyası server/tests/test_events_validation.py; toplam 16 başarılı test.
 
 ## The one that is wrong
 
-[Why it does not work against your server, and the evidence: a status code or a test result.]
+Burada gerçek bir başarısız saldırı ve kanıtı gerekiyor. Elimizdeki üç denemeden hangisinin gereksinimlere aykırı olmadığını henüz doğrulamadık.
 
 ## The assistant and my groupmate
 
-[Where do they agree, and which of the two found something the other missed?]
+Bu bölüm için week06/group_06.json içindeki arkadaşının gerçek bulgusunu kullanmalısın. Karşılaştırma sonucu elimizde yok.
 
 ## Evidence — the exchange and the terminal output
 
 ```text
 ME:
-[prompt]
+SportSync projemde POST /events endpoint'ini test ediyorum. Token olmadan istek gönderdiğimde 201, yalnızca boşluk içeren konum gönderdiğimde 201 ve geçersiz spor türü gönderdiğimde 201 yanıtı aldım. Bu üç sonucun güvenlik ve veri doğrulama açısından anlamı nedir?
 
 AI:
-[answer]
+1.Token olmadan 201 alınması, endpoint'in kimlik doğrulaması gerektirip gerektirmediğinin incelenmesini gerektirir. Eğer yetkilendirme zorunluysa bu bir güvenlik açığıdır.
+2.Yalnızca boşluk içeren konumun 201 ile kabul edilmesi veri doğrulama problemidir. Konum metni temizlenip boş olup olmadığı kontrol edilmelidir. Geçersiz istek için 422 uygun bir yanıttır.
+3.Geçersiz spor türünün 201 ile kabul edilmesi, izin verilen spor türlerinin gereksinimlerde sınırlandırılıp sınırlandırılmadığına göre değerlendirilmelidir.
 
 TERMINAL:
-[output]
-<!-- ME: your prompt. AI: the assistant's answer. TERMINAL: the commands you typed and their
-     output. Paste the rounds of the exchange that show the error; you may leave out whole
-     rounds that do not. Every ME:, AI: or TERMINAL: part you keep is pasted whole, exactly as
-     it came: nothing removed, nothing corrected, not even the grammar. Several rounds: repeat
-     ME: and AI:. -->
+PS C:\Users\Excalibur\aiasd-project\aiasd-project> py -3.12 -m pytest server/tests/test_events_validation.py -v
+==================================== test session starts =====================================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\Excalibur\AppData\Local\Python\pythoncore-3.12-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Excalibur\aiasd-project\aiasd-project
+plugins: anyio-4.15.1
+collected 1 item                                                                              
+
+server/tests/test_events_validation.py::test_TC_003_02_blank_location_rejected PASSED   [100%]
+
+===================================== 1 passed in 0.44s ======================================
 ```

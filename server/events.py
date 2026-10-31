@@ -1,8 +1,9 @@
+
 from datetime import date, time
 from itertools import count
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -16,6 +17,14 @@ class EventCreate(BaseModel):
     time: time
     location: str = Field(min_length=1)
     age_range: str
+
+    @field_validator("location")
+    @classmethod
+    def validate_location(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Location cannot be empty")
+        return cleaned
 
 
 @router.post("", status_code=201)
