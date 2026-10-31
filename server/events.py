@@ -1,4 +1,3 @@
-
 from datetime import date, time
 from itertools import count
 

@@ -17,6 +17,7 @@ app.include_router(course_login.router)
 app.include_router(sports_router)
 app.include_router(events_router)
 
+
 @app.get("/health")
 def health() -> dict:
     """Sunucunun çalışıp çalışmadığını kontrol eder."""
