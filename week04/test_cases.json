@@ -24,6 +24,7 @@
         "Enter the 4-digit code from the e-mail and tap Log in"
       ],
       "expected": "The home screen opens. No screen asks for a password."
+      ,"run": "web"
     },
     {
       "id": "TC-001-02",
@@ -34,6 +35,7 @@
         "On the code screen, enter 0000 (a code that was not sent) and tap Log in"
       ],
       "expected": "The message 'Wrong code' appears; the user stays on the code screen and can try again."
+      ,"run": "web"
     },
     {
       "id": "TC-006-01",
@@ -44,6 +46,7 @@
         "Open every screen of the app, one after the other"
       ],
       "expected": "No screen has a horizontal scroll bar, no text is cut off, and every button can be reached."
+      ,"run": "manual"
     },
     
 {
@@ -57,6 +60,7 @@
     "Ajandayi Gor butonuna bas"
   ],
   "expected": "Antrenmanlarim sayfasi acilir. Pazartesi 750 metre yuzme, Carsamba 20 km bisiklet ve Pazar 5 km kosu gorunur."
+  ,"run": "server"
 },
 {
   "id": "TC-003-01",
@@ -73,6 +77,7 @@
     "Etkinlik Olustur butonuna bas"
   ],
   "expected": "Etkinlik Olusturuldu sayfasi acilir ve ornek triatlon etkinliginin bilgileri gorunur."
+  ,"run": "web"
 },
 {
   
@@ -85,6 +90,7 @@
     "Ajandayi Gor butonuna bas"
   ],
   "expected": "Brans secilmedigi icin kullaniciya uyari gosterilir ve ajanda acilmaz."
+  ,"run": "web"
 },
 {
   "id": "TC-003-02",
@@ -98,6 +104,7 @@
     "Etkinlik Olustur butonuna bas"
   ],
   "expected": "Etkinlik sonuc ekraninda secilen 26-35 yas araligi gorunur."
+  ,"run": "web"
 }
 
 ,
@@ -112,6 +119,7 @@
     "Kod Gönder butonuna bas"
   ],
   "expected": "Geçersiz e-posta nedeniyle istek reddedilir ve kullanıcıya doğrulama hatası gösterilir."
+  ,"run": "web"
 }
 
 
