@@ -1,5 +1,7 @@
 
  // serves: REQ-001
+ // serves: REQ-002
+
 import React, { useState } from 'react';
 import {
   View,
@@ -8,14 +10,31 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  ActivityIndicator,
+  ScrollView,
 } from 'react-native';
+import { useRouter } from 'expo-router';
 
 const API_URL = 'http://10.70.89.135:8000';
 
-export default function LoginScreen() {
+const sportNames: Record<string, string> = {
+  football: '⚽ Futbol',
+  basketball: '🏀 Basketbol',
+  running: '🏃 Koşu',
+  swimming: '🏊 Yüzme',
+  triathlon: '🚴 Triatlon',
+};
+
+export default function SportSync() {
+  const router = useRouter();
+
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [step, setStep] = useState<'email' | 'code' | 'success'>('email');
+  const [loggedInEmail, setLoggedInEmail] = useState('');
+  const [token, setToken] = useState('');
+  const [sports, setSports] = useState<string[]>([]);
+  const [selectedSport, setSelectedSport] = useState('');
+  const [step, setStep] = useState<'email' | 'code' | 'home'>('email');
   const [loading, setLoading] = useState(false);
 
   async function sendCode() {
@@ -29,26 +48,20 @@ export default function LoginScreen() {
     try {
       const response = await fetch(`${API_URL}/auth/code`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
       });
 
+      const result = await response.json();
+
       if (!response.ok) {
-        Alert.alert('Hata', 'Kod gönderilemedi.');
+        Alert.alert('Hata', result.detail || 'Kod gönderilemedi.');
         return;
       }
 
       setCode('');
       setStep('code');
-
-      Alert.alert(
-        'Başarılı',
-        'E-postana gelen 4 haneli doğrulama kodunu gir.'
-      );
+      Alert.alert('Başarılı', 'E-postana gelen 4 haneli kodu gir.');
     } catch {
       Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
     } finally {
@@ -67,25 +80,44 @@ export default function LoginScreen() {
     try {
       const response = await fetch(`${API_URL}/auth/verify`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: email.trim(),
-          code: code,
+          code,
         }),
       });
 
       const result = await response.json();
 
-      if (response.ok && result.token) {
-        setStep('success');
-      } else {
+      if (!response.ok || !result.token) {
+        Alert.alert('Hata', result.detail || 'Kod yanlış veya süresi dolmuş.');
+        return;
+      }
+
+      const sessionToken = result.token;
+
+      const meResponse = await fetch(`${API_URL}/auth/me`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${sessionToken}`,
+        },
+      });
+
+      const meResult = await meResponse.json();
+
+      if (!meResponse.ok) {
         Alert.alert(
           'Hata',
-          result.detail || 'Kod yanlış veya süresi dolmuş.'
+          meResult.detail || 'Oturum doğrulanamadı.'
         );
+        return;
       }
+
+      setLoggedInEmail(meResult.email);
+      setToken(sessionToken);
+      setStep('home');
+
+      await loadSports(sessionToken);
     } catch {
       Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
     } finally {
@@ -93,10 +125,44 @@ export default function LoginScreen() {
     }
   }
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>SportSync</Text>
+  async function loadSports(sessionToken: string) {
+    try {
+      const response = await fetch(`${API_URL}/sports`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${sessionToken}`,
+        },
+      });
 
+      const result = await response.json();
+
+      if (!response.ok) {
+        Alert.alert('Hata', result.detail || 'Sporlar yüklenemedi.');
+        return;
+      }
+
+      setSports(result.sports || []);
+    } catch {
+      Alert.alert('Hata', 'Spor listesine bağlanılamadı.');
+    }
+  }
+
+  function logout() {
+    setEmail('');
+    setCode('');
+    setLoggedInEmail('');
+    setToken('');
+    setSports([]);
+    setSelectedSport('');
+    setStep('email');
+  }
+
+  return (
+    <ScrollView
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={styles.title}>SportSync</Text>
       <Text style={styles.subtitle}>
         Spor arkadaşlarınla buluş!
       </Text>
@@ -155,10 +221,7 @@ export default function LoginScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => {
-              setCode('');
-              setStep('email');
-            }}
+            onPress={() => setStep('email')}
           >
             <Text style={styles.link}>
               E-postaya geri dön
@@ -167,39 +230,90 @@ export default function LoginScreen() {
         </>
       )}
 
-      {step === 'success' && (
+      {step === 'home' && (
         <>
           <Text style={styles.success}>
             Giriş başarılı! 🎉
           </Text>
 
           <Text style={styles.info}>
-            SportSync'e hoş geldin.
+            Giriş yapan: {loggedInEmail}
           </Text>
+
+          <Text style={styles.sectionTitle}>
+            Spor Branşları
+          </Text>
+
+          {loading && (
+            <ActivityIndicator
+              size="large"
+              color="#2563EB"
+            />
+          )}
+
+          {sports.map((sport) => (
+            <TouchableOpacity
+              key={sport}
+              style={[
+                styles.sportCard,
+                selectedSport === sport &&
+                  styles.selectedCard,
+              ]}
+              onPress={() => setSelectedSport(sport)}
+            >
+              <Text style={styles.sportText}>
+                {sportNames[sport] || sport}
+              </Text>
+            </TouchableOpacity>
+          ))}
+
+          {selectedSport !== '' && (
+            <Text style={styles.selectedText}>
+              Seçilen branş:{' '}
+              {sportNames[selectedSport] ||
+                selectedSport}
+            </Text>
+          )}
+
+          <TouchableOpacity
+            style={styles.refreshButton}
+            onPress={() => loadSports(token)}
+          >
+            <Text style={styles.buttonText}>
+              Sporları Yenile
+            </Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.button}
-            onPress={() => {
-              setEmail('');
-              setCode('');
-              setStep('email');
-            }}
+            onPress={() => router.push('/create-event')}
           >
             <Text style={styles.buttonText}>
-              Giriş Ekranına Dön
+              + Etkinlik Oluştur
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.logoutButton}
+            onPress={logout}
+          >
+            <Text style={styles.buttonText}>
+              Çıkış Yap
             </Text>
           </TouchableOpacity>
         </>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     padding: 24,
+    paddingTop: 60,
+    paddingBottom: 40,
     backgroundColor: '#F5F8FF',
   },
   title: {
@@ -211,11 +325,11 @@ const styles = StyleSheet.create({
   subtitle: {
     textAlign: 'center',
     marginTop: 10,
-    marginBottom: 40,
+    marginBottom: 35,
     fontSize: 16,
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'white',
     padding: 16,
     borderRadius: 12,
     marginBottom: 20,
@@ -225,30 +339,68 @@ const styles = StyleSheet.create({
     backgroundColor: '#2563EB',
     padding: 16,
     borderRadius: 12,
-    marginBottom: 12,
+    marginTop: 20,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: 'white',
     textAlign: 'center',
     fontWeight: 'bold',
     fontSize: 16,
   },
   info: {
-    marginBottom: 16,
+    marginBottom: 18,
     textAlign: 'center',
-    fontSize: 15,
   },
   link: {
     color: '#2563EB',
     textAlign: 'center',
     marginTop: 20,
-    fontSize: 15,
   },
   success: {
-    fontSize: 24,
+    fontSize: 22,
     color: '#15803D',
     textAlign: 'center',
     fontWeight: 'bold',
     marginBottom: 16,
+  },
+  sectionTitle: {
+    fontSize: 23,
+    fontWeight: 'bold',
+    marginBottom: 18,
+    color: '#1E293B',
+  },
+  sportCard: {
+    backgroundColor: 'white',
+    padding: 18,
+    borderRadius: 12,
+    marginBottom: 12,
+    borderWidth: 2,
+    borderColor: '#E2E8F0',
+  },
+  selectedCard: {
+    borderColor: '#2563EB',
+    backgroundColor: '#DBEAFE',
+  },
+  sportText: {
+    fontSize: 18,
+    fontWeight: '500',
+  },
+  selectedText: {
+    fontSize: 16,
+    color: '#2563EB',
+    textAlign: 'center',
+    marginVertical: 18,
+  },
+  refreshButton: {
+    backgroundColor: '#2563EB',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 15,
+  },
+  logoutButton: {
+    backgroundColor: '#64748B',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 12,
   },
 });
