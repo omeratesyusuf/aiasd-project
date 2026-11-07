@@ -10,6 +10,6 @@
   ],
   "week": 7,
   "members": [
-    { "student_id": "240501023", "role": "tester", "what": "Uygulamayı test ettiğimde herhangi bir sorunla karşılaşmadım, sistem düzgün çalışıyordu.", "accepted": null, "why": "" }
+    { "student_id": "240501023", "role": "tester", "what": "Uygulamayı test ettiğimde herhangi bir sorunla karşılaşmadım, sistem düzgün çalışıyordu.", "accepted": false, "why": "Test sırasında herhangi bir sorun tespit edilmediği için uygulamada değişiklik yapmaya gerek duymadım." }
   ]
 }
