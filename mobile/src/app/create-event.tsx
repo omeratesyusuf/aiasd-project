@@ -22,7 +22,7 @@ export default function CreateEventScreen() {
 
   function createEvent() {
     if (!sport || !date.trim() || !time.trim() || !location.trim()) {
-      Alert.alert('Eksik bilgi', 'Lütfen bütün alanları doldurun.');
+      Alert.alert('Eksik bilgi', 'Lütfen spor, tarih, saat ve konum alanlarını doldurun.');
       return;
     }
     setCreated(true);
