@@ -5,10 +5,10 @@
 ## 1. The last time it happened — to me, or in front of me
 
 
-- **When:** [Olayın yaşandığı gerçek tarih]
+- **When:** 10 Kasım 2026 tarihinde arkadaşlarımla halı saha maçı düzenlemek istedik.
 - **Who / where / doing what:** Arkadaşlarımla halı saha maçı düzenlemek istiyorduk ancak yeterli oyuncu bulamadık.
 - **What they did instead:** Eksik oyuncuları bulmak için WhatsApp gruplarına mesaj attık ve arkadaşlarımızı aradık.
-- **What it cost:** [Gerçekte kaybettiğiniz süre veya kaçırdığınız maç]
+- **What it cost:** Eksik oyuncuları aramak için yaklaşık 30 dakika harcadık.
 
 
 ---
@@ -84,6 +84,7 @@ Bu hataları düzeltmek için güvenilir bir itiraz sistemi geliştirmek konusun
 1. **Real?** Did they convince you this problem happens to them, and to the five people on slide 2?
 2. **Usable here?** Could those five people actually use this in Week 9 — what would stop them?
 3. **Too much or too little?** Which part will not be finished by Week 11 — or has the product shrunk to one screen?
+
 
 
 
