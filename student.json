@@ -1,7 +1,17 @@
+
 {
   "student_id": "240501303",
   "first_name": "Ömer Yusuf",
   "last_name": "Ateş",
   "nickname": "omeratesyusuf",
-  "section": "tr"
+  "section": "tr",
+  "computers": [
+    {
+      "hostname": "DESKTOP-7B38QOS",
+      "git_email": "ates4850@gmail.com",
+      "owner": "240501303",
+      "also_used_by": "",
+      "why": ""
+    }
+  ]
 }
