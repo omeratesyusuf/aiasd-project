@@ -25,3 +25,6 @@ def health() -> dict:
 
 
 app.mount("/web", StaticFiles(directory="web", html=True), name="web")
+
+from server.chat import router as chat_router
+app.include_router(chat_router)
