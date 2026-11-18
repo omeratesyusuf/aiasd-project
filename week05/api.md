@@ -7,3 +7,5 @@
 | POST | /auth/verify | {"email": "test@example.com", "code": "123456"} | 200 {"token": "session_token"} | 401: Yanlış veya süresi dolmuş OTP; 422: Geçersiz veri; 429: 3 hatalı deneme sonrası 15 dakika kilit | REQ-001 |
 | GET | /auth/me | Authorization: Bearer token | 200 {"email": "test@example.com"} | 401: Giriş yapılmamış veya geçersiz token | REQ-001 |
 | GET | /sports | Authorization: Bearer token | 200 {"sports": ["football", "basketball", "running", "swimming", "triathlon"]} | 401: Giriş gerekli | REQ-002 |
+| GET | /events | Authorization: Bearer token | 200 {"events": []} | 401: Giriş gerekli | REQ-003 |
+| POST | /events | {"sport": "football", "date": "2026-11-20", "time": "15:00", "location": "Bakırköy"} | 201 {"id": 1, "sport": "football", "date": "2026-11-20", "time": "15:00", "location": "Bakırköy"} | 400: Eksik veya geçersiz bilgi; 401: Giriş gerekli | REQ-003 |
