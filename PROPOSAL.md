@@ -48,9 +48,31 @@ Dış Servis: SMTP E-posta Servisi — Giriş doğrulaması için OTP iletimi
 
 Yoklama sonrası gelmediği işaretlenen kullanıcının güvenilirlik puanı sistem tarafından 3 saniye içinde düşürülmeli ve profilinde güncellenmelidir.S
 
-### 12. Target app store (about 300 characters)
+### 8. Market and target users (about 500 characters)
+SportSync'in hedef kitlesi amatör sporcular, üniversite öğrencileri, halı saha takımları ve düzenli antrenman arkadaşı arayan kişilerdir. Özellikle İstanbul gibi büyük şehirlerde uygun takım veya spor partneri bulmakta zorlanan kullanıcıları hedefliyorum.
 
-Apple App Store
+### 9. Competitors (about 500 characters)
+Strava, spor aktivitelerinin takibi ve sporcuların etkileşimi için kullanılır. Meetup etkinlik düzenlemeyi kolaylaştırır. WhatsApp grupları ise amatör spor organizasyonlarında kullanılır. Ancak bu çözümler katılımcıların etkinliğe gelme güvenilirliğini SportSync'te planlanan şekilde değerlendirmez.
+
+### 10. Comparison and your advantage (about 500 characters)
+SportSync, branşa göre etkinlik oluşturmayı, antrenman ajandasını ve katılım güvenilirliğini tek platformda birleştirmeyi hedefler.
+
+| Ölçüt | SportSync | Strava | Meetup |
+|---|---|---|---|
+| Spor ajandası | Var | Aktivite takibi | Yok |
+| Spor buluşması | Var | Sınırlı | Var |
+| Katılım güvenilirliği | Planlanıyor | Yok | Yok |
+
+### 11. Commercial potential (about 400 characters)
+SportSync başlangıçta ücretsiz sunulacaktır. İleride spor tesisleriyle iş birlikleri, sponsorlu etkinlikler ve premium organizatör özellikleri değerlendirilebilir. Öncelikli hedefim kullanıcıların uygulamayı düzenli kullanmasını sağlamaktır.
+
+### 12. Technical risks and how you will manage them (about 600 characters)
+1. Yanlış yoklama yapılması: Kullanıcıların güvenilirlik puanları haksız etkilenebilir. Çözümüm katılım kayıtlarını saklamak, yedek planım ise itirazları manuel incelemektir.
+2. OTP doğrulama sorunları: Giriş kodu gecikebilir. Çözümüm yeniden gönderme ve süre kontrolü, yedek planım farklı e-posta sağlayıcısı kullanmaktır.
+3. Eş zamanlı kayıt: Etkinlik kapasitesi aşılabilir. Çözümüm sunucu tarafında kapasite kontrolü, yedek planım bekleme listesi oluşturmaktır.
+
+Seçtiğim mağaza Apple App Store'dur. Apple Developer Program yıllık 99 USD'dir. Uygulama incelemesi ve TestFlight test süreci için ayrıca zaman ayıracağım.
+
 
 ## Change log
 - 2026-10-17 | TC-002-02 |  Branş seçilmeden ajandaya geçilmeye çalışıldığında ne olacağını kontrol eden test ekledim.
