@@ -54,5 +54,12 @@
         "functional":  false,
         "priority":  "could",
         "acceptance":  "Ağ trafiği izlendiğinde e-posta ve oturum belirteçleri düz metin olarak iletilmez, veritabanında OTP kodları düz metin olarak tutulmaz."
-    }
+    },
+    {
+  "id": "REQ-009",
+  "description": "Spor asistanı: Kullanıcının futbol, basketbol, yüzme, koşu ve triatlon hakkındaki sorularına yardımcı olması",
+  "functional": true,
+  "priority": "must",
+  "acceptance": "Her kullanıcının günde en fazla 20 mesaj gönderebilmesi"
+}
 ]

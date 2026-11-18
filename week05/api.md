@@ -9,3 +9,4 @@
 | GET | /sports | Authorization: Bearer token | 200 {"sports": ["football", "basketball", "running", "swimming", "triathlon"]} | 401: Giriş gerekli | REQ-002 |
 | GET | /events | Authorization: Bearer token | 200 {"events": []} | 401: Giriş gerekli | REQ-003 |
 | POST | /events | {"sport": "football", "date": "2026-11-20", "time": "15:00", "location": "Bakırköy"} | 201 {"id": 1, "sport": "football", "date": "2026-11-20", "time": "15:00", "location": "Bakırköy"} | 400: Eksik veya geçersiz bilgi; 401: Giriş gerekli | REQ-003 |
+| POST | /chat | {"message":"Ko?u antrenman? nas?l planlan?r?"} + Authorization: Bearer token | 200 {"answer":"..."} | 401: Giri? gerekli; 429: G?nl?k mesaj s?n?r?; 503: LLM servisi kullan?lam?yor | REQ-009 |

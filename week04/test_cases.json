@@ -120,8 +120,20 @@
   ],
   "expected": "Geçersiz e-posta nedeniyle istek reddedilir ve kullanıcıya doğrulama hatası gösterilir."
   ,"run": "web"
-}
-
+},
+  {
+    "id": "TC-009-01",
+    "req": "REQ-009",
+    "title": "Spor sohbet botuna soru gönderme testi",
+    "precondition": "SportSync hesabında oturumun açık olması",
+    "steps": [
+  "SportSync uygulamasına giriş yapmak.",
+  "Sohbet ekranını açıp futbol veya yüzme hakkında bir soru yazmak.",
+  "Gönder butonuna basıp yapay zekâ yanıtını kontrol etmek."
+],
+    "expected": "Gönderilen spor sorusunun yanıtının ekranda AI answer etiketiyle görünmesi",
+    "run": "manual"
+  }
 
   ]
 }

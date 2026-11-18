@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-const API_URL = 'http://10.70.89.135:8000';
+const API_URL = 'http://192.168.1.15:8000';
 
 const sportNames: Record<string, string> = {
   football: '⚽ Futbol',

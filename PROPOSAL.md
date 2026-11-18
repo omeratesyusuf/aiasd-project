@@ -81,3 +81,4 @@ Seçtiğim mağaza Apple App Store'dur. Apple Developer Program yıllık 99 USD'
 
 - 2026-10-17 | §12 | Google Play'i başvuru sürecinin daha kolay olacağını düşündüğün için ilk mağaza olarak seçtim.Apple cihaz da kullandığın için SportSync'i iPhone'unda da kullanmak istiyorum.İleride Apple App Store'da da yayımlamayı planlıyorum.
 - 2026-10-17 | §12 | Uygulama mağazasını Google Play'den Apple App Store'a değiştirdim. Apple Developer Program başvurusunu yaptım.
+- 2026-11-18 | REQ-009 | SportSync'e spor asistanı ekleme kararı.Antrenman sorularına yardımcı olması. Günlük 20 mesaj sınırı.
