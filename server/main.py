@@ -3,13 +3,16 @@ SportSync - FastAPI Server
 Week 6: Course login integration
 """
 
+from typing import Annotated
+
 from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from server import course_login
+from server.chat import ChatRequest
+from server.chat import chat as chat_handler
 from server.course_login import current_user
 from server.events import router as events_router
-from server.chat import ChatRequest, chat as chat_handler
 from server.sports import router as sports_router
 
 app = FastAPI(title="SportSync")
@@ -20,10 +23,13 @@ app.include_router(sports_router)
 app.include_router(events_router)
 
 
-
 @app.post("/chat")
-def chat_endpoint(body: ChatRequest, user=Depends(current_user)):
+def chat_endpoint(
+    body: ChatRequest,
+    user: Annotated[str, Depends(current_user)],
+):
     return chat_handler(body, user)
+
 
 
 @app.get("/health")
