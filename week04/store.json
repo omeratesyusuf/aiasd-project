@@ -23,6 +23,29 @@
     "app_name": "SportSync",
     "package": "com.omerates.sportsync",
     "evidence": "apple-s2.png"
+  },
+  "S3": {
+    "date": "2026-11-21",
+    "track": "TestFlight",
+    "version": "1.0.0 (2)",
+    "classmate_testers": [
+  "240501020",
+  "230501027",
+  "230501028",
+  "220501003",
+  "240501005",
+  "240501019"
+],
+"other_testers": [
+  "Emir Ahmet Başdemir",
+  "Sude Gündoğan",
+  "Berke Aday",
+  "Berke Yağız Kalafat",
+  "Şifa Bektaş",
+  "İkranur Rogob"
+],
+    "privacy_url": "https://github.com/omeratesyusuf/aiasd-project/blob/main/PRIVACY.md",
+    "evidence": "testflight-s3.png"
   }
 }
 
