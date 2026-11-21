@@ -31,7 +31,6 @@ def chat_endpoint(
     return chat_handler(body, user)
 
 
-
 @app.get("/health")
 def health() -> dict:
     """Sunucunun çalışıp çalışmadığını kontrol eder."""
@@ -39,6 +38,3 @@ def health() -> dict:
 
 
 app.mount("/web", StaticFiles(directory="web", html=True), name="web")
-
-
-
