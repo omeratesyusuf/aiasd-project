@@ -5,44 +5,122 @@ import {
   View, Text, TextInput, TouchableOpacity,
   ScrollView, StyleSheet, Alert
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 
-const sports = ['Triatlon', 'Koşu', 'Yüzme', 'Futbol', 'Basketbol'];
+const sports = ['Triatlon', 'KoÅŸu', 'YÃ¼zme', 'Futbol', 'Basketbol'];
 const ages = ['18-25', '26-35', '36+'];
+const API_URL = 'https://aiasd-project-q9rz.onrender.com';
+
+const sportCodes: Record<string, string> = {
+  Triatlon: 'triathlon',
+  KoÅŸu: 'running',
+ 'Yüzme': 'swimming',
+  Futbol: 'football',
+  Basketbol: 'basketball',
+};
 
 export default function CreateEventScreen() {
   const router = useRouter();
+  const { token } = useLocalSearchParams<{ token: string }>();
 
   const [sport, setSport] = useState('Triatlon');
   const [date, setDate] = useState('2026-11-07');
   const [time, setTime] = useState('10:00');
-  const [location, setLocation] = useState('Bakırköy');
+  const [location, setLocation] = useState('BakÄ±rkÃ¶y');
   const [age, setAge] = useState('18-25');
   const [created, setCreated] = useState(false);
+  const [events, setEvents] = useState<any[]>([]);
 
-  function createEvent() {
-    if (!sport || !date.trim() || !time.trim() || !location.trim()) {
-      Alert.alert('Eksik bilgi', 'Lütfen spor, tarih, saat ve konum alanlarını doldurun.');
+async function loadEvents() {
+  if (!token) {
+    Alert.alert('Hata', 'Ã–nce giriÅŸ yapmalÄ±sÄ±n.');
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/events`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      Alert.alert('Hata', 'Etkinlikler yÃ¼klenemedi.');
       return;
     }
-    setCreated(true);
+
+    setEvents(result.events || []);
+  } catch {
+    Alert.alert('Hata', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
   }
+}
+
+  async function createEvent() {
+  if (!sport || !date.trim() || !time.trim() || !location.trim()) {
+    Alert.alert(
+      'Eksik bilgi',
+      'LÃ¼tfen spor, tarih, saat ve konum alanlarÄ±nÄ± doldurun.'
+    );
+    return;
+  }
+
+  if (!token) {
+    Alert.alert('Hata', 'Oturum bulunamadÄ±. Tekrar giriÅŸ yap.');
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/events`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        sport: sportCodes[sport],
+        date: date.trim(),
+        time: time.trim(),
+        location: location.trim(),
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      Alert.alert(
+        'Hata',
+        typeof result.detail === 'string'
+          ? result.detail
+          : 'Etkinlik oluÅŸturulamadÄ±.'
+      );
+      return;
+    }
+
+    setCreated(true);
+    Alert.alert('BaÅŸarÄ±lÄ±', 'Etkinlik sunucuya kaydedildi!');
+  } catch {
+    Alert.alert('BaÄŸlantÄ± hatasÄ±', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
+  }
+}
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>SportSync</Text>
-      <Text style={styles.subtitle}>Etkinlik Oluştur</Text>
+      <Text style={styles.subtitle}>Etkinlik OluÅŸtur</Text>
 
       {created ? (
         <View style={styles.card}>
-          <Text style={styles.success}>Etkinlik Oluşturuldu ✓</Text>
+          <Text style={styles.success}>Etkinlik OluÅŸturuldu âœ“</Text>
           <Text style={styles.detail}>Spor: {sport}</Text>
           <Text style={styles.detail}>Tarih: {date}</Text>
           <Text style={styles.detail}>Saat: {time}</Text>
           <Text style={styles.detail}>Konum: {location}</Text>
-          <Text style={styles.detail}>Yaş aralığı: {age}</Text>
+          <Text style={styles.detail}>YaÅŸ aralÄ±ÄŸÄ±: {age}</Text>
           <Text style={styles.info}>
-            Bu ekran bir prototiptir. Etkinlik henüz sunucuya kaydedilmez.
+            Bu ekran bir prototiptir. Etkinlik henÃ¼z sunucuya kaydedilmez.
           </Text>
           <TouchableOpacity
             style={styles.button}
@@ -53,7 +131,7 @@ export default function CreateEventScreen() {
         </View>
       ) : (
         <View style={styles.card}>
-          <Text style={styles.label}>Spor Branşı</Text>
+          <Text style={styles.label}>Spor BranÅŸÄ±</Text>
           <View style={styles.options}>
             {sports.map((item) => (
               <TouchableOpacity
@@ -90,10 +168,10 @@ export default function CreateEventScreen() {
             style={styles.input}
             value={location}
             onChangeText={setLocation}
-            placeholder="Bakırköy"
+            placeholder="BakÄ±rkÃ¶y"
           />
 
-          <Text style={styles.label}>Yaş Aralığı</Text>
+          <Text style={styles.label}>YaÅŸ AralÄ±ÄŸÄ±</Text>
           <View style={styles.options}>
             {ages.map((item) => (
               <TouchableOpacity
@@ -110,13 +188,41 @@ export default function CreateEventScreen() {
           </View>
 
           <TouchableOpacity style={styles.button} onPress={createEvent}>
-            <Text style={styles.buttonText}>Etkinlik Oluştur</Text>
+            <Text style={styles.buttonText}>Etkinlik OluÅŸtur</Text>
           </TouchableOpacity>
         </View>
       )}
+<View style={styles.card}>
+  <Text style={styles.subtitle}>Mevcut Etkinlikler</Text>
 
+  <TouchableOpacity
+    style={styles.button}
+    onPress={loadEvents}
+  >
+    <Text style={styles.buttonText}>
+      Etkinlikleri Listele
+    </Text>
+  </TouchableOpacity>
+
+  {events.map((event, index) => (
+    <View key={event.id ?? index} style={styles.card}>
+      <Text style={styles.detail}>
+        Spor: {event.sport}
+      </Text>
+      <Text style={styles.detail}>
+        Tarih: {event.date}
+      </Text>
+      <Text style={styles.detail}>
+        Saat: {event.time}
+      </Text>
+      <Text style={styles.detail}>
+        Konum: {event.location}
+      </Text>
+    </View>
+  ))}
+</View>
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={styles.back}>← Ana Sayfaya Dön</Text>
+        <Text style={styles.back}>â† Ana Sayfaya DÃ¶n</Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -213,3 +319,4 @@ const styles = StyleSheet.create({
     fontSize: 16
   }
 });
+

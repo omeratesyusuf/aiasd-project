@@ -1,9 +1,9 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
 // serves: REQ-009
-const API_URL = 'http://192.168.1.15:8000';
+const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
 export default function ChatScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
@@ -75,3 +75,4 @@ export default function ChatScreen() {
     </ScrollView>
   );
 }
+

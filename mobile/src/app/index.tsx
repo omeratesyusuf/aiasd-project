@@ -15,14 +15,14 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-const API_URL = 'http://192.168.1.15:8000';
+const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
 const sportNames: Record<string, string> = {
-  football: '⚽ Futbol',
-  basketball: '🏀 Basketbol',
-  running: '🏃 Koşu',
-  swimming: '🏊 Yüzme',
-  triathlon: '🚴 Triatlon',
+  football: 'âš½ Futbol',
+  basketball: 'ğŸ€ Basketbol',
+  running: 'ğŸƒ KoÅŸu',
+  swimming: 'ğŸŠ YÃ¼zme',
+  triathlon: 'ğŸš´ Triatlon',
 };
 
 export default function SportSync() {
@@ -39,7 +39,7 @@ export default function SportSync() {
 
   async function sendCode() {
     if (!email.trim()) {
-      Alert.alert('Uyarı', 'E-posta adresini gir.');
+      Alert.alert('UyarÄ±', 'E-posta adresini gir.');
       return;
     }
 
@@ -55,15 +55,15 @@ export default function SportSync() {
       const result = await response.json();
 
       if (!response.ok) {
-        Alert.alert('Hata', result.detail || 'Kod gönderilemedi.');
+        Alert.alert('Hata', result.detail || 'Kod gÃ¶nderilemedi.');
         return;
       }
 
       setCode('');
       setStep('code');
-      Alert.alert('Başarılı', 'E-postana gelen 4 haneli kodu gir.');
+      Alert.alert('BaÅŸarÄ±lÄ±', 'E-postana gelen 4 haneli kodu gir.');
     } catch {
-      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
+      Alert.alert('Hata', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
     } finally {
       setLoading(false);
     }
@@ -71,7 +71,7 @@ export default function SportSync() {
 
   async function verifyCode() {
     if (!/^\d{4}$/.test(code)) {
-      Alert.alert('Uyarı', '4 haneli kodu gir.');
+      Alert.alert('UyarÄ±', '4 haneli kodu gir.');
       return;
     }
 
@@ -90,7 +90,7 @@ export default function SportSync() {
       const result = await response.json();
 
       if (!response.ok || !result.token) {
-        Alert.alert('Hata', result.detail || 'Kod yanlış veya süresi dolmuş.');
+        Alert.alert('Hata', result.detail || 'Kod yanlÄ±ÅŸ veya sÃ¼resi dolmuÅŸ.');
         return;
       }
 
@@ -108,7 +108,7 @@ export default function SportSync() {
       if (!meResponse.ok) {
         Alert.alert(
           'Hata',
-          meResult.detail || 'Oturum doğrulanamadı.'
+          meResult.detail || 'Oturum doÄŸrulanamadÄ±.'
         );
         return;
       }
@@ -119,7 +119,7 @@ export default function SportSync() {
 
       await loadSports(sessionToken);
     } catch {
-      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
+      Alert.alert('Hata', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
     } finally {
       setLoading(false);
     }
@@ -137,13 +137,13 @@ export default function SportSync() {
       const result = await response.json();
 
       if (!response.ok) {
-        Alert.alert('Hata', result.detail || 'Sporlar yüklenemedi.');
+        Alert.alert('Hata', result.detail || 'Sporlar yÃ¼klenemedi.');
         return;
       }
 
       setSports(result.sports || []);
     } catch {
-      Alert.alert('Hata', 'Spor listesine bağlanılamadı.');
+      Alert.alert('Hata', 'Spor listesine baÄŸlanÄ±lamadÄ±.');
     }
   }
 
@@ -164,7 +164,7 @@ export default function SportSync() {
     >
       <Text style={styles.title}>SportSync</Text>
       <Text style={styles.subtitle}>
-        Spor arkadaşlarınla buluş!
+        Spor arkadaÅŸlarÄ±nla buluÅŸ!
       </Text>
 
       {step === 'email' && (
@@ -186,8 +186,8 @@ export default function SportSync() {
           >
             <Text style={styles.buttonText}>
               {loading
-                ? 'Gönderiliyor...'
-                : 'Doğrulama Kodu Gönder'}
+                ? 'GÃ¶nderiliyor...'
+                : 'DoÄŸrulama Kodu GÃ¶nder'}
             </Text>
           </TouchableOpacity>
         </>
@@ -196,7 +196,7 @@ export default function SportSync() {
       {step === 'code' && (
         <>
           <Text style={styles.info}>
-            {email} adresine gönderilen kodu gir.
+            {email} adresine gÃ¶nderilen kodu gir.
           </Text>
 
           <TextInput
@@ -216,7 +216,7 @@ export default function SportSync() {
             <Text style={styles.buttonText}>
               {loading
                 ? 'Kontrol ediliyor...'
-                : 'Kodu Doğrula'}
+                : 'Kodu DoÄŸrula'}
             </Text>
           </TouchableOpacity>
 
@@ -224,7 +224,7 @@ export default function SportSync() {
             onPress={() => setStep('email')}
           >
             <Text style={styles.link}>
-              E-postaya geri dön
+              E-postaya geri dÃ¶n
             </Text>
           </TouchableOpacity>
         </>
@@ -233,15 +233,15 @@ export default function SportSync() {
       {step === 'home' && (
         <>
           <Text style={styles.success}>
-            Giriş başarılı! 🎉
+            GiriÅŸ baÅŸarÄ±lÄ±! ğŸ‰
           </Text>
 
           <Text style={styles.info}>
-            Giriş yapan: {loggedInEmail}
+            GiriÅŸ yapan: {loggedInEmail}
           </Text>
 
           <Text style={styles.sectionTitle}>
-            Spor Branşları
+            Spor BranÅŸlarÄ±
           </Text>
 
           {loading && (
@@ -269,7 +269,7 @@ export default function SportSync() {
 
           {selectedSport !== '' && (
             <Text style={styles.selectedText}>
-              Seçilen branş:{' '}
+              SeÃ§ilen branÅŸ:{' '}
               {sportNames[selectedSport] ||
                 selectedSport}
             </Text>
@@ -280,16 +280,21 @@ export default function SportSync() {
             onPress={() => loadSports(token)}
           >
             <Text style={styles.buttonText}>
-              Sporları Yenile
+              SporlarÄ± Yenile
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.button}
-            onPress={() => router.push('/create-event')}
+            onPress={() =>
+  router.push({
+    pathname: '/create-event',
+    params: { token },
+  })
+}
           >
             <Text style={styles.buttonText}>
-              + Etkinlik Oluştur
+              + Etkinlik OluÅŸtur
             </Text>
           </TouchableOpacity>
 
@@ -298,7 +303,7 @@ export default function SportSync() {
             onPress={logout}
           >
             <Text style={styles.buttonText}>
-              Çıkış Yap
+              Ã‡Ä±kÄ±ÅŸ Yap
             </Text>
           </TouchableOpacity>
         </>
@@ -404,3 +409,4 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 });
+
