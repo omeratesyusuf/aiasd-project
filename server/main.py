@@ -9,6 +9,9 @@ from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from server import course_login
+from server.brevo_mail import send_brevo_email
+
+course_login._deliver = send_brevo_email
 from server.chat import ChatRequest
 from server.chat import chat as chat_handler
 from server.course_login import current_user
