@@ -45,6 +45,11 @@ def send_brevo_email(email: str, code: str) -> None:
                     detail="Brevo did not accept the email",
                 )
     except urllib.error.HTTPError as error:
+        error_body = error.read().decode("utf-8", errors="replace")
+        print(
+            f"Brevo API HTTP {error.code}: {error_body}",
+            flush=True,
+        )
         raise HTTPException(
             status_code=503,
             detail=f"Brevo API HTTP {error.code}",
