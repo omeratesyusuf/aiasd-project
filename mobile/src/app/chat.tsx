@@ -7,6 +7,7 @@ import {
 import { useLocalSearchParams } from 'expo-router';
 
 // serves: REQ-009
+// serves: REQ-010
 const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
 type ChatAnswer = {
