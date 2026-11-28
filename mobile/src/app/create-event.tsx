@@ -1,4 +1,4 @@
-
+﻿
  // serves: REQ-003
 import React, { useState } from 'react';
 import {
@@ -7,14 +7,14 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 
-const sports = ['Triatlon', 'KoÅŸu', 'YÃ¼zme', 'Futbol', 'Basketbol'];
+const sports = ['Triatlon', 'Koşu', 'Yüzme', 'Futbol', 'Basketbol'];
 const ages = ['18-25', '26-35', '36+'];
 const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
 const sportCodes: Record<string, string> = {
   Triatlon: 'triathlon',
-  KoÅŸu: 'running',
- 'Yüzme': 'swimming',
+  Koşu: 'running',
+  Yüzme: 'swimming',
   Futbol: 'football',
   Basketbol: 'basketball',
 };
@@ -26,7 +26,7 @@ export default function CreateEventScreen() {
   const [sport, setSport] = useState('Triatlon');
   const [date, setDate] = useState('2026-11-07');
   const [time, setTime] = useState('10:00');
-  const [location, setLocation] = useState('BakÄ±rkÃ¶y');
+  const [location, setLocation] = useState('Bakırköy');
   const [age, setAge] = useState('18-25');
   const [created, setCreated] = useState(false);
   const [events, setEvents] = useState<any[]>([]);
@@ -84,6 +84,7 @@ async function loadEvents() {
         date: date.trim(),
         time: time.trim(),
         location: location.trim(),
+        age_range: age,
       }),
     });
 
@@ -100,7 +101,7 @@ async function loadEvents() {
     }
 
     setCreated(true);
-    Alert.alert('BaÅŸarÄ±lÄ±', 'Etkinlik sunucuya kaydedildi!');
+    Alert.alert('Başarılı', 'Etkinlik sunucuya kaydedildi!');
   } catch {
     Alert.alert('BaÄŸlantÄ± hatasÄ±', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
   }
@@ -109,7 +110,7 @@ async function loadEvents() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>SportSync</Text>
-      <Text style={styles.subtitle}>Etkinlik OluÅŸtur</Text>
+      <Text style={styles.subtitle}>Etkinlik Oluştur</Text>
 
       {created ? (
         <View style={styles.card}>
@@ -120,7 +121,7 @@ async function loadEvents() {
           <Text style={styles.detail}>Konum: {location}</Text>
           <Text style={styles.detail}>YaÅŸ aralÄ±ÄŸÄ±: {age}</Text>
           <Text style={styles.info}>
-            Bu ekran bir prototiptir. Etkinlik henÃ¼z sunucuya kaydedilmez.
+           Etkinliğiniz başarıyla sunucuya kaydedildi.
           </Text>
           <TouchableOpacity
             style={styles.button}
@@ -171,7 +172,7 @@ async function loadEvents() {
             placeholder="BakÄ±rkÃ¶y"
           />
 
-          <Text style={styles.label}>YaÅŸ AralÄ±ÄŸÄ±</Text>
+          <Text style={styles.label}>Yaş aralığı</Text>
           <View style={styles.options}>
             {ages.map((item) => (
               <TouchableOpacity
@@ -188,7 +189,7 @@ async function loadEvents() {
           </View>
 
           <TouchableOpacity style={styles.button} onPress={createEvent}>
-            <Text style={styles.buttonText}>Etkinlik OluÅŸtur</Text>
+            <Text style={styles.buttonText}>Etkinlik Oluştur</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -222,7 +223,7 @@ async function loadEvents() {
   ))}
 </View>
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={styles.back}>â† Ana Sayfaya DÃ¶n</Text>
+        <Text style={styles.back}>â† Ana Sayfaya Dön</Text>
       </TouchableOpacity>
     </ScrollView>
   );
