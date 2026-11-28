@@ -46,7 +46,16 @@
 ],
     "privacy_url": "https://github.com/omeratesyusuf/aiasd-project/blob/main/PRIVACY.md",
     "evidence": "testflight-s3.png"
-  }
+  },
+"S4": {
+  "date": "2026-11-28",
+  "track": "TestFlight",
+  "version": "1.0.0 (7)",
+  "testers_in_lecture": [],
+  "testers_outside": [],
+  "bugs": 0,
+  "fixed": 0
+}
 }
 
 
