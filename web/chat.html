@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SportSync AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 24px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px #00000015;
+        }
+
+        h1 { color: #2563eb; }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .answer {
+            background: #f8fafc;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .report {
+            background: white;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+        }
+
+        a { color: #2563eb; }
+    </style>
+</head>
+
+<body>
+    <!-- serves: REQ-009 -->
+    <!-- serves: REQ-010 -->
+
+    <main>
+        <h1>SportSync AI</h1>
+        <p>Spor ve antrenman sorularını sor.</p>
+
+        <div id="answers"></div>
+
+        <form id="chatForm">
+            <textarea
+                id="message"
+                rows="4"
+                maxlength="1000"
+                placeholder="Sorunu yaz..."
+                required
+            ></textarea>
+
+            <button id="sendButton" type="submit">
+                Gönder
+            </button>
+        </form>
+
+        <p id="status" role="status"></p>
+
+        <a href="/web/index.html">Ana sayfaya dön</a>
+    </main>
+
+    <script>
+        const token = sessionStorage.getItem("token");
+        const status = document.getElementById("status");
+        const answers = document.getElementById("answers");
+        const sendButton = document.getElementById("sendButton");
+
+        function loginAgain() {
+            sessionStorage.removeItem("token");
+            window.location.replace("/web/login.html");
+        }
+
+        if (!token) {
+            loginAgain();
+        }
+
+        function addAnswer(question, answer) {
+            const card = document.createElement("div");
+            card.className = "answer";
+
+            const questionText = document.createElement("p");
+            questionText.textContent = "Sen: " + question;
+
+            const answerText = document.createElement("p");
+            answerText.textContent = "AI answer: " + answer;
+
+            const reportButton = document.createElement("button");
+            reportButton.className = "report";
+            reportButton.textContent = "Bildir (Report)";
+
+            reportButton.addEventListener("click", async () => {
+                reportButton.disabled = true;
+
+                try {
+                    const response = await fetch("/chat/report", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + token
+                        },
+                        body: JSON.stringify({
+                            message: question,
+                            answer: answer,
+                            reason: "Kullanıcı cevabı hatalı veya uygunsuz buldu."
+                        })
+                    });
+
+                    if (response.status === 401) {
+                        loginAgain();
+                        return;
+                    }
+
+                    if (response.status === 201) {
+                        reportButton.textContent = "Bildirimin alındı.";
+                        status.textContent = "Bildirim başarıyla gönderildi.";
+                    } else {
+                        status.textContent = "Bildirim gönderilemedi.";
+                        reportButton.disabled = false;
+                    }
+
+                } catch {
+                    status.textContent = "Sunucuya bağlanılamadı.";
+                    reportButton.disabled = false;
+                }
+            });
+
+            card.append(questionText, answerText, reportButton);
+            answers.appendChild(card);
+        }
+
+        document.getElementById("chatForm")
+            .addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            if (!token) {
+                loginAgain();
+                return;
+            }
+
+            const input = document.getElementById("message");
+            const question = input.value.trim();
+
+            if (!question) return;
+
+            sendButton.disabled = true;
+            status.textContent = "Yanıt hazırlanıyor...";
+
+            try {
+                const response = await fetch("/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({
+                        message: question
+                    })
+                });
+
+                if (response.status === 401) {
+                    loginAgain();
+                    return;
+                }
+
+                if (response.status === 429) {
+                    status.textContent = "Günlük mesaj hakkın doldu.";
+                    return;
+                }
+
+                if (response.status === 503) {
+                    status.textContent = "AI servisi şu anda kullanılamıyor.";
+                    return;
+                }
+
+                if (!response.ok) {
+                    status.textContent = "Mesaj gönderilemedi.";
+                    return;
+                }
+
+                const data = await response.json();
+
+                addAnswer(question, data.answer);
+
+                input.value = "";
+                status.textContent = "";
+
+            } catch {
+                status.textContent = "Sunucuya bağlanılamadı.";
+            } finally {
+                sendButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
