@@ -54,7 +54,7 @@ Bağımsız beta testleri neden yapılamadı? → Apple inceleme onayı henüz g
 
 <!-- The total coverage of server/ from `pytest --cov=server --cov-report=term`, and the ids of the chatbot's server tests. -->
 Bilgi	Değer
-Coverage	%84
+Coverage 84%
 Başarılı otomatik test	23
 Başarısız test	0
 Chatbot testleri	TC-009-02, TC-009-03, TC-009-04, TC-009-05
