@@ -133,7 +133,62 @@
 ],
     "expected": "Gönderilen spor sorusunun yanıtının ekranda AI answer etiketiyle görünmesi",
     "run": "manual"
-  }
+  },
+{
+  "id": "TC-010-01",
+  "req": "REQ-010",
+  "title": "Chatbot cevabını bildirme testi.",
+  "precondition": "Kullanıcının oturum açmış olması.",
+  "steps": [
+    "Chatbot cevabının ve bildirim nedeninin sunucuya gönderilmesi."
+  ],
+  "expected": "Sunucunun HTTP 201 kodunu döndürmesi ve bildirimin kaydedilmesi.",
+  "run": "server"
+},
+{
+  "id": "TC-009-02",
+  "req": "REQ-009",
+  "title": "Chatbotun cevap vermesi",
+  "precondition": "Açık oturum, çalışan sahte model",
+  "steps": [
+    "/chat adresine spor sorusu gönderme"
+  ],
+  "expected": "HTTP 200, chatbot cevabı",
+  "run": "server"
+},
+{
+  "id": "TC-009-03",
+  "req": "REQ-009",
+  "title": "Yetkisiz erişim",
+  "precondition": "Oturum kapalı",
+  "steps": [
+    "Token olmadan /chat isteği"
+  ],
+  "expected": "HTTP 401, isteğin reddedilmesi",
+  "run": "server"
+},
+{
+  "id": "TC-009-04",
+  "req": "REQ-009",
+  "title": "Günlük mesaj sınırı",
+  "precondition": "Açık oturum",
+  "steps": [
+    "20 başarılı mesaj, ardından 21. mesaj"
+  ],
+  "expected": "HTTP 429, mesaj sınırı uyarısı",
+  "run": "server"
+},
+{
+  "id": "TC-009-05",
+  "req": "REQ-009",
+  "title": "LLM servis hatası",
+  "precondition": "Açık oturum, hata veren sahte model",
+  "steps": [
+    "Chatbota soru gönderme"
+  ],
+  "expected": "HTTP 503, servis hatası",
+  "run": "server"
+}
 
   ]
 }
