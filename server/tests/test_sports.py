@@ -5,6 +5,14 @@ from server.main import app
 client = TestClient(app)
 
 
-def test_TC_002_01_sports_requires_login():
+def test_guest_can_view_sports():
     response = client.get("/sports")
-    assert response.status_code == 401
+
+    assert response.status_code == 200
+    assert response.json()["sports"] == [
+        "football",
+        "basketball",
+        "running",
+        "swimming",
+        "triathlon",
+    ]

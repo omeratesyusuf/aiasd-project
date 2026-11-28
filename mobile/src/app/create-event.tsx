@@ -32,32 +32,23 @@ export default function CreateEventScreen() {
   const [events, setEvents] = useState<any[]>([]);
 
 async function loadEvents() {
-  if (!token) {
-    Alert.alert('Hata', 'Ã–nce giriÅŸ yapmalÄ±sÄ±n.');
-    return;
-  }
-
   try {
     const response = await fetch(`${API_URL}/events`, {
       method: 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
     });
 
     const result = await response.json();
 
     if (!response.ok) {
-      Alert.alert('Hata', 'Etkinlikler yÃ¼klenemedi.');
+      Alert.alert('Hata', 'Etkinlikler yüklenemedi.');
       return;
     }
 
     setEvents(result.events || []);
   } catch {
-    Alert.alert('Hata', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
+    Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
   }
 }
-
   async function createEvent() {
   if (!sport || !date.trim() || !time.trim() || !location.trim()) {
     Alert.alert(
@@ -110,9 +101,15 @@ async function loadEvents() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>SportSync</Text>
-      <Text style={styles.subtitle}>Etkinlik Oluştur</Text>
+     <Text style={styles.subtitle}>
+  {token ? 'Etkinlik Oluştur' : 'Mevcut Etkinlikler'}
+</Text>
 
-      {created ? (
+    {!token ? (
+  <Text style={styles.info}>
+    Etkinlik oluşturmak için giriş yapmalısın.
+  </Text>
+) : created ? (
         <View style={styles.card}>
           <Text style={styles.success}>Etkinlik OluÅŸturuldu âœ“</Text>
           <Text style={styles.detail}>Spor: {sport}</Text>

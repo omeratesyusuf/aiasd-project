@@ -1,7 +1,8 @@
 from datetime import date, time
 from itertools import count
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from server.course_login import current_user
 from pydantic import BaseModel, Field, field_validator
 
 router = APIRouter(prefix="/events", tags=["events"])
@@ -27,7 +28,7 @@ class EventCreate(BaseModel):
 
 
 @router.post("", status_code=201)
-def create_event(event: EventCreate):
+def create_event(event: EventCreate, user: str = Depends(current_user)):
     new_event = {
         "id": next(next_id),
         **event.model_dump(mode="json"),

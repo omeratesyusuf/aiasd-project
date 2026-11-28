@@ -2,8 +2,7 @@
  // serves: REQ-001
  // serves: REQ-002
 
-import React, { useState } from 'react';
-import {
+import React, { useState, useEffect } from 'react';import {
   View,
   Text,
   TextInput,
@@ -34,8 +33,23 @@ export default function SportSync() {
   const [token, setToken] = useState('');
   const [sports, setSports] = useState<string[]>([]);
   const [selectedSport, setSelectedSport] = useState('');
-  const [step, setStep] = useState<'email' | 'code' | 'home'>('email');
+  const [step, setStep] = useState<'email' | 'code' | 'home'>('home');
   const [loading, setLoading] = useState(false);
+useEffect(() => {
+  loadSports('');
+}, []);
+
+function openCreateEvent() {
+  if (!token) {
+    setStep('email');
+    return;
+  }
+
+  router.push({
+    pathname: '/create-event',
+    params: { token },
+  });
+}
 
   async function sendCode() {
     if (!email.trim()) {
@@ -154,7 +168,8 @@ export default function SportSync() {
     setToken('');
     setSports([]);
     setSelectedSport('');
-    setStep('email');
+    setStep('home');
+loadSports('');
   }
 
   return (
@@ -192,7 +207,20 @@ export default function SportSync() {
           </TouchableOpacity>
         </>
       )}
-
+{step !== 'home' && (
+  <TouchableOpacity
+    style={styles.logoutButton}
+    disabled={loading}
+    onPress={() => {
+      setCode('');
+      setStep('home');
+    }}
+  >
+    <Text style={styles.buttonText}>
+      Misafir Olarak Devam Et
+    </Text>
+  </TouchableOpacity>
+)}
       {step === 'code' && (
         <>
           <Text style={styles.info}>
@@ -233,12 +261,14 @@ export default function SportSync() {
       {step === 'home' && (
         <>
           <Text style={styles.success}>
-            GiriÅŸ baÅŸarÄ±lÄ±! ğŸ‰
-          </Text>
+  {token ? 'Giriş başarılı!' : 'SportSync’e hoş geldin!'}
+</Text>
 
-          <Text style={styles.info}>
-            GiriÅŸ yapan: {loggedInEmail}
-          </Text>
+<Text style={styles.info}>
+  {token
+    ? `Giriş yapan: ${loggedInEmail}`
+    : 'Misafir olarak devam ediyorsun.'}
+</Text>
 
           <Text style={styles.sectionTitle}>
             Spor BranÅŸlarÄ±
@@ -286,26 +316,40 @@ export default function SportSync() {
 
           <TouchableOpacity
             style={styles.button}
-            onPress={() =>
-  router.push({
-    pathname: '/create-event',
-    params: { token },
-  })
-}
+            onPress={openCreateEvent}
           >
             <Text style={styles.buttonText}>
               + Etkinlik OluÅŸtur
             </Text>
           </TouchableOpacity>
+<TouchableOpacity
+  style={styles.button}
+  onPress={() =>
+    router.push({
+      pathname: '/create-event',
+      params: { token },
+    })
+  }
+>
+  <Text style={styles.buttonText}>
+    Etkinlikleri Görüntüle
+  </Text>
+</TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.logoutButton}
-            onPress={logout}
-          >
-            <Text style={styles.buttonText}>
-              Ã‡Ä±kÄ±ÅŸ Yap
-            </Text>
-          </TouchableOpacity>
+  style={styles.logoutButton}
+  onPress={() => {
+    if (token) {
+      logout();
+    } else {
+      setStep('email');
+    }
+  }}
+>
+  <Text style={styles.buttonText}>
+    {token ? 'Çıkış Yap' : 'Giriş Yap'}
+  </Text>
+</TouchableOpacity>
         </>
       )}
     </ScrollView>
