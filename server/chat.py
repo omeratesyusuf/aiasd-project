@@ -31,3 +31,31 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
         raise HTTPException(503, "LLM API henüz yapılandırılmadı.")
 
     raise HTTPException(503, "LLM bağlantısı henüz tamamlanmadı.")
+class ChatReportRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+    answer: str = Field(min_length=1, max_length=5000)
+    reason: str = Field(min_length=1, max_length=500)
+
+
+chat_reports = []
+
+
+@router.post("/chat/report", status_code=201)
+def report_chat_answer(
+    body: ChatReportRequest,
+    user: str = Depends(current_user),
+):
+    report = {
+        "id": len(chat_reports) + 1,
+        "message": body.message,
+        "answer": body.answer,
+        "reason": body.reason,
+        "reported_by": user,
+    }
+
+    chat_reports.append(report)
+
+    return {
+        "success": True,
+        "report_id": report["id"],
+    }

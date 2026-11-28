@@ -1,18 +1,30 @@
+
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import {
+  View, Text, TextInput, TouchableOpacity,
+  ScrollView, Alert
+} from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
 // serves: REQ-009
 const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
+type ChatAnswer = {
+  message: string;
+  answer: string;
+};
+
 export default function ChatScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const [message, setMessage] = useState('');
-  const [answers, setAnswers] = useState<string[]>([]);
+  const [answers, setAnswers] = useState<ChatAnswer[]>([]);
   const [loading, setLoading] = useState(false);
+  const [reportingIndex, setReportingIndex] = useState<number | null>(null);
 
   async function sendMessage() {
-    if (!message.trim() || loading) return;
+    const question = message.trim();
+    if (!question || loading) return;
+
     setLoading(true);
 
     try {
@@ -22,7 +34,7 @@ export default function ChatScreen() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token || ''}`,
         },
-        body: JSON.stringify({ message: message.trim() }),
+        body: JSON.stringify({ message: question }),
       });
 
       const data = await response.json();
@@ -36,7 +48,10 @@ export default function ChatScreen() {
       } else if (!response.ok) {
         Alert.alert('Hata', data.detail || 'Mesaj gönderilemedi.');
       } else {
-        setAnswers(prev => [...prev, String(data.answer || '')]);
+        setAnswers(prev => [
+          ...prev,
+          { message: question, answer: String(data.answer || '') }
+        ]);
         setMessage('');
       }
     } catch {
@@ -46,16 +61,71 @@ export default function ChatScreen() {
     }
   }
 
+  async function reportAnswer(item: ChatAnswer, index: number) {
+    if (reportingIndex !== null) return;
+    setReportingIndex(index);
+
+    try {
+      const response = await fetch(`${API_URL}/chat/report`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token || ''}`,
+        },
+        body: JSON.stringify({
+          message: item.message,
+          answer: item.answer,
+          reason: 'Kullanıcı cevabı hatalı veya uygunsuz buldu.',
+        }),
+      });
+
+      if (response.status === 201) {
+        Alert.alert('Başarılı', 'Bildirimin alındı.');
+      } else if (response.status === 401) {
+        Alert.alert('Oturum', 'Tekrar giriş yapmalısın.');
+      } else {
+        Alert.alert('Hata', 'Bildirim gönderilemedi.');
+      }
+    } catch {
+      Alert.alert('Bağlantı hatası', 'Sunucuya ulaşılamadı.');
+    } finally {
+      setReportingIndex(null);
+    }
+  }
+
   return (
     <ScrollView contentContainerStyle={{ padding: 24, gap: 16 }}>
-      <Text style={{ fontSize: 26, fontWeight: 'bold' }}>SportSync AI</Text>
+      <Text style={{ fontSize: 26, fontWeight: 'bold' }}>
+        SportSync AI
+      </Text>
       <Text>Spor ve antrenman sorularını sor.</Text>
-      {answers.map((answer, index) => (
-        <View key={index}>
+
+      {answers.map((item, index) => (
+        <View key={index} style={{ gap: 8 }}>
+          <Text style={{ fontWeight: 'bold' }}>Sen</Text>
+          <Text>{item.message}</Text>
+
           <Text style={{ fontWeight: 'bold' }}>AI answer</Text>
-          <Text>{answer}</Text>
+          <Text>{item.answer}</Text>
+
+          <TouchableOpacity
+            onPress={() => reportAnswer(item, index)}
+            disabled={reportingIndex !== null}
+            style={{
+              alignSelf: 'flex-start',
+              borderWidth: 1,
+              borderColor: '#DC2626',
+              padding: 10,
+              borderRadius: 8,
+            }}
+          >
+            <Text style={{ color: '#DC2626' }}>
+              {reportingIndex === index ? 'Bildiriliyor...' : 'Bildir (Report)'}
+            </Text>
+          </TouchableOpacity>
         </View>
       ))}
+
       <TextInput
         placeholder="Sorunu yaz..."
         value={message}
@@ -63,10 +133,15 @@ export default function ChatScreen() {
         multiline
         style={{ padding: 14, borderWidth: 1, borderRadius: 10 }}
       />
+
       <TouchableOpacity
         onPress={sendMessage}
         disabled={loading}
-        style={{ backgroundColor: '#2563EB', padding: 16, borderRadius: 10 }}
+        style={{
+          backgroundColor: '#2563EB',
+          padding: 16,
+          borderRadius: 10,
+        }}
       >
         <Text style={{ color: 'white', textAlign: 'center' }}>
           {loading ? 'Gönderiliyor...' : 'Gönder'}
@@ -75,4 +150,3 @@ export default function ChatScreen() {
     </ScrollView>
   );
 }
-
