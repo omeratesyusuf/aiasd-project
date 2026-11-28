@@ -18,19 +18,65 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
 
 
+def ask_model(messages):
+    import requests
+
+    api_key = os.getenv("LLM_API_KEY")
+    model = os.getenv("LLM_MODEL", "gemini-2.5-flash")
+
+    if not api_key:
+        raise RuntimeError("LLM API key missing")
+
+    url = (
+        "https://generativelanguage.googleapis.com/"
+        f"v1beta/models/{model}:generateContent"
+    )
+
+    response = requests.post(
+        url,
+        headers={"x-goog-api-key": api_key},
+        json={
+            "contents": [
+                {
+                    "parts": [{"text": messages}]
+                }
+            ]
+        },
+        timeout=20,
+    )
+
+    response.raise_for_status()
+
+    answer = response.json()["candidates"][0]["content"]["parts"][0]["text"]
+
+    if not answer.strip():
+        raise RuntimeError("Empty model response")
+
+    return answer
+
+
 @router.post("/chat")
 def chat(body: ChatRequest, user: str = Depends(current_user)):
     today = date.today().isoformat()
     key = (user, today)
 
     if daily_counts[key] >= DAILY_LIMIT:
-        raise HTTPException(429, "Günlük mesaj sınırına ulaştınız.")
+        raise HTTPException(
+            status_code=429,
+            detail="Günlük mesaj sınırına ulaştınız.",
+        )
 
-    api_key = os.getenv("LLM_API_KEY")
-    if not api_key:
-        raise HTTPException(503, "LLM API henüz yapılandırılmadı.")
+    try:
+        answer = ask_model(body.message)
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="LLM servisi şu anda kullanılamıyor.",
+        )
 
-    raise HTTPException(503, "LLM bağlantısı henüz tamamlanmadı.")
+    daily_counts[key] += 1
+
+    return {"answer": answer}
 class ChatReportRequest(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
     answer: str = Field(min_length=1, max_length=5000)
