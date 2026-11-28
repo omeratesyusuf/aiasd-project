@@ -47,6 +47,26 @@ SportSync; futbol, basketbol, koşu, yüzme ve triatlon sporcuları için branş
   4. Sunucu yoklamayı kaydeder ve mazeretsiz gelmeyen katılımcıların güvenilirlik puanından 1 puan düşerek profillerine yansıtır.
 * **What can go wrong:** Katılımcı etkinlik saatinden en az 2 saat önce sistem üzerinden mazeret bildirip çekilmişse puan düşüşü uygulanmaz.
 
+### UC5 — Spor Asistanı
+* **Actor:** Sporcu.
+* **Requirements:** REQ-009.
+* **Main flow:**
+  1.Kullanıcı hangi ekranı açıyor?
+  2.Chatbota ne soruyor?
+  3.Yazdığı soruyu nasıl gönderiyor?
+  4.Ekranda ne görüyor?
+* **What can go wrong:** ...
+
+### UC6 — Chatbot Cevabını Bildirme
+* **Actor:** Sporcu.
+* **Requirements:** REQ-010.
+* **Main flow:**
+  1.Kullanıcı hangi cevabı görüyor?
+  2.Hangi butona basıyor?
+  3.Sunucuya hangi bilgiler gönderiliyor?
+  4.Kullanıcı hangi onay mesajını görüyor?
+* **What can go wrong:** Kullanıcının oturumu açık değilse ne oluyor?
+
 ```mermaid
 flowchart LR
     O[Organizatör]

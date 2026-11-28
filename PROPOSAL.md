@@ -82,3 +82,5 @@ Seçtiğim mağaza Apple App Store'dur. Apple Developer Program yıllık 99 USD'
 - 2026-10-17 | §12 | Google Play'i başvuru sürecinin daha kolay olacağını düşündüğün için ilk mağaza olarak seçtim.Apple cihaz da kullandığın için SportSync'i iPhone'unda da kullanmak istiyorum.İleride Apple App Store'da da yayımlamayı planlıyorum.
 - 2026-10-17 | §12 | Uygulama mağazasını Google Play'den Apple App Store'a değiştirdim. Apple Developer Program başvurusunu yaptım.
 - 2026-11-18 | REQ-009 | SportSync'e spor asistanı ekleme kararı.Antrenman sorularına yardımcı olması. Günlük 20 mesaj sınırı.
+- 2026-11-28 | REQ-009, TC-009-02, TC-009-03, TC-009-04, TC-009-05 | Chatbot için model bağlantısı eklendi. Günlük 20 mesaj sınırı uygulandı. Dört otomatik test yazıldı ve başarılı oldu
+- 2026-11-28 | REQ-010, TC-010-01, POST /chat/report | Chatbot ekranına Bildir butonu eklendi. Bildirimleri almak için /chat/report API adresi oluşturuldu. Chatbot cevabının ve bildirim nedeninin kaydedilmesi sağlandı.
