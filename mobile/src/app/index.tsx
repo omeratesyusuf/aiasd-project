@@ -304,7 +304,21 @@ loadSports('');
                 selectedSport}
             </Text>
           )}
-
+{selectedSport !== '' && (
+  <TouchableOpacity
+    style={styles.button}
+    onPress={() =>
+      router.push({
+        pathname: '/agenda',
+        params: { sport: selectedSport },
+      })
+    }
+  >
+    <Text style={styles.buttonText}>
+      Ajandayı Gör
+    </Text>
+  </TouchableOpacity>
+)}
           <TouchableOpacity
             style={styles.refreshButton}
             onPress={() => loadSports(token)}
