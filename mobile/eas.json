@@ -6,13 +6,25 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_REVIEW_EMAIL": "review@sportsync.example",
+        "EXPO_PUBLIC_REVIEW_CODE": "2468"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_REVIEW_EMAIL": "review@sportsync.example",
+        "EXPO_PUBLIC_REVIEW_CODE": "2468"
+      }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_REVIEW_EMAIL": "review@sportsync.example",
+        "EXPO_PUBLIC_REVIEW_CODE": "1234"
+      }
     }
   },
   "submit": {

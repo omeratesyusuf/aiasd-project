@@ -83,8 +83,11 @@ function openCreateEvent() {
     }
   }
 
-  async function verifyCode() {
-    if (!/^\d{4}$/.test(code)) {
+  async function verifyCode(
+  loginEmail: string = email,
+  loginCode: string = code
+) {
+    if (!/^\d{4}$/.test(loginCode)) {
       Alert.alert('UyarÄ±', '4 haneli kodu gir.');
       return;
     }
@@ -96,9 +99,9 @@ function openCreateEvent() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: email.trim(),
-          code,
-        }),
+  email: loginEmail.trim(),
+  code: loginCode,
+}),
       });
 
       const result = await response.json();
@@ -138,7 +141,20 @@ function openCreateEvent() {
       setLoading(false);
     }
   }
+async function demoLogin() {
+  const reviewEmail =
+    process.env.EXPO_PUBLIC_REVIEW_EMAIL || '';
 
+  const reviewCode =
+    process.env.EXPO_PUBLIC_REVIEW_CODE || '';
+
+  if (!reviewEmail || !/^\d{4}$/.test(reviewCode)) {
+    Alert.alert('Hata', 'Demo hesabı yapılandırılmamış.');
+    return;
+  }
+
+  await verifyCode(reviewEmail, reviewCode);
+}
   async function loadSports(sessionToken: string) {
     try {
       const response = await fetch(`${API_URL}/sports`, {
@@ -207,6 +223,17 @@ loadSports('');
           </TouchableOpacity>
         </>
       )}
+{!token && step === 'email' && (
+  <TouchableOpacity
+    style={styles.button}
+    onPress={demoLogin}
+    disabled={loading}
+  >
+    <Text style={styles.buttonText}>
+      Demo
+    </Text>
+  </TouchableOpacity>
+)}
 {step !== 'home' && (
   <TouchableOpacity
     style={styles.logoutButton}
@@ -238,7 +265,7 @@ loadSports('');
 
           <TouchableOpacity
             style={styles.button}
-            onPress={verifyCode}
+            onPress={() => verifyCode()}
             disabled={loading}
           >
             <Text style={styles.buttonText}>
