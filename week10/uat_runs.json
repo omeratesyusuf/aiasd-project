@@ -15,14 +15,36 @@
   "runs": [
     {
       "uat": "UAT-01",
-      "participant": "",
+      "participant": "240501023",
       "kind": "rehearsal",
-      "device": "",
-      "version": "",
-      "result": "",
-      "minutes": 0,
-      "note": "",
+      "device": "17PROMAX",
+      "version": "1.0.0 (8)",
+      "result": "done",
+      "minutes": 2,
+      "note": "Hesaba giriş, koşu ajandasına bakması ve antrenman programının görüntülenmesi.",
       "evidence": ""
+    },
+ {
+      "uat": "UAT-02",
+      "participant": "240501023",
+      "kind": "rehearsal",
+      "device": "17PROMAX",
+      "version": "1.0.0 (8)",
+      "result": "done",
+      "minutes": 1,
+      "note": "E-posta adresini girmesi, doğrulama kodunu alması ve sisteme giriş yapması.",
+      "evidence": "uat/240501023_UAT-02.jpeg"
+    }, 
+{
+      "uat": "UAT-03",
+      "participant": "240501023",
+      "kind": "rehearsal",
+      "device": "17PROMAX",
+      "version": "1.0.0 (8)",
+      "result": "done",
+      "minutes": 2,
+      "note": "Futbol etkinliği oluşturması ve oluşturduğu etkinliği görüntülemesi.",
+      "evidence": "uat/240501023_UAT-03.jpeg"
     }
   ]
 }
