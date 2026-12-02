@@ -12,10 +12,10 @@
   "week": 10,
   "participated": [
     {
-      "owner": "",
-      "device": "",
-      "uats": [],
-      "note": ""
+      "owner": "230501028",
+      "device": "S22 SAMSUNG ULTRA ANDROID 14",
+      "uats": ["UAT-01", "UAT-02" , "UAT-04"],
+      "note": "Sporcu uygulamasının düzgün çalışması. Yapılan spor hareketlerinin ve tekrarlarının görüntülenebilmesi. Kullanımının kolay olması. Özelliklere kolayca erişilebilmesi."
     }
   ]
 }
