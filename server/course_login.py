@@ -1,7 +1,7 @@
 """The login, given by the course (REQ-001): the same for every project.
 
 Course file: do not edit; the checker replaces it.
-AIASD · Atlas University · Fall 2026-27 · Week 6
+AIASD · Atlas University · Fall 2026-27 · Week 6 (review account: Week 10)
 
 Wire it into your server in three steps:
 
@@ -42,6 +42,11 @@ named by the environment variable AIASD_CODE_FILE:
     AIASD_CODE_FILE=login_code.txt uvicorn server.main:app --reload
 
 Everything is kept in memory: a restart of the server forgets the codes and the tokens.
+
+The review account (Week 10): when the server's environment sets AIASD_REVIEW_EMAIL and AIASD_REVIEW_CODE
+(4 digits), that one address logs in with that code, with no e-mail sent: for the store's reviewer, for the
+course's test devices and for your own test build. Set the two values only on your host and in your store console,
+never in the repository. Without them, nothing changes.
 """
 
 from __future__ import annotations
@@ -118,7 +123,7 @@ def _field(name: str, default: str) -> str:
 
 
 def _endings() -> list[str]:
-    """Optional "email_must_end_with" in the contract: such as ".edu", or a list of endings."""
+    """Optional "email_must_end_with" in the contract: such as ".edu.tr", or a list of endings."""
     value = CONTRACT.get("email_must_end_with") or []
     return [
         str(v).strip().lower()
@@ -169,9 +174,18 @@ def _deliver(email: str, code: str) -> None:
         ) from error
 
 
+def _review_account() -> tuple[str, str]:
+    """(address, code) of the review account, or ("", "") when the environment does not set both."""
+    email = os.environ.get("AIASD_REVIEW_EMAIL", "").strip().lower()
+    code = os.environ.get("AIASD_REVIEW_CODE", "").strip()
+    return (email, code) if email and re.fullmatch(r"\d{4}", code) else ("", "")
+
+
 def ask_for_code(body: Annotated[dict[str, Any], Body()]) -> dict:
     """REQ-001: sends a 4-digit code to the e-mail address (or writes it to AIASD_CODE_FILE)."""
     email = _address(body)
+    if email == _review_account()[0]:
+        return {"sent": True}  # the review account has a fixed code: nothing to send
     now = time.time()
     if _locked_until.get(email, 0.0) > now:
         raise HTTPException(status_code=429, detail="Too many wrong codes: locked for 15 minutes")
@@ -190,6 +204,15 @@ def log_in(body: Annotated[dict[str, Any], Body()]) -> dict:
     raw = body.get(_field("code_field", "code"))
     if raw is None:
         raise HTTPException(status_code=422, detail=f"{_field('code_field', 'code')} is missing")
+    review_email, review_code = _review_account()
+    if (
+        review_email
+        and email == review_email
+        and secrets.compare_digest(str(raw).strip().encode(), review_code.encode())
+    ):
+        token = secrets.token_urlsafe(24)
+        _tokens[token] = email
+        return {_field("token_field", "token"): token}
     now = time.time()
     if _locked_until.get(email, 0.0) > now:
         raise HTTPException(status_code=429, detail="Too many wrong codes: locked for 15 minutes")
@@ -255,7 +278,7 @@ def reset_for_tests() -> None:
 def auth_header_for_tests(client: Any, email: str) -> dict[str, str]:
     """For your own tests: logs `email` in through a TestClient and returns the header that carries its token:
 
-        headers = auth_header_for_tests(client, "mia@example.edu")
+        headers = auth_header_for_tests(client, "mia@example.edu.tr")
         response = client.post("/courses", json={"name": "Databases 201"}, headers=headers)
 
     Use a different address in each test (an address may ask for a new code only once a minute)."""
