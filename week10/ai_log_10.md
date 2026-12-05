@@ -31,7 +31,7 @@ Bu hafta kullandığın her asistan için bir satır. "Model": uygulamanın ya d
 
 | Assistant | Model | Free or paid | Plan |
 |---|---|---|---|
-|  |  |  |  |
+| ChatGPT | GPT-6.2 | Paid | Plus |
 
 ## 2. Every use of an assistant this week
 
@@ -53,7 +53,10 @@ tamamını okudum, testleri çalıştırdım, telefonda denedim, api.md ile kar�
 
 | What for | Assistant | What I asked, in short | How I checked it | What I did with it | Commit |
 |---|---|---|---|---|---|
-|  |  |  |  |  |  |
+|Demo giriş sistemi  | ChatGPT | Demo girişini nasıl ekleyebilirim? | TypeScript ve API testi | Uygulamaya ekledim | b3c6c6c |
+| Review hesabı | ChatGPT | inceleme hesabını nasıl oluşturabilirim? | API ve checker   | Hesabı oluşturdum | 5bd7b7d |
+| UAT senaryoları | ChatGPT | Gereksinimlere uygun senaryolar nasıl hazırlanır? | Checker | Senaryoları düzenledim  | 10c4163 |
+
 
 ## 3. How I worked with assistants this week
 
@@ -65,12 +68,15 @@ usually checked its answers, what you usually kept or refused, and where it help
 nasıl kontrol ettin, genellikle neyi tuttun ya da reddettin, nerede işine yaradı, nerede yaramadı.
 -->
 
+Bu hafta kod yazarken, karşılaştığım hataları çözerken ve uygulamayı App Store'a yüklerken ChatGPT kullandım. Verilen kodları PowerShell üzerinden çalıştırarak ve test sonuçlarını inceleyerek kontrol ettim. Hata aldığım durumlarda farklı çözüm yöntemleri denedim. Özellikle Demo giriş sistemi, chatbot entegrasyonu ve App Store gönderiminde yapay zekâdan faydalandım.
+
 ## 4. What I did without an assistant
 
 <!--
 Which part of this week's work did you write or decide yourself? 1 or 2 sentences.
 Bu haftanın işinin hangi kısmını asistansız yazdın ya da kendin kararlaştırdın? 1–2 cümle.
 -->
+Bu hafta projenin planlarını, çalışma programını, uygulamaya yönelik fikirleri ve tasarım kararlarını kendim oluşturdum. Uygulamanın nasıl ilerleyeceğine ve hangi özelliklerin geliştirileceğine kendim karar verdim.
 
 ## 5. Next week
 
@@ -78,6 +84,7 @@ Bu haftanın işinin hangi kısmını asistansız yazdın ya da kendin kararlaş
 One thing you will do differently with assistants next week. 1 sentence.
 Gelecek hafta asistanlarla farklı yapacağın bir şey. 1 cümle.
 -->
+Gelecek hafta yapay zekânın verdiği kodları daha ayrıntılı inceleyerek kullanacağım.
 
 ## 6. Before this course and now
 
@@ -90,3 +97,4 @@ Bu kısım notlandırılmayacak, bu nedenle dürüstçe yazmanı rica ederim.
 Bu dersten önce yapay zeka asistanlarını kod için nasıl kullanıyordun? Şimdi neyi farklı yapıyorsun?
 2–3 cümle yaz ve yapabiliyorsan bir örnek ver.
 -->
+Bu dersten önce de kullanıyordum fakat bu ders yapay zekayı sadece araç olarak kullanmam gerektiğini öğretti.
