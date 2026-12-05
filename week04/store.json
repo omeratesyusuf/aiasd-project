@@ -55,7 +55,16 @@
   "testers_outside": [],
   "bugs": 0,
   "fixed": 0
+},
+"S5": {
+  "date": "2026-12-05",
+  "version": "1.0.0 (9)",
+   "status": "in review",
+   "screenshots" : 2,
+   "privacy_url" : "https://aiasd-project-q9rz.onrender.com/web/privacy.html",
+   "evidence" : "apple-s5.png"
 }
+
 }
 
 
