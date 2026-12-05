@@ -235,6 +235,7 @@ loadSports('');
   </TouchableOpacity>
 )}
 {step !== 'home' && (
+  
   <TouchableOpacity
     style={styles.logoutButton}
     disabled={loading}
@@ -376,7 +377,24 @@ loadSports('');
     Etkinlikleri Görüntüle
   </Text>
 </TouchableOpacity>
+<TouchableOpacity
+  style={styles.button}
+  onPress={() => {
+    if (!token) {
+      setStep('email');
+      return;
+    }
 
+    router.push({
+      pathname: '/chat',
+      params: { token },
+    });
+  }}
+>
+  <Text style={styles.buttonText}>
+    SportSync AI - Spor Asistanı
+  </Text>
+</TouchableOpacity>
           <TouchableOpacity
   style={styles.logoutButton}
   onPress={() => {

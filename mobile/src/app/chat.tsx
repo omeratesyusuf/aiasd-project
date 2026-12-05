@@ -20,6 +20,7 @@ export default function ChatScreen() {
   const [message, setMessage] = useState('');
   const [answers, setAnswers] = useState<ChatAnswer[]>([]);
   const [loading, setLoading] = useState(false);
+  const [reportReason, setReportReason] = useState('');
   const [reportingIndex, setReportingIndex] = useState<number | null>(null);
 
   async function sendMessage() {
@@ -64,6 +65,10 @@ export default function ChatScreen() {
 
   async function reportAnswer(item: ChatAnswer, index: number) {
     if (reportingIndex !== null) return;
+    if (!reportReason.trim()) {
+  Alert.alert('Uyarı', 'Lütfen bildirim gerekçesini yaz.');
+  return;
+}
     setReportingIndex(index);
 
     try {
@@ -76,12 +81,13 @@ export default function ChatScreen() {
         body: JSON.stringify({
           message: item.message,
           answer: item.answer,
-          reason: 'Kullanıcı cevabı hatalı veya uygunsuz buldu.',
+          reason: reportReason.trim(),
         }),
       });
 
       if (response.status === 201) {
         Alert.alert('Başarılı', 'Bildirimin alındı.');
+        setReportReason('');
       } else if (response.status === 401) {
         Alert.alert('Oturum', 'Tekrar giriş yapmalısın.');
       } else {
@@ -108,6 +114,19 @@ export default function ChatScreen() {
 
           <Text style={{ fontWeight: 'bold' }}>AI answer</Text>
           <Text>{item.answer}</Text>
+          <TextInput
+  placeholder="Bildirim gerekçesini yaz..."
+  value={reportReason}
+  onChangeText={setReportReason}
+  multiline
+  maxLength={500}
+  style={{
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#DC2626',
+    borderRadius: 8,
+  }}
+/>
 
           <TouchableOpacity
             onPress={() => reportAnswer(item, index)}
