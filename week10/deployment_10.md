@@ -1,36 +1,32 @@
-# Week 10 — Deployment diagram
-
-<!--
-ASSIGNMENT_10 §4.5. Draw where each part of your product runs, with an arrow for each connection and its protocol.
-Name the real host, database, LLM API and e-mail service that you use. Replace the example below with your own.
-An assistant may help you draw it; you must check that every node exists in your system.
-
-Ürününün her parçasının nerede çalıştığını, her bağlantı için protokolüyle birlikte bir okla çiz. Kullandığın
-gerçek barındırma yerini, veritabanını, LLM API'sini ve e-posta servisini adlandır. Aşağıdaki örneği kendininkiyle
-değiştir. Bir asistan çizmene yardım edebilir; her düğümün sisteminde gerçekten var olduğunu kontrol etmelisin.
-
-Delete the comments when you are done. / Bitirince yorumları sil.
--->
+# Week 10 — SportSync Deployment Diagram
 
 ## The diagram
 
 ```mermaid
 flowchart LR
-  phone["Phone: the app<br/>(from Google Play)"] -->|HTTPS, JSON| server["Server: FastAPI<br/>(Render)"]
-  server --> db[("Database: SQLite<br/>on the server's disk")]
-  server -->|HTTPS| llm["LLM API: Gemini"]
-  server -->|SMTP| mail["E-mail service: Brevo"]
-  store["Google Play"] -.->|installs| phone
+  phone["Phone: SportSync<br/>(Expo / React Native)"] -->|HTTPS, JSON| server["Server: FastAPI<br/>(Render)"]
+  server -->|Python read/write| db[("Data storage: In-memory<br/>Python lists and dictionaries")]
+  server <-->|HTTPS, JSON| llm["LLM API: Google Gemini"]
+  server -->|HTTPS, JSON| mail["E-mail service: Mailjet"]
+  mail -->|OTP e-mail| phone
+  store["Apple App Store Connect / TestFlight"] -.->|App installation| phone
 ```
 
 ## The nodes
 
-<!-- One sentence for each node: what runs there. / Her düğüm için bir cümle: orada ne çalışıyor. -->
-
 | Node | What runs there |
 |---|---|
-|  |  |
+| Phone | The SportSync mobile application runs on the user's phone using Expo and React Native. |
+| Server | The FastAPI backend runs on Render and handles authentication, sports agendas, events and chatbot requests. |
+| Data storage | Events, chatbot reports and daily message counters are stored in Python lists and dictionaries in server memory. |
+| LLM API | Google Gemini generates answers to users' sports-related questions. |
+| E-mail service | Mailjet delivers authentication codes to users through e-mail. |
+| Store | Apple App Store Connect and TestFlight distribute the iOS application to testers. |
 
 ## The key of the LLM API
 
-<!-- Where is the key kept? Never write the key itself. / Anahtar nerede tutuluyor? Anahtarın kendisini asla yazma. -->
+The Gemini API key is stored in the LLM_API_KEY environment variable on the Render server and is accessed by the FastAPI backend. It is not included in the mobile application or committed to GitHub.
+
+## Current storage limitation
+
+The application currently uses in-memory data storage instead of a persistent database. Events, chatbot reports and daily message counters may be lost when the server restarts.
