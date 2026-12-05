@@ -1,4 +1,5 @@
 import os
+import logging
 from collections import defaultdict
 from datetime import date
 
@@ -68,11 +69,19 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
 
     try:
         answer = ask_model(body.message)
-    except Exception:
-        raise HTTPException(
-            status_code=503,
-            detail="LLM servisi şu anda kullanılamıyor.",
-        )
+   except Exception as exc:
+    response = getattr(exc, "response", None)
+
+    logging.error(
+        "Gemini error: type=%s, status=%s",
+        type(exc).__name__,
+        response.status_code if response is not None else "N/A",
+    )
+
+    raise HTTPException(
+        status_code=503,
+        detail="LLM servisi şu anda kullanılamıyor.",
+    )
 
     daily_counts[key] += 1
 
