@@ -10,15 +10,15 @@
   "week": 11,
   "received": [
     {
-      "reviewer": "2401501023",
-      "issue": #20,
+      "reviewer": "240501023",
+      "issue": 20,
       "findings": 1    }
  ],
   "week": 11,
   "received": [
     {
-      "reviewer": "2401501005",
-      "issue": #22,
+      "reviewer": "240501005",
+      "issue": 22,
       "findings": 1    }
   ]
 
