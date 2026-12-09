@@ -10,7 +10,8 @@ import React, { useState, useEffect } from 'react';import {
   StyleSheet,
   Alert,
   ActivityIndicator,
-  ScrollView,
+    ScrollView,
+  Linking,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
@@ -484,6 +485,26 @@ loadSports('');
 )}
         </>
       )}
+
+      <TouchableOpacity
+        onPress={async () => {
+          try {
+            await Linking.openURL(
+              'https://aiasd-project-q9rz.onrender.com/web/privacy.html'
+            );
+          } catch {
+            Alert.alert(
+              'Hata',
+              'Gizlilik politikası açılamadı.'
+            );
+          }
+        }}
+      >
+        <Text style={styles.link}>
+          Gizlilik Politikası
+        </Text>
+      </TouchableOpacity>
+
     </ScrollView>
   );
 }
