@@ -76,10 +76,10 @@ Her bitiş tarihini host'un kendi sayfasında oku, asla bir asistandan alma. Lin
 
 | Part | Host | Plan | Ends on | Where I read it (link) | Checked on |
 |---|---|---|---|---|---|
-| Server | Render | Free |  | https://render.com/docs/free | 2026-12-09 |
+| Server | Render | Free | Belirli bir bitiş tarihi yok | https://render.com/docs/free | 2026-12-09 |
 | Database | No separate database | In-memory storage | n/a | server/events.py, server/chat.py | 2026-12-09 |
 
-Data after a restart: Data after a restart: lost — Render sunucusunu yeniden başlattıktan sonra oluşturduğum etkinliğin artık listede görünmediğini gözlemledim. <!-- kept / lost (what you did) -->
+Data after a restart: lost — Render sunucusunu yeniden başlattıktan sonra oluşturduğum etkinliğin artık listede görünmediğini gözlemledim. <!-- kept / lost (what you did) -->
 
 ## D. Decisions (by Saturday)
 
