@@ -177,6 +177,67 @@ async function demoLogin() {
     }
   }
 
+  async function deleteAccount() {
+    if (!token || loading) return;
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        `${API_URL}/auth/account`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        Alert.alert(
+          'Hata',
+          'Hesabınız silinemedi. Tekrar deneyin.'
+        );
+        return;
+      }
+
+      logout();
+
+      Alert.alert(
+        'Hesap silindi',
+        'Hesabınız ve uygulamada tutulan hesap verileriniz silindi.'
+      );
+    } catch {
+      Alert.alert(
+        'Bağlantı hatası',
+        'Hesap silme işlemi doğrulanamadı.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function confirmDeleteAccount() {
+    Alert.alert(
+      'Hesabımı Sil',
+      'Hesabınız, oluşturduğunuz etkinlikler ve chatbot bildirimleriniz silinecektir. Bu işlem geri alınamaz.',
+      [
+        {
+          text: 'Vazgeç',
+          style: 'cancel',
+        },
+        {
+          text: 'Hesabımı Sil',
+          style: 'destructive',
+          onPress: deleteAccount,
+        },
+      ]
+    );
+  }
+
+
   function logout() {
     setEmail('');
     setCode('');
@@ -409,6 +470,18 @@ loadSports('');
     {token ? 'Çıkış Yap' : 'Giriş Yap'}
   </Text>
 </TouchableOpacity>
+    
+{token !== '' && (
+  <TouchableOpacity
+    style={styles.deleteButton}
+    onPress={confirmDeleteAccount}
+    disabled={loading}
+  >
+    <Text style={styles.buttonText}>
+      Hesabımı Sil
+        </Text>
+  </TouchableOpacity>
+)}
         </>
       )}
     </ScrollView>
@@ -505,11 +578,18 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginTop: 15,
   },
-  logoutButton: {
+  
+ logoutButton: {
     backgroundColor: '#64748B',
     padding: 15,
     borderRadius: 12,
     marginTop: 12,
   },
-});
 
+  deleteButton: {
+    backgroundColor: '#DC2626',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 12,
+  },
+});

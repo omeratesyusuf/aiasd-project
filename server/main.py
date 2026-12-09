@@ -30,13 +30,14 @@ from server.chat import router as chat_router
 from server.course_login import current_user
 from server.events import router as events_router
 from server.sports import router as sports_router
-
+from server.account import router as account_router
 app = FastAPI(title="SportSync")
 
 app.include_router(course_login.router)
 app.include_router(sports_router)
 app.include_router(events_router)
 app.include_router(chat_router)
+app.include_router(account_router)
 
 
 @app.get("/health")

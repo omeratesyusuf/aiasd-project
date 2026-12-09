@@ -1,3 +1,4 @@
+
 from datetime import date, time
 from itertools import count
 
@@ -8,6 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 router = APIRouter(prefix="/events", tags=["events"])
 
 events = []
+event_owners = {}
 next_id = count(1)
 
 
@@ -33,7 +35,10 @@ def create_event(event: EventCreate, user: str = Depends(current_user)):
         "id": next(next_id),
         **event.model_dump(mode="json"),
     }
+
     events.append(new_event)
+    event_owners[new_event["id"]] = user
+
     return new_event
 
 
