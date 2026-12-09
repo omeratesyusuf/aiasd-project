@@ -10,9 +10,8 @@
   "week": 11,
   "received": [
     {
-      "reviewer": "",
-      "issue": 0,
-      "findings": 0
-    }
+      "reviewer": "2401501023",
+      "issue": #20,
+      "findings": 1    }
   ]
 }
