@@ -63,9 +63,9 @@ Sonra: hangi nedeni YANITLADIN (nasıl düzelttin ya da neden sorun değil) ve h
 | 2 | https://developer.apple.com/app-store/review/guidelines/ | Kişisel veriler üçüncü taraf yapay zekâ hizmetleriyle paylaşılmadan önce kullanıcı bilgilendirilmeli ve açık onayı alınmalıdır. |
 | 3 | https://developer.apple.com/app-store/review/guidelines/ | Kullanıcıların içerik oluşturabildiği uygulamalarda uygunsuz içerikleri filtreleme, bildirme, kötüye kullanımda bulunan kullanıcıları engelleme ve geliştiriciye ulaşma imkânı bulunmalıdır. |
 
-Answered: <!-- reason number and your answer -->
+Answered: Hesap silme özelliği eklendi. Sunucu testleri başarılı oldu (39/39). Yeni build henüz App Store'a gönderilmedi.
 
-Wrong: <!-- reason number and your evidence -->
+Wrong: Üç gerekçenin de mevcut sürümde geçerli olduğu değerlendirildi. Yanlış olduğunu kanıtlayabildiğimiz bir gerekçe bulunamadı.
 
 ## C. The host
 
