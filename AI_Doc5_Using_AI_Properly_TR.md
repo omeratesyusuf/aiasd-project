@@ -87,7 +87,7 @@ gösterir.
 | Üç katman ve sohbet botu (8) | Her katmanı (sunucu, web, mobil) kendi başına doğru yazar; sohbet botunun LLM API'sini çağıran sunucu kodunu da. | Üç katmanı birbiriyle uyuşturmaz: aynı alan sunucuda `room_id`, uygulamada `roomId` adını taşır; sunucu hiçbir istemcinin ele almadığı bir durum kodu döndürür. API anahtarını sunucunun `.env` dosyası yerine uygulamaya koyabilir. | §7, §9 |
 | İnsanlarla test (9–10) | Test planları, hata raporu şablonları ve olası arızaların bir listesini yazar. | Testçilerinizin gerçekte ne yapacağını bilemez, çünkü onlarla hiç tanışmamıştır. | §8 |
 | Mağaza ve yayın (11) | Kontrol listelerini ve mağaza ilanının metnini yazar. | Mağaza kurallarını bir yıl önceki halleriyle aktarır ve inceleme süresini yeni bir hesap için değil yerleşik bir hesap için verir. | §3, §5 |
-| Kapanış ve savunma (12–14) | Özetleri ve posterin ilk taslağını yazar. | Neyi neden kararlaştırdığınızı söyleyemez; bunu yalnızca siz bilirsiniz ve size sorulacaktır. | §9 |
+| Kapanış ve savunma (12–13; EN şubesinde 12–14) | Özetleri ve posterin ilk taslağını yazar. | Neyi neden kararlaştırdığınızı söyleyemez; bunu yalnızca siz bilirsiniz ve size sorulacaktır. | §9 |
 
 Tabloyu yukarıdan aşağı okuyun. Asistan, işin genel olduğu yerde en yararlıdır. İşin
 *sizin* ürününüz ve *sizin* insanlarınızla ilgili olduğu yerde en az yararlıdır. Bu ders
@@ -161,7 +161,7 @@ bir kontrol kanıttır, bu yüzden yapıştırın. 6. haftadan itibaren her push
 
 ---
 
-## 3. Düşman gözden geçiren
+## 3. Eleştirel gözden geçiren
 
 **Ne.** Asistana kendi işinizi ve bir rol verin: hayır demek isteyen yatırımcı, uygulamayı
 reddetmek isteyen mağaza incelemecisi ya da onu kırmak isteyen testçi veya saldırgan. En
@@ -184,7 +184,7 @@ yazdım."*
 **Günlükte.** Üç itirazı kelimesi kelimesine, hangisini nerede yanıtladığınızı ve
 hangisinin yanlış olduğunu hangi kanıtla gösterdiğinizi kaydedin.
 
-**Bu derste.** Ödevin istediği haftalarda iki düşman gözden geçireniniz vardır: insanlar
+**Bu derste.** Ödevin istediği haftalarda iki eleştirel gözden geçireniniz vardır: insanlar
 ve asistan. Yorumları farklı dosyalara gider.
 
 - İnsanlar, ödevin adını verdiği kişilerdir: 3. haftada dörtlü grubunuz, 6. haftada bir
@@ -285,6 +285,11 @@ yalnızca import değişikliklerini içeriyor."*
 
 - **Derste:** her işi ortasında commit edin, çalıştığında yeniden commit edin ve her commit'i
   hemen push edin.
+- **İlk push 09:30'dan önce** (7. haftadan itibaren): derse checker'ı çalıştırarak başlayın,
+  sonra commit ve push edin. İlk push'unuz 09:30'dan sonra gelirse (geç gelmek dahil), ders
+  işinizin hangi bilgisayarda yapıldığını elle incelerim.
+- **Çağırdığımda commit ve push** (7. haftadan itibaren): ders sırasında herkesten aynı anda
+  commit ve push isteyebilirim; push'unuz 5 dakika içinde GitHub'a ulaşmalıdır.
 - **Ders dışında:** yeni iş içeren en az iki commit, aralarında en az bir saat olacak
   şekilde push edilmiş olsun.
 - Commit'in üzerindeki tarih değil, GitHub'ın push saati sayılır. Bir kodlama ajanının
@@ -475,15 +480,15 @@ Günlük iki kural daha taşır:
 | Hafta | Tekniğin hizmet ettiği teslim | Haftanın tekniği | Durum |
 |---|---|---|---|
 | 2 | Teklif Bölüm A, gereksinimler | §4 Çapraz sorgu | önerilen |
-| 3 | Teklif Bölüm B | §3 Düşman gözden geçiren (yatırımcı) | önerilen |
+| 3 | Teklif Bölüm B | §3 Eleştirel gözden geçiren (yatırımcı) | önerilen |
 | 4 | Tıklanabilir prototip, kabul ölçütlerinden test case'ler | §1 Önce kabul ölçütü | zorunlu |
 | 5 | Tasarım, API sözleşmesi, sunucu iskeleti, giriş testleri | §2 Çalıştırarak doğrulama | zorunlu |
-| 6 | Kendi özelliğiniz uçtan uca: sunucu, testler, web sayfası (dersin girişi bağlanmış) | §3 Düşman gözden geçiren (saldırgan) | zorunlu |
+| 6 | Kendi özelliğiniz uçtan uca: sunucu, testler, web sayfası (dersin girişi bağlanmış) | §3 Eleştirel gözden geçiren (saldırgan) | zorunlu |
 | 7 | Mobil istemci: giriş ve özelliğiniz | §6 Küçük diff'ler | zorunlu |
 | 8 | Sohbet botu: sunucunuz barındırılan bir LLM API'sini çağırır, mobil istemcide sohbet ekranı olur; özelliğiniz üç katmanda | §7 Katmanlar arası tutarlılık | zorunlu |
 | 9 | Beta test, hata listesi, test raporu | §8 Tahmin ile gözlem | zorunlu |
 | 10 | UAT raporu, gönderim | §5 Kaynak gösterttirme, kendi iddialarınız üzerinde | zorunlu |
-| 11 | Yayın, inceleme düzeltmeleri | §3 Düşman gözden geçiren (mağaza incelemecisi) | zorunlu |
+| 11 | Yayın, inceleme düzeltmeleri | §3 Eleştirel gözden geçiren (mağaza incelemecisi) | zorunlu |
 | 12 | Kapanış, poster | Yeni teknik yok: §9 Dönemin günlüğüne geriye bakış (en pahalıya mal olan hata) | zorunlu |
 
 2. ve 3. haftalarda teknik önerilmişti; 4. haftadan itibaren zorunludur. Haftanın
@@ -530,7 +535,7 @@ dört kişiden birinin diğerlerinden ayrıldığı bir noktayı işaretler.
     ve nerede kontrol ettiğinizi söyleyebilirsiniz (§9).
 12. Uygulama mağazadan kurulmuş halde bir sınav görevlisinin karşısına çıkıp uygulamanın
     herhangi bir satırı için "Bu neden burada?" sorusunu yanıtlayabilirsiniz. Bunu
-    yapabilirsiniz, çünkü push sizindi ve kayıt vardır (§9, 13–14. hafta).
+    yapabilirsiniz, çünkü push sizindi ve kayıt vardır (§9, 13. hafta; EN şubesinde 13–14. hafta).
 
 Asistanı olan eğitimsiz kullanıcı bunların hiçbirini yapamaz ve bunu bilmez. Disiplini
 olmayan mühendis çoğunu yapabilir ve yapmaz. On iki haftanın amacı, §0'daki sağ sütunun
