@@ -141,3 +141,79 @@ def test_delete_account_invalidates_all_sessions():
         "/auth/me", headers=second_headers
     ).status_code == 401
 
+def test_delete_account_removes_moderated_event_reports(monkeypatch):
+    from server.events import event_reports
+
+    monkeypatch.setenv(
+        "MODERATION_ADMIN_KEY",
+        "local-test-admin-key",
+    )
+
+    owner_email = "moderated-owner@example.com"
+    reporter_email = "moderated-reporter@example.com"
+
+    owner_headers = auth_header_for_tests(client, owner_email)
+    reporter_headers = auth_header_for_tests(client, reporter_email)
+
+    event_data = {
+        "sport": "football",
+        "date": "2026-12-20",
+        "time": "15:00",
+        "location": "Bakirkoy",
+        "age_range": "18-30",
+    }
+
+    try:
+        created = client.post(
+            "/events",
+            json=event_data,
+            headers=owner_headers,
+        )
+
+        assert created.status_code == 201
+        event_id = created.json()["id"]
+
+        reported = client.post(
+            f"/events/{event_id}/report",
+            json={"reason": "Test report"},
+            headers=reporter_headers,
+        )
+
+        assert reported.status_code == 201
+        report_id = reported.json()["report_id"]
+
+        removed = client.delete(
+            f"/moderation/events/{event_id}",
+            headers={"X-Admin-Key": "local-test-admin-key"},
+        )
+
+        assert removed.status_code == 200
+        assert event_id not in event_owners
+
+        assert any(
+            report["id"] == report_id
+            and report["status"] == "removed"
+            for report in event_reports
+        )
+
+        deleted = client.delete(
+            "/auth/account",
+            headers=owner_headers,
+        )
+
+        assert deleted.status_code == 200
+
+        assert not any(
+            report["id"] == report_id
+            for report in event_reports
+        )
+
+        assert client.get(
+            "/auth/me",
+            headers=reporter_headers,
+        ).status_code == 200
+
+    finally:
+        client.delete("/auth/account", headers=owner_headers)
+        client.delete("/auth/account", headers=reporter_headers)
+
