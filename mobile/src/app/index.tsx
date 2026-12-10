@@ -18,13 +18,12 @@ import { useRouter } from 'expo-router';
 const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
 const sportNames: Record<string, string> = {
-  football: 'âš½ Futbol',
-  basketball: 'ğŸ€ Basketbol',
-  running: 'ğŸƒ KoÅŸu',
-  swimming: 'ğŸŠ YÃ¼zme',
-  triathlon: 'ğŸš´ Triatlon',
+  football: '⚽ Futbol',
+  basketball: '🏀 Basketbol',
+  running: '🏃 Koşu',
+  swimming: '🏊 Yüzme',
+  triathlon: '🚴 Triatlon',
 };
-
 export default function SportSync() {
   const router = useRouter();
 
@@ -54,7 +53,7 @@ function openCreateEvent() {
 
   async function sendCode() {
     if (!email.trim()) {
-      Alert.alert('UyarÄ±', 'E-posta adresini gir.');
+      Alert.alert('Uyarı', 'E-posta adresini gir.');
       return;
     }
 
@@ -70,15 +69,15 @@ function openCreateEvent() {
       const result = await response.json();
 
       if (!response.ok) {
-        Alert.alert('Hata', result.detail || 'Kod gÃ¶nderilemedi.');
+        Alert.alert('Hata', result.detail || 'Kod gönderilemedi.');
         return;
       }
 
       setCode('');
       setStep('code');
-      Alert.alert('BaÅŸarÄ±lÄ±', 'E-postana gelen 4 haneli kodu gir.');
+      Alert.alert('Başarılı', 'E-postana gelen 4 haneli kodu gir.');
     } catch {
-      Alert.alert('Hata', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
+      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
     } finally {
       setLoading(false);
     }
@@ -89,7 +88,7 @@ function openCreateEvent() {
   loginCode: string = code
 ) {
     if (!/^\d{4}$/.test(loginCode)) {
-      Alert.alert('UyarÄ±', '4 haneli kodu gir.');
+      Alert.alert('Uyarı', '4 haneli kodu gir.');
       return;
     }
 
@@ -108,7 +107,7 @@ function openCreateEvent() {
       const result = await response.json();
 
       if (!response.ok || !result.token) {
-        Alert.alert('Hata', result.detail || 'Kod yanlÄ±ÅŸ veya sÃ¼resi dolmuÅŸ.');
+        Alert.alert('Hata', result.detail || 'Kod yanlış veya süresi dolmuş.');
         return;
       }
 
@@ -126,7 +125,7 @@ function openCreateEvent() {
       if (!meResponse.ok) {
         Alert.alert(
           'Hata',
-          meResult.detail || 'Oturum doÄŸrulanamadÄ±.'
+          meResult.detail || 'Oturum doğrulanamadı.'
         );
         return;
       }
@@ -137,7 +136,7 @@ function openCreateEvent() {
 
       await loadSports(sessionToken);
     } catch {
-      Alert.alert('Hata', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
+      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
     } finally {
       setLoading(false);
     }
@@ -168,13 +167,13 @@ async function demoLogin() {
       const result = await response.json();
 
       if (!response.ok) {
-        Alert.alert('Hata', result.detail || 'Sporlar yÃ¼klenemedi.');
+        Alert.alert('Hata', result.detail || 'Sporlar yüklenemedi.');
         return;
       }
 
       setSports(result.sports || []);
     } catch {
-      Alert.alert('Hata', 'Spor listesine baÄŸlanÄ±lamadÄ±.');
+      Alert.alert('Hata', 'Spor listesine bağlanılamadı.');
     }
   }
 
@@ -257,7 +256,7 @@ loadSports('');
     >
       <Text style={styles.title}>SportSync</Text>
       <Text style={styles.subtitle}>
-        Spor arkadaÅŸlarÄ±nla buluÅŸ!
+        Spor arkadaşlarınla buluş!
       </Text>
 
       {step === 'email' && (
@@ -279,8 +278,8 @@ loadSports('');
           >
             <Text style={styles.buttonText}>
               {loading
-                ? 'GÃ¶nderiliyor...'
-                : 'DoÄŸrulama Kodu GÃ¶nder'}
+                ? 'Gönderiliyor...'
+                : 'Doğrulama Kodu Gönder'}
             </Text>
           </TouchableOpacity>
         </>
@@ -314,7 +313,7 @@ loadSports('');
       {step === 'code' && (
         <>
           <Text style={styles.info}>
-            {email} adresine gÃ¶nderilen kodu gir.
+            {email} adresine gönderilen kodu gir.
           </Text>
 
           <TextInput
@@ -334,7 +333,7 @@ loadSports('');
             <Text style={styles.buttonText}>
               {loading
                 ? 'Kontrol ediliyor...'
-                : 'Kodu DoÄŸrula'}
+                : 'Kodu Doğrula'}
             </Text>
           </TouchableOpacity>
 
@@ -342,7 +341,7 @@ loadSports('');
             onPress={() => setStep('email')}
           >
             <Text style={styles.link}>
-              E-postaya geri dÃ¶n
+              E-postaya geri dön
             </Text>
           </TouchableOpacity>
         </>
@@ -361,7 +360,7 @@ loadSports('');
 </Text>
 
           <Text style={styles.sectionTitle}>
-            Spor BranÅŸlarÄ±
+            Spor Branşları
           </Text>
 
           {loading && (
@@ -389,7 +388,7 @@ loadSports('');
 
           {selectedSport !== '' && (
             <Text style={styles.selectedText}>
-              SeÃ§ilen branÅŸ:{' '}
+              Seçilen branş:{' '}
               {sportNames[selectedSport] ||
                 selectedSport}
             </Text>
@@ -414,7 +413,7 @@ loadSports('');
             onPress={() => loadSports(token)}
           >
             <Text style={styles.buttonText}>
-              SporlarÄ± Yenile
+              Sporları Yenile
             </Text>
           </TouchableOpacity>
 
@@ -423,7 +422,7 @@ loadSports('');
             onPress={openCreateEvent}
           >
             <Text style={styles.buttonText}>
-              + Etkinlik OluÅŸtur
+              + Etkinlik Oluştur
             </Text>
           </TouchableOpacity>
 <TouchableOpacity
