@@ -17,6 +17,7 @@ DAILY_LIMIT = 20
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
+    consent: bool = Field(default=False, strict=True)
 
 
 def ask_model(messages):
@@ -58,7 +59,14 @@ def ask_model(messages):
 
 @router.post("/chat")
 def chat(body: ChatRequest, user: str = Depends(current_user)):
+    if not body.consent:
+        raise HTTPException(
+            status_code=403,
+            detail="Yapay zekâ veri paylaşımı onayı gerekli.",
+        )
+
     today = date.today().isoformat()
+
     key = (user, today)
 
     if daily_counts[key] >= DAILY_LIMIT:
