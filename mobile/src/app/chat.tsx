@@ -20,12 +20,21 @@ export default function ChatScreen() {
   const [message, setMessage] = useState('');
   const [answers, setAnswers] = useState<ChatAnswer[]>([]);
   const [loading, setLoading] = useState(false);
+  const [aiConsent, setAiConsent] = useState(false);
   const [reportReason, setReportReason] = useState('');
   const [reportingIndex, setReportingIndex] = useState<number | null>(null);
 
   async function sendMessage() {
     const question = message.trim();
     if (!question || loading) return;
+
+if (!aiConsent) {
+  Alert.alert(
+    'Onay gerekli',
+    'Yapay zekâ hizmetini kullanmadan önce veri paylaşımını onaylamalısın.'
+  );
+  return;
+}
 
     setLoading(true);
 
@@ -36,12 +45,18 @@ export default function ChatScreen() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token || ''}`,
         },
-        body: JSON.stringify({ message: question }),
+       body: JSON.stringify({
+  message: question,
+  consent: aiConsent,
+}),
       });
 
       const data = await response.json();
 
-      if (response.status === 429) {
+     if (response.status === 403) {
+  setAiConsent(false);
+  Alert.alert('Onay gerekli', 'Veri paylaşımını onaylamalısın.');
+} else if (response.status === 429) {
         Alert.alert('Limit', 'Günlük mesaj hakkın doldu.');
       } else if (response.status === 503) {
         Alert.alert('Servis hatası', 'AI servisi şu anda kullanılamıyor.');
@@ -107,6 +122,63 @@ export default function ChatScreen() {
       </Text>
       <Text>Spor ve antrenman sorularını sor.</Text>
 
+      <View
+        style={{
+          padding: 16,
+          borderWidth: 1,
+          borderColor: '#CBD5E1',
+          borderRadius: 12,
+          gap: 12,
+        }}
+      >
+        <Text style={{ fontSize: 18, fontWeight: 'bold' }}>
+          Yapay Zekâ ve Gizlilik
+        </Text>
+
+        <Text>
+          SportSync AI, sorularını yanıtlamak için mesajlarını
+          Google Gemini yapay zekâ hizmetine gönderir.
+          Mesajların Google tarafından işlenebilir.
+          Lütfen kişisel, sağlık veya diğer hassas
+          bilgilerini paylaşma.
+        </Text>
+
+        <Text>
+          Onay vermeden yapay zekâ hizmetini kullanamazsın.
+          Diğer SportSync özelliklerini kullanmaya devam
+          edebilirsin.
+        </Text>
+
+        <TouchableOpacity
+          disabled={loading}
+          onPress={() => {
+            if (aiConsent) {
+              setAiConsent(false);
+              setMessage('');
+            } else {
+              setAiConsent(true);
+            }
+          }}
+          style={{
+            backgroundColor: aiConsent ? '#64748B' : '#2563EB',
+            padding: 14,
+            borderRadius: 10,
+          }}
+        >
+          <Text style={{ color: 'white', textAlign: 'center' }}>
+            {aiConsent
+              ? 'Onayımı Geri Çek'
+              : 'Veri Paylaşımını Onaylıyorum'}
+          </Text>
+        </TouchableOpacity>
+
+        <Text>
+          {aiConsent
+            ? 'Veri paylaşımı onaylandı.'
+            : 'Henüz veri paylaşımına izin verilmedi.'}
+        </Text>
+      </View>
+
       {answers.map((item, index) => (
         <View key={index} style={{ gap: 8 }}>
           <Text style={{ fontWeight: 'bold' }}>Sen</Text>
@@ -155,10 +227,10 @@ export default function ChatScreen() {
       />
 
       <TouchableOpacity
-        onPress={sendMessage}
-        disabled={loading}
+       onPress={sendMessage}
+disabled={loading || !aiConsent}
         style={{
-          backgroundColor: '#2563EB',
+         backgroundColor: aiConsent ? '#2563EB' : '#94A3B8',
           padding: 16,
           borderRadius: 10,
         }}

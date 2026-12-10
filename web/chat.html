@@ -75,6 +75,28 @@
         <h1>SportSync AI</h1>
         <p>Spor ve antrenman sorularını sor.</p>
 
+<section style="border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px;">
+    <h3>Yapay Zekâ ve Gizlilik</h3>
+
+    <p>
+        Mesajların yanıt oluşturulması için Google Gemini
+        yapay zekâ hizmetine gönderilir ve Google tarafından
+        işlenebilir. Kişisel veya hassas bilgilerini paylaşma.
+    </p>
+
+    <label>
+        <input type="checkbox" id="aiConsent">
+        Google Gemini ile veri paylaşımını onaylıyorum.
+    </label>
+
+    <p>
+        Onayını istediğin zaman kutunun işaretini kaldırarak
+        geri çekebilirsin.
+    </p>
+
+    <a href="/web/privacy.html">Gizlilik Politikası</a>
+</section>
+
         <div id="answers"></div>
 
         <form id="chatForm">
@@ -86,8 +108,7 @@
                 required
             ></textarea>
 
-            <button id="sendButton" type="submit">
-                Gönder
+<button id="sendButton" type="submit" disabled>                Gönder
             </button>
         </form>
 
@@ -101,7 +122,15 @@
         const status = document.getElementById("status");
         const answers = document.getElementById("answers");
         const sendButton = document.getElementById("sendButton");
+const aiConsent = document.getElementById("aiConsent");
 
+aiConsent.addEventListener("change", () => {
+    sendButton.disabled = !aiConsent.checked;
+
+    if (!aiConsent.checked) {
+        document.getElementById("message").value = "";
+    }
+});
         function loginAgain() {
             sessionStorage.removeItem("token");
             window.location.replace("/web/login.html");
@@ -178,8 +207,14 @@
             const input = document.getElementById("message");
             const question = input.value.trim();
 
-            if (!question) return;
+if (!question || sendButton.disabled) return;
 
+if (!aiConsent.checked) {
+    status.textContent = "Veri paylaşımı onayı gerekli.";
+    return;
+}
+
+aiConsent.disabled = true;
             sendButton.disabled = true;
             status.textContent = "Yanıt hazırlanıyor...";
 
@@ -191,8 +226,9 @@
                         "Authorization": "Bearer " + token
                     },
                     body: JSON.stringify({
-                        message: question
-                    })
+    message: question,
+    consent: aiConsent.checked
+})
                 });
 
                 if (response.status === 401) {
@@ -225,8 +261,9 @@
             } catch {
                 status.textContent = "Sunucuya bağlanılamadı.";
             } finally {
-                sendButton.disabled = false;
-            }
+    aiConsent.disabled = false;
+    sendButton.disabled = !aiConsent.checked;
+}
         });
     </script>
 </body>
