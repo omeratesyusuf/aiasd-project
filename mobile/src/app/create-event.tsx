@@ -30,12 +30,15 @@ export default function CreateEventScreen() {
   const [age, setAge] = useState('18-25');
   const [created, setCreated] = useState(false);
   const [events, setEvents] = useState<any[]>([]);
-
+const [reportReasons, setReportReasons] = useState<Record<number, string>>({});
 async function loadEvents() {
   try {
-    const response = await fetch(`${API_URL}/events`, {
-      method: 'GET',
-    });
+   const response = await fetch(`${API_URL}/events`, {
+  method: 'GET',
+  headers: token
+    ? { Authorization: `Bearer ${token}` }
+    : {},
+});
 
     const result = await response.json();
 
@@ -49,17 +52,118 @@ async function loadEvents() {
     Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
   }
 }
+
+  async function reportEvent(eventId: number) {
+    if (!token) {
+      Alert.alert('Uyarı', 'Bildirim yapmak için giriş yapmalısın.');
+      return;
+    }
+
+    const reason = (reportReasons[eventId] || '').trim();
+
+    if (!reason) {
+      Alert.alert('Uyarı', 'Lütfen bildirim gerekçesini yaz.');
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_URL}/events/${eventId}/report`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ reason }),
+        }
+      );
+
+      if (!response.ok) {
+        Alert.alert('Hata', 'Bildirim gönderilemedi.');
+        return;
+      }
+
+      setReportReasons(prev => ({
+        ...prev,
+        [eventId]: '',
+      }));
+
+      Alert.alert('Başarılı', 'Bildirimin alındı.');
+    } catch {
+      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
+    }
+  }
+
+  function confirmBlock(eventId: number) {
+    Alert.alert(
+      'Kullanıcıyı Engelle',
+      'Bu kullanıcının etkinlikleri artık listende görünmeyecek.',
+      [
+        {
+          text: 'Vazgeç',
+          style: 'cancel',
+        },
+        {
+          text: 'Engelle',
+          style: 'destructive',
+          onPress: () => blockUser(eventId),
+        },
+      ]
+    );
+  }
+
+  async function blockUser(eventId: number) {
+    if (!token) {
+      Alert.alert('Uyarı', 'Kullanıcı engellemek için giriş yapmalısın.');
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_URL}/events/${eventId}/block`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        Alert.alert(
+          'Hata',
+          typeof result.detail === 'string'
+            ? result.detail
+            : 'Kullanıcı engellenemedi.'
+        );
+        return;
+      }
+
+      setEvents([]);
+await loadEvents();
+
+Alert.alert('Başarılı', 'Kullanıcı engellendi.');
+    } catch {
+      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
+    }
+  }
+
+
+
   async function createEvent() {
   if (!sport || !date.trim() || !time.trim() || !location.trim()) {
     Alert.alert(
       'Eksik bilgi',
-      'LÃ¼tfen spor, tarih, saat ve konum alanlarÄ±nÄ± doldurun.'
+      'Lütfen spor, tarih, saat ve konum alanlarını doldurun.'
     );
     return;
   }
 
   if (!token) {
-    Alert.alert('Hata', 'Oturum bulunamadÄ±. Tekrar giriÅŸ yap.');
+    Alert.alert('Hata', 'Oturum bulunamadı. Tekrar giriş yap.');
     return;
   }
 
@@ -86,7 +190,7 @@ async function loadEvents() {
         'Hata',
         typeof result.detail === 'string'
           ? result.detail
-          : 'Etkinlik oluÅŸturulamadÄ±.'
+          : 'Etkinlik oluşturulamadı.'
       );
       return;
     }
@@ -94,7 +198,7 @@ async function loadEvents() {
     setCreated(true);
     Alert.alert('Başarılı', 'Etkinlik sunucuya kaydedildi!');
   } catch {
-    Alert.alert('BaÄŸlantÄ± hatasÄ±', 'Sunucuya baÄŸlanÄ±lamadÄ±.');
+    Alert.alert('Bağlantı hatası', 'Sunucuya bağlanılamadı.');
   }
 }
 
@@ -111,12 +215,12 @@ async function loadEvents() {
   </Text>
 ) : created ? (
         <View style={styles.card}>
-          <Text style={styles.success}>Etkinlik OluÅŸturuldu âœ“</Text>
+          <Text style={styles.success}>Etkinlik Oluşturuldu ✓</Text>
           <Text style={styles.detail}>Spor: {sport}</Text>
           <Text style={styles.detail}>Tarih: {date}</Text>
           <Text style={styles.detail}>Saat: {time}</Text>
           <Text style={styles.detail}>Konum: {location}</Text>
-          <Text style={styles.detail}>YaÅŸ aralÄ±ÄŸÄ±: {age}</Text>
+          <Text style={styles.detail}>Yaş aralığı: {age}</Text>
           <Text style={styles.info}>
            Etkinliğiniz başarıyla sunucuya kaydedildi.
           </Text>
@@ -129,7 +233,7 @@ async function loadEvents() {
         </View>
       ) : (
         <View style={styles.card}>
-          <Text style={styles.label}>Spor BranÅŸÄ±</Text>
+          <Text style={styles.label}>Spor Branşı</Text>
           <View style={styles.options}>
             {sports.map((item) => (
               <TouchableOpacity
@@ -166,7 +270,7 @@ async function loadEvents() {
             style={styles.input}
             value={location}
             onChangeText={setLocation}
-            placeholder="BakÄ±rkÃ¶y"
+            placeholder="Bakırköy"
           />
 
           <Text style={styles.label}>Yaş aralığı</Text>
@@ -216,11 +320,63 @@ async function loadEvents() {
       <Text style={styles.detail}>
         Konum: {event.location}
       </Text>
+
+      {token && (
+        <View style={{ gap: 10, marginTop: 12 }}>
+          <TextInput
+            style={styles.input}
+            placeholder="Bildirim gerekçesi..."
+            value={reportReasons[event.id] || ''}
+            maxLength={500}
+            multiline
+            onChangeText={value =>
+              setReportReasons(prev => ({
+                ...prev,
+                [event.id]: value,
+              }))
+            }
+          />
+
+          <TouchableOpacity
+            onPress={() => reportEvent(event.id)}
+            style={{
+              borderWidth: 1,
+              borderColor: '#DC2626',
+              padding: 12,
+              borderRadius: 8,
+            }}
+          >
+            <Text style={{
+              color: '#DC2626',
+              textAlign: 'center',
+            }}>
+              Etkinliği Bildir
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => confirmBlock(event.id)}
+            style={{
+              backgroundColor: '#DC2626',
+              padding: 12,
+              borderRadius: 8,
+            }}
+          >
+            <Text style={{
+              color: 'white',
+              textAlign: 'center',
+            }}>
+              Kullanıcıyı Engelle
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
     </View>
   ))}
 </View>
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={styles.back}>â† Ana Sayfaya Dön</Text>
+        <Text style={styles.back}>← Ana Sayfaya Dön</Text>
       </TouchableOpacity>
     </ScrollView>
   );
