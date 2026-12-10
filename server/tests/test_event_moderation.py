@@ -244,4 +244,3 @@ def test_appropriate_location_accepted():
     )
 
     assert response.status_code == 201
-

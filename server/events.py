@@ -1,4 +1,4 @@
-﻿
+
 from datetime import date, time
 from itertools import count
 import re
@@ -191,4 +191,3 @@ def block_event_owner(
     blocked_users.setdefault(user, set()).add(owner)
 
     return {"success": True}
-

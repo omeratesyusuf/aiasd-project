@@ -107,4 +107,3 @@ def remove_event(
             report["status"] = "removed"
 
     return {"success": True}
-
