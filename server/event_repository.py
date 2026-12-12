@@ -40,12 +40,10 @@ def list_events(user=None):
         ).fetchall()
 
 
-
 def report_event(event_id, reason, user):
     with get_connection() as conn:
         event = conn.execute(
-            "SELECT owner_email FROM sportsync.events "
-            "WHERE id = %s FOR UPDATE",
+            "SELECT owner_email FROM sportsync.events WHERE id = %s FOR UPDATE",
             (event_id,),
         ).fetchone()
 
@@ -53,12 +51,12 @@ def report_event(event_id, reason, user):
             return None
 
         report = conn.execute(
-            '''
+            """
             INSERT INTO sportsync.event_reports
             (event_id, event_owner, reported_by, reason)
             VALUES (%s, %s, %s, %s)
             RETURNING id
-            ''',
+            """,
             (event_id, event["owner_email"], user, reason),
         ).fetchone()
 
@@ -68,8 +66,7 @@ def report_event(event_id, reason, user):
 def block_event_owner(event_id, user):
     with get_connection() as conn:
         event = conn.execute(
-            "SELECT owner_email FROM sportsync.events "
-            "WHERE id = %s FOR UPDATE",
+            "SELECT owner_email FROM sportsync.events WHERE id = %s FOR UPDATE",
             (event_id,),
         ).fetchone()
 
@@ -82,24 +79,23 @@ def block_event_owner(event_id, user):
             return "self_block"
 
         conn.execute(
-            '''
+            """
             INSERT INTO sportsync.blocked_users
             (user_email, blocked_email)
             VALUES (%s, %s)
             ON CONFLICT (user_email, blocked_email)
             DO NOTHING
-            ''',
+            """,
             (user, owner),
         )
 
         return "success"
 
 
-
 def list_reports():
     with get_connection() as conn:
         return conn.execute(
-            '''
+            """
             SELECT r.id, r.event_id, r.event_owner,
                    r.reported_by, r.reason, r.status,
                    CASE WHEN e.id IS NULL THEN NULL
@@ -115,15 +111,14 @@ def list_reports():
             LEFT JOIN sportsync.events e
                 ON e.id = r.event_id
             ORDER BY r.id
-            '''
+            """
         ).fetchall()
 
 
 def dismiss_report(report_id):
     with get_connection() as conn:
         report = conn.execute(
-            "SELECT status FROM sportsync.event_reports "
-            "WHERE id = %s FOR UPDATE",
+            "SELECT status FROM sportsync.event_reports WHERE id = %s FOR UPDATE",
             (report_id,),
         ).fetchone()
 
@@ -134,8 +129,7 @@ def dismiss_report(report_id):
             return "already_reviewed"
 
         conn.execute(
-            "UPDATE sportsync.event_reports "
-            "SET status = 'dismissed' WHERE id = %s",
+            "UPDATE sportsync.event_reports SET status = 'dismissed' WHERE id = %s",
             (report_id,),
         )
 
@@ -145,8 +139,7 @@ def dismiss_report(report_id):
 def remove_event(event_id):
     with get_connection() as conn:
         result = conn.execute(
-            "DELETE FROM sportsync.events "
-            "WHERE id = %s RETURNING id",
+            "DELETE FROM sportsync.events WHERE id = %s RETURNING id",
             (event_id,),
         ).fetchone()
 
@@ -154,8 +147,7 @@ def remove_event(event_id):
             return False
 
         conn.execute(
-            "UPDATE sportsync.event_reports "
-            "SET status = 'removed' WHERE event_id = %s",
+            "UPDATE sportsync.event_reports SET status = 'removed' WHERE event_id = %s",
             (event_id,),
         )
 

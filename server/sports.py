@@ -27,12 +27,6 @@ def list_sports():
 @router.get("/{sport}/agenda")
 def get_agenda(sport: str):
     if sport not in SPORTS:
-        raise HTTPException(
-            status_code=404,
-            detail="Spor branşı bulunamadı."
-        )
+        raise HTTPException(status_code=404, detail="Spor branşı bulunamadı.")
 
-    return {
-        "sport": sport,
-        "agenda": AGENDAS.get(sport, [])
-    }
+    return {"sport": sport, "agenda": AGENDAS.get(sport, [])}

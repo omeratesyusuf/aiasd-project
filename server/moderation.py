@@ -1,12 +1,12 @@
-
 import os
 import secrets
-from server.database import database_enabled
-from server import event_repository
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 
-from server.events import events, event_owners, event_reports
+from server import event_repository
+from server.database import database_enabled
+from server.events import event_owners, event_reports, events
 
 router = APIRouter(
     prefix="/moderation",
@@ -36,7 +36,7 @@ def require_admin(
 
 
 @router.get("/reports")
-def list_reports(admin=Depends(require_admin)):
+def list_reports(admin: Annotated[None, Depends(require_admin)]):
     if database_enabled():
         return {"reports": event_repository.list_reports()}
 
@@ -45,10 +45,7 @@ def list_reports(admin=Depends(require_admin)):
             {
                 **report,
                 "event": next(
-                    (
-                        event for event in events
-                        if event["id"] == report["event_id"]
-                    ),
+                    (event for event in events if event["id"] == report["event_id"]),
                     None,
                 ),
             }
@@ -60,7 +57,7 @@ def list_reports(admin=Depends(require_admin)):
 @router.post("/reports/{report_id}/dismiss")
 def dismiss_report(
     report_id: int,
-    admin=Depends(require_admin),
+    admin: Annotated[None, Depends(require_admin)],
 ):
     if database_enabled():
         result = event_repository.dismiss_report(report_id)
@@ -74,10 +71,7 @@ def dismiss_report(
         return {"success": True}
 
     report = next(
-        (
-            item for item in event_reports
-            if item["id"] == report_id
-        ),
+        (item for item in event_reports if item["id"] == report_id),
         None,
     )
 
@@ -101,7 +95,7 @@ def dismiss_report(
 @router.delete("/events/{event_id}")
 def remove_event(
     event_id: int,
-    admin=Depends(require_admin),
+    admin: Annotated[None, Depends(require_admin)],
 ):
     if database_enabled():
         if not event_repository.remove_event(event_id):
@@ -109,18 +103,13 @@ def remove_event(
 
         return {"success": True}
 
-    if not any(
-        event["id"] == event_id for event in events
-    ):
+    if not any(event["id"] == event_id for event in events):
         raise HTTPException(
             status_code=404,
             detail="Event not found",
         )
 
-    events[:] = [
-        event for event in events
-        if event["id"] != event_id
-    ]
+    events[:] = [event for event in events if event["id"] != event_id]
 
     event_owners.pop(event_id, None)
 

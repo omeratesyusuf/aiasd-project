@@ -1,5 +1,5 @@
-import os
 import logging
+import os
 from collections import defaultdict
 from datetime import date
 
@@ -7,9 +7,9 @@ from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from server import chat_repository
 from server.course_login import current_user
 from server.database import database_enabled
-from server import chat_repository
 
 load_dotenv("server/.env")
 router = APIRouter()
@@ -31,21 +31,12 @@ def ask_model(messages):
     if not api_key:
         raise RuntimeError("LLM API key missing")
 
-    url = (
-        "https://generativelanguage.googleapis.com/"
-        f"v1beta/models/{model}:generateContent"
-    )
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
     response = requests.post(
         url,
         headers={"x-goog-api-key": api_key},
-        json={
-            "contents": [
-                {
-                    "parts": [{"text": messages}]
-                }
-            ]
-        },
+        json={"contents": [{"parts": [{"text": messages}]}]},
         timeout=20,
     )
 
@@ -74,9 +65,7 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
     use_database = database_enabled()
 
     if use_database:
-        allowed = chat_repository.reserve_message(
-            user, today, DAILY_LIMIT
-        )
+        allowed = chat_repository.reserve_message(user, today, DAILY_LIMIT)
     else:
         allowed = daily_counts[key] < DAILY_LIMIT
 
@@ -103,12 +92,14 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
         raise HTTPException(
             status_code=503,
             detail="LLM servisi şu anda kullanılamıyor.",
-        )
+        ) from None
 
     if not use_database:
         daily_counts[key] += 1
 
     return {"answer": answer}
+
+
 class ChatReportRequest(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
     answer: str = Field(min_length=1, max_length=5000)

@@ -1,14 +1,17 @@
-
-from datetime import date, time
-from itertools import count
 import re
 import unicodedata
+from datetime import date, time
+from itertools import count
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, Field, field_validator
+
+from server import event_repository
 from server.course_login import current_user
 from server.database import database_enabled
-from server import event_repository
-from pydantic import BaseModel, Field, field_validator
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+
 router = APIRouter(prefix="/events", tags=["events"])
 
 events = []
@@ -41,15 +44,11 @@ BLOCKED_WORDS = {
 
 
 def contains_inappropriate_content(value: str) -> bool:
-    normalized = unicodedata.normalize(
-        "NFKC", value
-    ).casefold()
+    normalized = unicodedata.normalize("NFKC", value).casefold()
 
     words = set(re.findall(r"\w+", normalized))
 
     return bool(words & BLOCKED_WORDS)
-
-
 
 
 class EventCreate(BaseModel):
@@ -89,9 +88,6 @@ class EventCreate(BaseModel):
         return value
 
 
-
-
-
 @router.post("", status_code=201)
 def create_event(event: EventCreate, user: str = Depends(current_user)):
     if database_enabled():
@@ -108,12 +104,9 @@ def create_event(event: EventCreate, user: str = Depends(current_user)):
     return new_event
 
 
-
 @router.get("")
 def list_events(
-    credentials: HTTPAuthorizationCredentials | None = Depends(
-        optional_bearer
-    ),
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(optional_bearer)],
 ):
     if database_enabled():
         user = current_user(credentials) if credentials else None
@@ -125,10 +118,7 @@ def list_events(
     user = current_user(credentials)
     blocked = blocked_users.get(user, set())
 
-    visible_events = [
-        event for event in events
-        if event_owners.get(event["id"]) not in blocked
-    ]
+    visible_events = [event for event in events if event_owners.get(event["id"]) not in blocked]
 
     return {"events": visible_events}
 
@@ -149,9 +139,7 @@ def report_event(
         if not reason:
             raise HTTPException(status_code=422, detail="Bildirim gerekçesi boş olamaz.")
 
-        report_id = event_repository.report_event(
-            event_id, reason, user
-        )
+        report_id = event_repository.report_event(event_id, reason, user)
 
         if report_id is None:
             raise HTTPException(status_code=404, detail="Etkinlik bulunamadı.")
@@ -178,13 +166,13 @@ def report_event(
         )
 
     report = {
-    "id": next(next_report_id),
-    "event_id": event_id,
-    "event_owner": event_owners.get(event_id),
-    "reason": reason,
-    "reported_by": user,
-    "status": "pending",
-}
+        "id": next(next_report_id),
+        "event_id": event_id,
+        "event_owner": event_owners.get(event_id),
+        "reason": reason,
+        "reported_by": user,
+        "status": "pending",
+    }
 
     event_reports.append(report)
 
@@ -192,6 +180,7 @@ def report_event(
         "success": True,
         "report_id": report["id"],
     }
+
 
 @router.post("/{event_id}/block")
 def block_event_owner(

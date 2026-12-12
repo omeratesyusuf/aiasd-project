@@ -1,9 +1,8 @@
-
 from fastapi.testclient import TestClient
 
-from server.main import app
 from server.course_login import auth_header_for_tests
 from server.events import event_reports
+from server.main import app
 
 client = TestClient(app)
 
@@ -35,12 +34,8 @@ def test_report_requires_login():
 
 
 def test_report_event():
-    owner = auth_header_for_tests(
-        client, "event-owner@example.com"
-    )
-    reporter = auth_header_for_tests(
-        client, "event-reporter@example.com"
-    )
+    owner = auth_header_for_tests(client, "event-owner@example.com")
+    reporter = auth_header_for_tests(client, "event-reporter@example.com")
 
     event_id = create_test_event(owner)
     before = len(event_reports)
@@ -59,9 +54,7 @@ def test_report_event():
 
 
 def test_report_unknown_event():
-    headers = auth_header_for_tests(
-        client, "unknown-event@example.com"
-    )
+    headers = auth_header_for_tests(client, "unknown-event@example.com")
 
     response = client.post(
         "/events/999999/report",
@@ -73,9 +66,7 @@ def test_report_unknown_event():
 
 
 def test_report_empty_reason():
-    headers = auth_header_for_tests(
-        client, "empty-reason@example.com"
-    )
+    headers = auth_header_for_tests(client, "empty-reason@example.com")
 
     event_id = create_test_event(headers)
 
@@ -95,15 +86,9 @@ def test_block_requires_login():
 
 
 def test_block_event_owner():
-    owner = auth_header_for_tests(
-        client, "blocked-owner@example.com"
-    )
-    viewer = auth_header_for_tests(
-        client, "blocking-viewer@example.com"
-    )
-    other = auth_header_for_tests(
-        client, "other-owner@example.com"
-    )
+    owner = auth_header_for_tests(client, "blocked-owner@example.com")
+    viewer = auth_header_for_tests(client, "blocking-viewer@example.com")
+    other = auth_header_for_tests(client, "other-owner@example.com")
 
     event_id = create_test_event(owner)
     second_event_id = create_test_event(owner)
@@ -121,10 +106,7 @@ def test_block_event_owner():
 
     assert response.status_code == 200
 
-    visible_ids = {
-        event["id"]
-        for event in response.json()["events"]
-    }
+    visible_ids = {event["id"] for event in response.json()["events"]}
 
     assert event_id not in visible_ids
     assert second_event_id not in visible_ids
@@ -133,16 +115,11 @@ def test_block_event_owner():
     response = client.get("/events", headers=other)
 
     assert response.status_code == 200
-    assert event_id in {
-        event["id"]
-        for event in response.json()["events"]
-    }
+    assert event_id in {event["id"] for event in response.json()["events"]}
 
 
 def test_cannot_block_self():
-    headers = auth_header_for_tests(
-        client, "self-block@example.com"
-    )
+    headers = auth_header_for_tests(client, "self-block@example.com")
 
     event_id = create_test_event(headers)
 
@@ -155,9 +132,7 @@ def test_cannot_block_self():
 
 
 def test_block_unknown_event():
-    headers = auth_header_for_tests(
-        client, "unknown-block@example.com"
-    )
+    headers = auth_header_for_tests(client, "unknown-block@example.com")
 
     response = client.post(
         "/events/999999/block",
@@ -166,10 +141,9 @@ def test_block_unknown_event():
 
     assert response.status_code == 404
 
+
 def test_inappropriate_location_rejected():
-    headers = auth_header_for_tests(
-        client, "content-filter@example.com"
-    )
+    headers = auth_header_for_tests(client, "content-filter@example.com")
 
     response = client.post(
         "/events",
@@ -187,9 +161,7 @@ def test_inappropriate_location_rejected():
 
 
 def test_invalid_sport_rejected():
-    headers = auth_header_for_tests(
-        client, "invalid-sport@example.com"
-    )
+    headers = auth_header_for_tests(client, "invalid-sport@example.com")
 
     response = client.post(
         "/events",
@@ -207,9 +179,7 @@ def test_invalid_sport_rejected():
 
 
 def test_invalid_age_range_rejected():
-    headers = auth_header_for_tests(
-        client, "invalid-age@example.com"
-    )
+    headers = auth_header_for_tests(client, "invalid-age@example.com")
 
     response = client.post(
         "/events",
@@ -227,9 +197,7 @@ def test_invalid_age_range_rejected():
 
 
 def test_appropriate_location_accepted():
-    headers = auth_header_for_tests(
-        client, "valid-content@example.com"
-    )
+    headers = auth_header_for_tests(client, "valid-content@example.com")
 
     response = client.post(
         "/events",

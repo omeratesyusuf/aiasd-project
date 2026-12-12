@@ -16,6 +16,8 @@ def test_guest_can_view_sports():
         "swimming",
         "triathlon",
     ]
+
+
 def test_TC_002_01_training_agenda():
     response = client.get("/sports/triathlon/agenda")
 

@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends
 
 from server import course_login
-from server.database import database_enabled, get_connection
+from server.chat import chat_reports, daily_counts
 from server.course_login import current_user
+from server.database import database_enabled, get_connection
 from server.events import (
-    events,
+    blocked_users,
     event_owners,
     event_reports,
-    blocked_users,
+    events,
 )
-from server.chat import daily_counts, chat_reports
 
 router = APIRouter(tags=["account"])
 
@@ -24,13 +24,11 @@ def delete_account(user: str = Depends(current_user)):
                 (user,),
             )
             conn.execute(
-                "DELETE FROM sportsync.event_reports "
-                "WHERE reported_by = %s OR event_owner = %s",
+                "DELETE FROM sportsync.event_reports WHERE reported_by = %s OR event_owner = %s",
                 (user, user),
             )
             conn.execute(
-                "DELETE FROM sportsync.blocked_users "
-                "WHERE user_email = %s OR blocked_email = %s",
+                "DELETE FROM sportsync.blocked_users WHERE user_email = %s OR blocked_email = %s",
                 (user, user),
             )
             conn.execute(
@@ -42,22 +40,16 @@ def delete_account(user: str = Depends(current_user)):
                 (user,),
             )
 
-    owned_ids = {
-        event_id
-        for event_id, owner in event_owners.items()
-        if owner == user
-    }
+    owned_ids = {event_id for event_id, owner in event_owners.items() if owner == user}
 
-    events[:] = [
-        event for event in events
-        if event["id"] not in owned_ids
-    ]
+    events[:] = [event for event in events if event["id"] not in owned_ids]
 
     for event_id in owned_ids:
         event_owners.pop(event_id, None)
 
     event_reports[:] = [
-        report for report in event_reports
+        report
+        for report in event_reports
         if report.get("reported_by") != user
         and report.get("event_owner") != user
         and report.get("event_id") not in owned_ids
@@ -68,10 +60,7 @@ def delete_account(user: str = Depends(current_user)):
     for blocked in blocked_users.values():
         blocked.discard(user)
 
-    chat_reports[:] = [
-        report for report in chat_reports
-        if report.get("reported_by") != user
-    ]
+    chat_reports[:] = [report for report in chat_reports if report.get("reported_by") != user]
 
     for key in list(daily_counts):
         if key[0] == user:

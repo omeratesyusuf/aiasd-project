@@ -1,14 +1,11 @@
-
 from fastapi.testclient import TestClient
 
-from server.main import app
 from server.course_login import auth_header_for_tests
+from server.main import app
 
 client = TestClient(app)
 
-ADMIN_HEADERS = {
-    "X-Admin-Key": "local-test-admin-key"
-}
+ADMIN_HEADERS = {"X-Admin-Key": "local-test-admin-key"}
 
 
 def test_admin_requires_key(monkeypatch):
@@ -63,13 +60,9 @@ def test_admin_can_list_reports(monkeypatch):
 
 
 def create_reported_event():
-    owner = auth_header_for_tests(
-        client, "moderation-owner@example.com"
-    )
+    owner = auth_header_for_tests(client, "moderation-owner@example.com")
 
-    reporter = auth_header_for_tests(
-        client, "moderation-reporter@example.com"
-    )
+    reporter = auth_header_for_tests(client, "moderation-reporter@example.com")
 
     response = client.post(
         "/events",
@@ -117,10 +110,7 @@ def test_admin_can_dismiss_report(monkeypatch):
         headers=ADMIN_HEADERS,
     )
 
-    report = next(
-        item for item in response.json()["reports"]
-        if item["id"] == report_id
-    )
+    report = next(item for item in response.json()["reports"] if item["id"] == report_id)
 
     assert report["status"] == "dismissed"
 
@@ -142,20 +132,14 @@ def test_admin_can_remove_event(monkeypatch):
 
     response = client.get("/events")
 
-    assert event_id not in {
-        event["id"]
-        for event in response.json()["events"]
-    }
+    assert event_id not in {event["id"] for event in response.json()["events"]}
 
     response = client.get(
         "/moderation/reports",
         headers=ADMIN_HEADERS,
     )
 
-    report = next(
-        item for item in response.json()["reports"]
-        if item["id"] == report_id
-    )
+    report = next(item for item in response.json()["reports"] if item["id"] == report_id)
 
     assert report["status"] == "removed"
 
@@ -166,9 +150,7 @@ def test_normal_user_cannot_moderate(monkeypatch):
         "local-test-admin-key",
     )
 
-    headers = auth_header_for_tests(
-        client, "normal-user@example.com"
-    )
+    headers = auth_header_for_tests(client, "normal-user@example.com")
 
     event_id, report_id = create_reported_event()
 

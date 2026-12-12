@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from server.main import app
 from server.course_login import auth_header_for_tests
+from server.main import app
 
 client = TestClient(app)
 
@@ -9,9 +9,7 @@ client = TestClient(app)
 def test_TC_003_02_blank_location_rejected():
     """TC-003-02: Blank locations must be rejected."""
 
-    headers = auth_header_for_tests(
-        client, "eventtest@example.com"
-    )
+    headers = auth_header_for_tests(client, "eventtest@example.com")
 
     response = client.post(
         "/events",

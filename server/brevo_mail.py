@@ -20,10 +20,7 @@ def send_brevo_email(email: str, code: str) -> None:
         "sender": {"email": sender, "name": "SportSync"},
         "to": [{"email": email}],
         "subject": "SportSync doğrulama kodu",
-        "textContent": (
-            f"SportSync doğrulama kodunuz: {code}. "
-            "Kod 10 dakika geçerlidir."
-        ),
+        "textContent": (f"SportSync doğrulama kodunuz: {code}. Kod 10 dakika geçerlidir."),
     }
 
     request = urllib.request.Request(
