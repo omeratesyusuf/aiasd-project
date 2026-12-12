@@ -31,7 +31,7 @@ Bu hafta kullandığın her asistan için bir satır. "Model": uygulamanın ya d
 
 | Assistant | Model | Free or paid | Plan |
 |---|---|---|---|
-|  |  |  |  |
+| ChatGPT | ChatGPT Plus | paid | Plus |
 
 ## 2. Every use of an assistant this week
 
@@ -53,7 +53,7 @@ tamamını okudum, testleri çalıştırdım, telefonda denedim, api.md ile kar�
 
 | What for | Assistant | What I asked, in short | How I checked it | What I did with it | Commit |
 |---|---|---|---|---|---|
-|  |  |  |  |  |  |
+| Hataları çözmek | ChatGPT | Neden hata veriyor? | ullanıcı onayı olmadan chatbot'a mesaj gönderilmesinin engellenmesi | Onaysız isteklerde HTTP 403 kontrolü ve sunucu testleri | 3079def |
 
 ## 3. How I worked with assistants this week
 
@@ -64,21 +64,21 @@ usually checked its answers, what you usually kept or refused, and where it help
 3–5 cümleyle bütün haftadaki çalışma biçimini anlat: bir asistana ne zaman başvurdun, cevaplarını genellikle
 nasıl kontrol ettin, genellikle neyi tuttun ya da reddettin, nerede işine yaradı, nerede yaramadı.
 -->
-
+ChatGPT, hatalarımı daha kolay bulmama ve fikirlerimi geliştirmeme yardımcı oldu.
 ## 4. What I did without an assistant
 
 <!--
 Which part of this week's work did you write or decide yourself? 1 or 2 sentences.
 Bu haftanın işinin hangi kısmını asistansız yazdın ya da kendin kararlaştırdın? 1–2 cümle.
 -->
-
+Bu hafta projeyle ilgili kararların çoğunu kendim aldım. Fikirlerimi yapay zekâyla tartışarak farklı seçenekleri değerlendirdim ve projeme uygun olanlara karar verdim.
 ## 5. Next week
 
 <!--
 One thing you will do differently with assistants next week. 1 sentence.
 Gelecek hafta asistanlarla farklı yapacağın bir şey. 1 cümle.
 -->
-
+Gelecek hafta yapay zekâya daha az başvurarak sorunları kendi başıma çözmek ve yazılım geliştirme becerilerimi ilerletmek istiyorum.
 ## 6. Before this course and now
 
 <!--
@@ -90,3 +90,5 @@ Bu kısım notlandırılmayacak, bu nedenle dürüstçe yazmanı rica ederim.
 Bu dersten önce yapay zeka asistanlarını kod için nasıl kullanıyordun? Şimdi neyi farklı yapıyorsun?
 2–3 cümle yaz ve yapabiliyorsan bir örnek ver.
 -->
+
+Bu dersten önce yapay zekânın verdiği kodları doğrudan kopyalayıp yapıştırıyordum. Şimdi ise kodları anlamaya, çalışma mantığını öğrenmeye ve yapay zekâyı kendi fikirlerim doğrultusunda yönlendirmeye çalışıyorum.
