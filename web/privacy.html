@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -13,78 +13,113 @@
             line-height: 1.7;
             color: #222;
         }
-        h1, h2 {
-            color: #1565c0;
-        }
+        h1, h2 { color: #1565c0; }
     </style>
 </head>
 <body>
 
 <h1>SportSync Gizlilik Politikası</h1>
 
-<p>Son güncelleme: 5 Aralık 2026</p>
+<p>Son güncelleme: 12 Aralık 2026</p>
 
-<p>SportSync, kullanıcıların spor aktivitelerini planlamasına,
-antrenman programlarını görüntülemesine ve spor etkinlikleri
-oluşturmasına yardımcı olan bir uygulamadır.</p>
+<p>SportSync, spor aktivitelerinin planlanmasına,
+antrenman programlarının görüntülenmesine ve spor
+etkinliklerinin oluşturulmasına yardımcı olan bir uygulamadır.</p>
 
 <h2>1. İşlenen Veriler</h2>
-
-<p>Uygulamanın kullanımı sırasında aşağıdaki bilgiler işlenebilir:</p>
 
 <ul>
     <li>E-posta adresi ve giriş doğrulama bilgileri.</li>
     <li>Spor tercihleri ve antrenman bilgileri.</li>
     <li>Etkinlik tarihi, saati, konumu ve yaş aralığı.</li>
     <li>Yapay zekâ asistanına gönderilen mesajlar.</li>
-    <li>Yapay zekâ yanıtlarına ilişkin kullanıcı bildirimleri.</li>
+    <li>Etkinlik ve yapay zekâ yanıtlarına ilişkin şikâyetler.</li>
+    <li>Kullanıcı engelleme bilgileri.</li>
+    <li>Günlük yapay zekâ kullanım sayısı.</li>
 </ul>
 
 <h2>2. Verilerin Kullanım Amaçları</h2>
 
-<p>Veriler kimlik doğrulama, spor aktivitelerinin planlanması,
-etkinliklerin oluşturulması, yapay zekâ hizmetlerinin sunulması
-ve kullanıcı bildirimlerinin değerlendirilmesi amacıyla işlenir.</p>
+<p>Veriler kimlik doğrulama, spor aktivitelerinin
+planlanması, etkinliklerin oluşturulması, kullanıcı
+güvenliği, içerik moderasyonu ve yapay zekâ
+hizmetlerinin sunulması amacıyla işlenir.</p>
 
 <h2>3. Üçüncü Taraf Hizmetleri</h2>
 
 <ul>
     <li>Mailjet: E-posta doğrulama kodlarının gönderilmesi.</li>
-    <li>Google Gemini: Yapay zekâ yanıtlarının oluşturulması.
-    Asistana gönderilen mesajlar bu hizmete iletilir.</li>
+    <li>Google Gemini: Yapay zekâ yanıtlarının oluşturulması.</li>
     <li>Render: Uygulama sunucusunun barındırılması.</li>
+    <li>Neon: PostgreSQL veritabanı hizmeti.
+    Veritabanı Frankfurt, Almanya bölgesinde barındırılır.</li>
 </ul>
 
-<p>Kullanıcıların yapay zekâ asistanına hassas kişisel
-bilgilerini göndermemeleri önerilir.</p>
+<h2>4. Yapay Zekâ ve Kullanıcı Onayı</h2>
 
-<h2>4. Etkinlik Bilgileri</h2>
+<p>Yapay zekâ özelliğini kullanmadan önce kullanıcıdan
+onay alınır. Asistana gönderilen mesajlar yanıt
+oluşturulması amacıyla Google Gemini hizmetine iletilir.</p>
 
-<p>Oluşturulan spor etkinliklerinin bilgileri diğer uygulama
-kullanıcıları tarafından görüntülenebilir.</p>
+<p>Kullanıcı onay vermeden yapay zekâ dışındaki
+özellikleri kullanabilir. Kullanıcı onayını geri
+çekebilir ve yeni mesajların gönderilmesini durdurabilir.</p>
 
-<h2>5. Veri Güvenliği ve Saklama</h2>
+<p>Asistana hassas kişisel bilgiler gönderilmemelidir.
+Yapay zekâ yanıtları profesyonel tıbbi tavsiye değildir.</p>
 
-<p>Uygulama ile sunucu arasındaki iletişim HTTPS üzerinden
-gerçekleştirilir. Mevcut sürümde bazı uygulama verileri
-sunucu belleğinde tutulmaktadır ve sunucunun yeniden
-başlatılması durumunda kaybolabilir.</p>
+<h2>5. Etkinlikler ve Kullanıcı Güvenliği</h2>
 
-<p>Üçüncü taraf hizmetleri kendi veri saklama ve gizlilik
-politikalarını uygulayabilir.</p>
+<p>Oluşturulan spor etkinliklerinin bilgileri diğer
+kullanıcılar tarafından görüntülenebilir.</p>
 
-<h2>6. Kullanıcı Hakları</h2>
+<p>Giriş yapan kullanıcılar uygunsuz etkinlikleri
+bildirebilir ve etkinlik sahiplerini engelleyebilir.
+Bildirilen içerikler yönetici tarafından incelenebilir
+ve gerektiğinde kaldırılabilir.</p>
+
+<h2>6. Veri Güvenliği ve Saklama</h2>
+
+<p>Uygulama ile sunucu arasındaki iletişim HTTPS
+üzerinden gerçekleştirilir. Veritabanı bağlantısı
+şifreli bağlantı üzerinden sağlanır.</p>
+
+<p>PostgreSQL kullanılan sunucu sürümünde etkinlikler,
+şikâyetler, engelleme kayıtları ve günlük yapay zekâ
+kullanım sayıları veritabanında saklanır.</p>
+
+<p>Giriş doğrulama ve oturum bilgilerinin bir bölümü
+geçici sunucu belleğinde tutulabilir.</p>
+
+<p>Üçüncü taraf hizmetleri kendi veri saklama ve
+gizlilik politikalarını uygulayabilir.</p>
+
+<h2>7. Hesap ve Veri Silme</h2>
+
+<p>Hesap silme özelliğini destekleyen uygulama sürümlerinde
+kullanıcılar uygulama içerisinden hesaplarını silebilir.</p>
+
+<p>Hesap silme işlemi kapsamında kullanıcıya ait
+etkinlikler, ilgili şikâyet kayıtları, engelleme
+bilgileri, günlük yapay zekâ kullanım kayıtları
+ve aktif sunucu oturumları kaldırılır.</p>
+
+<p>Üçüncü taraf sağlayıcıların tuttuğu veriler için
+ilgili sağlayıcının veri saklama ve silme koşulları
+geçerli olabilir.</p>
+
+<h2>8. Kullanıcı Hakları</h2>
 
 <p>Kullanıcılar kişisel verileri hakkında bilgi almak,
 düzeltme veya silme talebinde bulunmak için destek
 kanalından iletişime geçebilir.</p>
 
-<h2>7. Politika Değişiklikleri</h2>
+<h2>9. Politika Değişiklikleri</h2>
 
-<p>Bu gizlilik politikası uygulamanın özelliklerine ve
-veri işleme süreçlerine bağlı olarak güncellenebilir.</p>
+<p>Bu politika uygulamanın özelliklerine ve veri
+işleme süreçlerine bağlı olarak güncellenebilir.</p>
 
-<h2>8. İletişim</h2>
+<h2>10. İletişim</h2>
 
 <p>Gizlilik ve kişisel verilerle ilgili talepleriniz için
 <a href="support.html">SportSync Destek</a>
