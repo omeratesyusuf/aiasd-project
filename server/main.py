@@ -54,6 +54,12 @@ from fastapi.responses import JSONResponse
 
 @app.exception_handler(psycopg.Error)
 async def database_error_handler(request, exc):
+    import logging
+    logging.getLogger("uvicorn.error").error(
+        "DATABASE ERROR: type=%s sqlstate=%s",
+        type(exc).__name__,
+        getattr(exc, "sqlstate", None)
+    )
     return JSONResponse(
         status_code=503,
         content={"detail": "Database temporarily unavailable."},
