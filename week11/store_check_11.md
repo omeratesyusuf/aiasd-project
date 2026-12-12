@@ -93,4 +93,11 @@ Decision: fixed / not fixed. Düzelttiysen: yeni build'in sürümü ve issue'nun
 
 | Finding | Source | Decision | New version / issue, or why not |
 |---|---|---|---|
-|  |  |  |  |
+| Hesap silme eksikliği | A3 | fixed | 1.0.0 (10), #26 |
+| Gizlilik politikası eksikliği | A4 | fixed | 1.0.0 (10), #26 |
+| Yapay zekâ kullanım onayı | A5 | fixed | 1.0.0 (10), #26 |
+| Hesap silme gerekliliği | B2 - Reason 1 | fixed | 1.0.0 (10), #26 |
+| Yapay zekâ veri aktarımı | B2 - Reason 2 | fixed | 1.0.0 (10), #26 |
+| İçerik denetimi | B2 - Reason 3 | fixed | 1.0.0 (10), #26 |
+| Türkçe karakter sorunu | Issue #20 | fixed | 1.0.0 (10), #26 |
+| Harita görünümü eksikliği | Issue #22 | not fixed | Gerek olduğunu düşünmedim |
