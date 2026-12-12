@@ -12,12 +12,11 @@
   ],
   "store": "Apple App Store",
   "S1": {
-  "date": "2026-10-17",
-  "developer_name": "Ömer Yusuf Ateş",
-  "status": "applied",
-  "evidence": "apple-basvuru.png"
-},
-  
+    "date": "2026-10-17",
+    "developer_name": "Ömer Yusuf Ateş",
+    "status": "applied",
+    "evidence": "apple-basvuru.png"
+  },
   "S2": {
     "date": "2026-10-31",
     "app_name": "SportSync",
@@ -29,43 +28,39 @@
     "track": "TestFlight",
     "version": "1.0.0 (2)",
     "classmate_testers": [
-  "240501020",
-  "230501027",
-  "230501028",
-  "220501003",
-  "240501005",
-  "240501019"
-],
-"other_testers": [
-  "Emir Ahmet Başdemir",
-  "Sude Gündoğan",
-  "Berke Aday",
-  "Berke Yağız Kalafat",
-  "Şifa Bektaş",
-  "İkranur Rogob"
-],
+      "240501020",
+      "230501027",
+      "230501028",
+      "220501003",
+      "240501005",
+      "240501019"
+    ],
+    "other_testers": [
+      "Emir Ahmet Başdemir",
+      "Sude Gündoğan",
+      "Berke Aday",
+      "Berke Yağız Kalafat",
+      "Şifa Bektaş",
+      "İkranur Rogob"
+    ],
     "privacy_url": "https://github.com/omeratesyusuf/aiasd-project/blob/main/PRIVACY.md",
     "evidence": "testflight-s3.png"
   },
-"S4": {
-  "date": "2026-11-28",
-  "track": "TestFlight",
-  "version": "1.0.0 (7)",
-  "testers_in_lecture": [],
-  "testers_outside": [],
-  "bugs": 0,
-  "fixed": 0
-},
-"S5": {
-  "date": "2026-12-05",
-  "version": "1.0.0 (9)",
-   "status": "in review",
-   "screenshots" : 2,
-   "privacy_url" : "https://aiasd-project-q9rz.onrender.com/web/privacy.html",
-   "evidence" : "apple-s5.png"
+  "S4": {
+    "date": "2026-11-28",
+    "track": "TestFlight",
+    "version": "1.0.0 (7)",
+    "testers_in_lecture": [],
+    "testers_outside": [],
+    "bugs": 0,
+    "fixed": 0
+  },
+  "S5": {
+    "date": "2026-12-12",
+    "version": "1.0.0 (10)",
+    "status": "in review",
+    "screenshots": 2,
+    "privacy_url": "https://aiasd-project-q9rz.onrender.com/web/privacy.html",
+    "evidence": "apple-s5-build10.png"
+  }
 }
-
-}
-
-
-
