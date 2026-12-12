@@ -47,3 +47,14 @@ def health() -> dict:
 
 
 app.mount("/web", StaticFiles(directory="web", html=True), name="web")
+
+import psycopg
+from fastapi.responses import JSONResponse
+
+
+@app.exception_handler(psycopg.Error)
+async def database_error_handler(request, exc):
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Database temporarily unavailable."},
+    )

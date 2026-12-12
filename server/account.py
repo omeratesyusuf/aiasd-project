@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 
 from server import course_login
+from server.database import database_enabled, get_connection
 from server.course_login import current_user
 from server.events import (
     events,
@@ -15,6 +16,31 @@ router = APIRouter(tags=["account"])
 
 @router.delete("/auth/account")
 def delete_account(user: str = Depends(current_user)):
+
+    if database_enabled():
+        with get_connection() as conn:
+            conn.execute(
+                "DELETE FROM sportsync.events WHERE owner_email = %s",
+                (user,),
+            )
+            conn.execute(
+                "DELETE FROM sportsync.event_reports "
+                "WHERE reported_by = %s OR event_owner = %s",
+                (user, user),
+            )
+            conn.execute(
+                "DELETE FROM sportsync.blocked_users "
+                "WHERE user_email = %s OR blocked_email = %s",
+                (user, user),
+            )
+            conn.execute(
+                "DELETE FROM sportsync.chat_reports WHERE reported_by = %s",
+                (user,),
+            )
+            conn.execute(
+                "DELETE FROM sportsync.daily_counts WHERE user_email = %s",
+                (user,),
+            )
 
     owned_ids = {
         event_id

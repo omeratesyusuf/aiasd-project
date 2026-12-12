@@ -5,6 +5,8 @@ import re
 import unicodedata
 from fastapi import APIRouter, Depends, HTTPException
 from server.course_login import current_user
+from server.database import database_enabled
+from server import event_repository
 from pydantic import BaseModel, Field, field_validator
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 router = APIRouter(prefix="/events", tags=["events"])
@@ -92,6 +94,9 @@ class EventCreate(BaseModel):
 
 @router.post("", status_code=201)
 def create_event(event: EventCreate, user: str = Depends(current_user)):
+    if database_enabled():
+        return event_repository.create_event(event, user)
+
     new_event = {
         "id": next(next_id),
         **event.model_dump(mode="json"),
@@ -110,6 +115,10 @@ def list_events(
         optional_bearer
     ),
 ):
+    if database_enabled():
+        user = current_user(credentials) if credentials else None
+        return {"events": event_repository.list_events(user)}
+
     if credentials is None:
         return {"events": events}
 
@@ -134,6 +143,21 @@ def report_event(
     body: EventReportRequest,
     user: str = Depends(current_user),
 ):
+    if database_enabled():
+        reason = body.reason.strip()
+
+        if not reason:
+            raise HTTPException(status_code=422, detail="Bildirim gerekçesi boş olamaz.")
+
+        report_id = event_repository.report_event(
+            event_id, reason, user
+        )
+
+        if report_id is None:
+            raise HTTPException(status_code=404, detail="Etkinlik bulunamadı.")
+
+        return {"success": True, "report_id": report_id}
+
     event = next(
         (item for item in events if item["id"] == event_id),
         None,
@@ -174,6 +198,17 @@ def block_event_owner(
     event_id: int,
     user: str = Depends(current_user),
 ):
+    if database_enabled():
+        result = event_repository.block_event_owner(event_id, user)
+
+        if result == "not_found":
+            raise HTTPException(status_code=404, detail="Etkinlik bulunamadı.")
+
+        if result == "self_block":
+            raise HTTPException(status_code=400, detail="Kendini engelleyemezsin.")
+
+        return {"success": True}
+
     owner = event_owners.get(event_id)
 
     if owner is None:

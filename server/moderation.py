@@ -1,6 +1,8 @@
 
 import os
 import secrets
+from server.database import database_enabled
+from server import event_repository
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 
@@ -35,6 +37,9 @@ def require_admin(
 
 @router.get("/reports")
 def list_reports(admin=Depends(require_admin)):
+    if database_enabled():
+        return {"reports": event_repository.list_reports()}
+
     return {
         "reports": [
             {
@@ -57,6 +62,17 @@ def dismiss_report(
     report_id: int,
     admin=Depends(require_admin),
 ):
+    if database_enabled():
+        result = event_repository.dismiss_report(report_id)
+
+        if result == "not_found":
+            raise HTTPException(status_code=404, detail="Report not found")
+
+        if result == "already_reviewed":
+            raise HTTPException(status_code=409, detail="Report already reviewed")
+
+        return {"success": True}
+
     report = next(
         (
             item for item in event_reports
@@ -87,6 +103,12 @@ def remove_event(
     event_id: int,
     admin=Depends(require_admin),
 ):
+    if database_enabled():
+        if not event_repository.remove_event(event_id):
+            raise HTTPException(status_code=404, detail="Event not found")
+
+        return {"success": True}
+
     if not any(
         event["id"] == event_id for event in events
     ):

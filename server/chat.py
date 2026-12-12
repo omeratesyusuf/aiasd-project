@@ -8,6 +8,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from server.course_login import current_user
+from server.database import database_enabled
+from server import chat_repository
 
 load_dotenv("server/.env")
 router = APIRouter()
@@ -69,7 +71,16 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
 
     key = (user, today)
 
-    if daily_counts[key] >= DAILY_LIMIT:
+    use_database = database_enabled()
+
+    if use_database:
+        allowed = chat_repository.reserve_message(
+            user, today, DAILY_LIMIT
+        )
+    else:
+        allowed = daily_counts[key] < DAILY_LIMIT
+
+    if not allowed:
         raise HTTPException(
             status_code=429,
             detail="Günlük mesaj sınırına ulaştınız.",
@@ -78,6 +89,9 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
     try:
         answer = ask_model(body.message)
     except Exception as exc:
+        if use_database:
+            chat_repository.release_message(user, today)
+
         response = getattr(exc, "response", None)
 
         logging.error(
@@ -91,7 +105,8 @@ def chat(body: ChatRequest, user: str = Depends(current_user)):
             detail="LLM servisi şu anda kullanılamıyor.",
         )
 
-    daily_counts[key] += 1
+    if not use_database:
+        daily_counts[key] += 1
 
     return {"answer": answer}
 class ChatReportRequest(BaseModel):
@@ -108,6 +123,10 @@ def report_chat_answer(
     body: ChatReportRequest,
     user: str = Depends(current_user),
 ):
+    if database_enabled():
+        report_id = chat_repository.report_answer(body, user)
+        return {"success": True, "report_id": report_id}
+
     report = {
         "id": len(chat_reports) + 1,
         "message": body.message,
