@@ -56,3 +56,5 @@ grades/
 private/
 ~$*
 *.pptx
+
+/web/review-config.js

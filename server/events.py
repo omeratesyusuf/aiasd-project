@@ -93,9 +93,17 @@ def create_event(event: EventCreate, user: str = Depends(current_user)):
     if database_enabled():
         return event_repository.create_event(event, user)
 
+    payload = event.model_dump(mode="json")
+
+    for existing in events:
+        if event_owners.get(existing["id"]) == user and all(
+            existing.get(key) == value for key, value in payload.items()
+        ):
+            return existing
+
     new_event = {
         "id": next(next_id),
-        **event.model_dump(mode="json"),
+        **payload,
     }
 
     events.append(new_event)
@@ -106,21 +114,28 @@ def create_event(event: EventCreate, user: str = Depends(current_user)):
 
 @router.get("")
 def list_events(
-    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(optional_bearer)],
+    credentials: Annotated[
+        HTTPAuthorizationCredentials | None,
+        Depends(optional_bearer),
+    ],
 ):
+    user = current_user(credentials) if credentials else None
+
     if database_enabled():
-        user = current_user(credentials) if credentials else None
         return {"events": event_repository.list_events(user)}
 
-    if credentials is None:
-        return {"events": events}
-
-    user = current_user(credentials)
     blocked = blocked_users.get(user, set())
 
-    visible_events = [event for event in events if event_owners.get(event["id"]) not in blocked]
-
-    return {"events": visible_events}
+    return {
+        "events": [
+            {
+                **event,
+                "is_owner": (user is not None and event_owners.get(event["id"]) == user),
+            }
+            for event in events
+            if event_owners.get(event["id"]) not in blocked
+        ]
+    }
 
 
 class EventReportRequest(BaseModel):

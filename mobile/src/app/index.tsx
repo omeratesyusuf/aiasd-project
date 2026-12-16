@@ -32,6 +32,9 @@ export default function SportSync() {
   const [loggedInEmail, setLoggedInEmail] = useState('');
   const [token, setToken] = useState('');
   const [sports, setSports] = useState<string[]>([]);
+  const [sportsLoading, setSportsLoading] = useState(true);
+  const [sportsError, setSportsError] = useState(false);
+
   const [selectedSport, setSelectedSport] = useState('');
   const [step, setStep] = useState<'email' | 'code' | 'home'>('home');
   const [loading, setLoading] = useState(false);
@@ -156,24 +159,28 @@ async function demoLogin() {
   await verifyCode(reviewEmail, reviewCode);
 }
   async function loadSports(sessionToken: string) {
+    setSportsLoading(true);
+    setSportsError(false);
+
     try {
       const response = await fetch(`${API_URL}/sports`, {
         method: 'GET',
-        headers: {
-          Authorization: `Bearer ${sessionToken}`,
-        },
+        headers: sessionToken
+          ? { Authorization: `Bearer ${sessionToken}` }
+          : {},
       });
 
       const result = await response.json();
 
-      if (!response.ok) {
-        Alert.alert('Hata', result.detail || 'Sporlar yüklenemedi.');
-        return;
+      if (!response.ok || !Array.isArray(result.sports) || !result.sports.length) {
+        throw new Error('Sports unavailable');
       }
 
-      setSports(result.sports || []);
+      setSports(result.sports);
     } catch {
-      Alert.alert('Hata', 'Spor listesine bağlanılamadı.');
+      setSportsError(true);
+    } finally {
+      setSportsLoading(false);
     }
   }
 
@@ -363,11 +370,23 @@ loadSports('');
             Spor Branşları
           </Text>
 
-          {loading && (
+          {sportsLoading && (
             <ActivityIndicator
               size="large"
               color="#2563EB"
             />
+          )}
+
+          {sportsLoading && (
+            <Text style={styles.info}>
+              Sporlar yükleniyor...
+            </Text>
+          )}
+
+          {sportsError && (
+            <Text style={styles.info}>
+              Sporlar yüklenemedi. Tekrar deneyin.
+            </Text>
           )}
 
           {sports.map((sport) => (
@@ -411,6 +430,7 @@ loadSports('');
           <TouchableOpacity
             style={styles.refreshButton}
             onPress={() => loadSports(token)}
+            disabled={sportsLoading}
           >
             <Text style={styles.buttonText}>
               Sporları Yenile

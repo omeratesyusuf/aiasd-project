@@ -70,8 +70,8 @@
         <option value="">Yaş aralığı seç</option>
         <option value="18-25">18-25</option>
         <option value="26-35">26-35</option>
-        <option value="36-45">36-45</option>
-        <option value="46+">46+</option>
+        <option value="36+">36+</option>
+        
       </select>
 
       <button type="submit">Etkinlik Oluştur</button>
@@ -84,12 +84,20 @@
   </main>
 
   <script>
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      window.location.replace("/web/login.html");
+    }
+
     const form = document.getElementById("eventForm");
     const result = document.getElementById("result");
     const eventsList = document.getElementById("events");
 
     async function loadEvents() {
-      const response = await fetch("/events");
+      const response = await fetch("/events", {
+        headers: { "Authorization": "Bearer " + token }
+      });
       if (!response.ok) {
         result.textContent = "Etkinlikler yüklenemedi.";
         return;
@@ -120,7 +128,10 @@
       try {
         const response = await fetch("/events", {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
           body: JSON.stringify(eventData)
         });
 

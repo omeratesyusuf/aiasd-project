@@ -61,9 +61,14 @@
             Giriş Yap
         </button>
 
+        <button id="demoButton" onclick="demoLogin()">
+            Demo
+        </button>
+
         <p id="message" role="status"></p>
     </div>
 
+    <script src="/web/review-config.js"></script>
     <script>
         const message = document.getElementById("message");
 
@@ -85,10 +90,21 @@
             }
         }
 
-        async function login() {
-            const email = document.getElementById("email").value.trim();
-            const code = document.getElementById("code").value.trim();
+        async function demoLogin() {
+            const config = window.SPORTSYNC_REVIEW;
 
+            if (!config || !config.email || !config.code) {
+                message.textContent = "Demo hesabı yapılandırılmamış.";
+                return;
+            }
+
+            await login(config.email, config.code);
+        }
+
+        async function login(
+            email = document.getElementById("email").value.trim(),
+            code = document.getElementById("code").value.trim()
+        ) {
             try {
                 const response = await fetch("/auth/verify", {
                     method: "POST",
@@ -102,6 +118,11 @@
                 }
 
                 const data = await response.json();
+                if (!data.token) {
+                    message.textContent = "Oturum oluşturulamadı.";
+                    return;
+                }
+
                 sessionStorage.setItem("token", data.token);
                 window.location.href = "/web/index.html";
             } catch (error) {

@@ -3,6 +3,36 @@ from server.database import get_connection
 
 def create_event(event, user):
     with get_connection() as conn:
+        conn.execute(
+            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+            (user,),
+        )
+
+        params = (
+            event.sport,
+            event.date,
+            event.time,
+            event.location,
+            event.age_range,
+            user,
+        )
+
+        existing = conn.execute(
+            """
+            SELECT id, sport, date, time, location, age_range
+            FROM sportsync.events
+            WHERE sport = %s AND date = %s AND time = %s
+              AND location = %s AND age_range = %s
+              AND owner_email = %s
+            ORDER BY id
+            LIMIT 1
+            """,
+            params,
+        ).fetchone()
+
+        if existing is not None:
+            return existing
+
         return conn.execute(
             """
             INSERT INTO sportsync.events
@@ -10,14 +40,7 @@ def create_event(event, user):
             VALUES (%s, %s, %s, %s, %s, %s)
             RETURNING id, sport, date, time, location, age_range
             """,
-            (
-                event.sport,
-                event.date,
-                event.time,
-                event.location,
-                event.age_range,
-                user,
-            ),
+            params,
         ).fetchone()
 
 
@@ -25,18 +48,28 @@ def list_events(user=None):
     with get_connection() as conn:
         return conn.execute(
             """
-            SELECT e.id, e.sport, e.date, e.time,
-                   e.location, e.age_range
-            FROM sportsync.events e
-            WHERE NOT EXISTS (
-                SELECT 1
-                FROM sportsync.blocked_users b
-                WHERE b.user_email = %s
-                AND b.blocked_email = e.owner_email
-            )
-            ORDER BY e.id
+            SELECT id, sport, date, time, location, age_range, is_owner
+            FROM (
+                SELECT DISTINCT ON (
+                    e.owner_email, e.sport, e.date,
+                    e.time, e.location, e.age_range
+                )
+                    e.id, e.sport, e.date, e.time,
+                    e.location, e.age_range,
+                    COALESCE(e.owner_email = %s, FALSE) AS is_owner
+                FROM sportsync.events e
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM sportsync.blocked_users b
+                    WHERE b.user_email = %s
+                    AND b.blocked_email = e.owner_email
+                )
+                ORDER BY e.owner_email, e.sport, e.date,
+                         e.time, e.location, e.age_range, e.id
+            ) AS unique_events
+            ORDER BY id
             """,
-            (user,),
+            (user, user),
         ).fetchall()
 
 

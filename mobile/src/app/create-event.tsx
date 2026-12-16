@@ -1,6 +1,6 @@
 ﻿
  // serves: REQ-003
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity,
   ScrollView, StyleSheet, Alert
@@ -24,11 +24,19 @@ export default function CreateEventScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
 
   const [sport, setSport] = useState('Triatlon');
-  const [date, setDate] = useState('2026-11-07');
+  const [date, setDate] = useState(() => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+});
   const [time, setTime] = useState('10:00');
   const [location, setLocation] = useState('Bakırköy');
   const [age, setAge] = useState('18-25');
   const [created, setCreated] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const creatingRef = useRef(false);
   const [events, setEvents] = useState<any[]>([]);
 const [reportReasons, setReportReasons] = useState<Record<number, string>>({});
 async function loadEvents() {
@@ -154,6 +162,8 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
 
 
   async function createEvent() {
+  if (creatingRef.current) return;
+
   if (!sport || !date.trim() || !time.trim() || !location.trim()) {
     Alert.alert(
       'Eksik bilgi',
@@ -166,6 +176,9 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
     Alert.alert('Hata', 'Oturum bulunamadı. Tekrar giriş yap.');
     return;
   }
+
+  creatingRef.current = true;
+  setCreating(true);
 
   try {
     const response = await fetch(`${API_URL}/events`, {
@@ -199,6 +212,9 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
     Alert.alert('Başarılı', 'Etkinlik sunucuya kaydedildi!');
   } catch {
     Alert.alert('Bağlantı hatası', 'Sunucuya bağlanılamadı.');
+  } finally {
+    creatingRef.current = false;
+    setCreating(false);
   }
 }
 
@@ -254,7 +270,7 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
             style={styles.input}
             value={date}
             onChangeText={setDate}
-            placeholder="2026-11-07"
+            placeholder="YYYY-AA-GG"
           />
 
           <Text style={styles.label}>Saat (SS:DD)</Text>
@@ -289,8 +305,14 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
             ))}
           </View>
 
-          <TouchableOpacity style={styles.button} onPress={createEvent}>
-            <Text style={styles.buttonText}>Etkinlik Oluştur</Text>
+          <TouchableOpacity
+            style={[styles.button, creating && { opacity: 0.6 }]}
+            onPress={createEvent}
+            disabled={creating}
+          >
+            <Text style={styles.buttonText}>
+              {creating ? 'Kaydediliyor...' : 'Etkinlik Oluştur'}
+            </Text>
           </TouchableOpacity>
         </View>
       )}
@@ -320,8 +342,10 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
       <Text style={styles.detail}>
         Konum: {event.location}
       </Text>
-
-      {token && (
+<Text style={styles.detail}>
+  Yaş aralığı: {event.age_range}
+</Text>
+      {token && event.is_owner === false && (
         <View style={{ gap: 10, marginTop: 12 }}>
           <TextInput
             style={styles.input}
