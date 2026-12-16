@@ -15,6 +15,42 @@ type ChatAnswer = {
   answer: string;
 };
 
+
+function FormattedAnswer({ answer }: { answer: string }) {
+  return (
+    <View style={{ gap: 5 }}>
+      {answer.split(/\r?\n/).map((line, index) => {
+        const heading = line.match(/^#{1,6}\s+(.+)$/);
+        const content = heading
+          ? heading[1]
+          : line.replace(/^\s*[-*]\s+/, '\u2022 ');
+
+        return (
+          <Text
+            key={index}
+            style={{
+              fontSize: heading ? 19 : 16,
+              fontWeight: heading ? 'bold' : 'normal',
+              lineHeight: 24,
+              color: '#1E293B',
+            }}
+          >
+            {content.split(/(\*\*.+?\*\*)/g).map((part, i) =>
+              part.startsWith('**') && part.endsWith('**') ? (
+                <Text key={i} style={{ fontWeight: 'bold' }}>
+                  {part.slice(2, -2)}
+                </Text>
+              ) : (
+                <Text key={i}>{part}</Text>
+              )
+            )}
+          </Text>
+        );
+      })}
+    </View>
+  );
+}
+
 export default function ChatScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const [message, setMessage] = useState('');
@@ -185,7 +221,7 @@ if (!aiConsent) {
           <Text>{item.message}</Text>
 
           <Text style={{ fontWeight: 'bold' }}>AI answer</Text>
-          <Text>{item.answer}</Text>
+          <FormattedAnswer answer={item.answer} />
           <TextInput
   placeholder="Bildirim gerekçesini yaz..."
   value={reportReason}

@@ -1,4 +1,3 @@
-
 import { Stack } from 'expo-router';
 
 export default function RootLayout() {
@@ -10,11 +9,19 @@ export default function RootLayout() {
       />
       <Stack.Screen
         name="create-event"
-        options={{ title: 'Etkinlik Oluştur' }}
+        options={{ title: 'Etkinlikler' }}
+      />
+      <Stack.Screen
+        name="agenda"
+        options={{ title: 'Antrenman Ajandas?' }}
+      />
+      <Stack.Screen
+        name="chat"
+        options={{ title: 'SportSync AI' }}
       />
       <Stack.Screen
         name="explore"
-        options={{ title: 'Explore' }}
+        options={{ title: 'Ke?fet' }}
       />
     </Stack>
   );
