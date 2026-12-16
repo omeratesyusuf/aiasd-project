@@ -171,17 +171,45 @@ def dismiss_report(report_id):
 
 def remove_event(event_id):
     with get_connection() as conn:
-        result = conn.execute(
-            "DELETE FROM sportsync.events WHERE id = %s RETURNING id",
+        event = conn.execute(
+            "SELECT owner_email FROM sportsync.events WHERE id = %s",
             (event_id,),
         ).fetchone()
 
-        if result is None:
+        if event is None:
             return False
 
         conn.execute(
-            "UPDATE sportsync.event_reports SET status = 'removed' WHERE event_id = %s",
+            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+            (event["owner_email"],),
+        )
+
+        removed = conn.execute(
+            """
+            DELETE FROM sportsync.events AS e
+            USING sportsync.events AS target
+            WHERE target.id = %s
+              AND e.owner_email = target.owner_email
+              AND e.sport = target.sport
+              AND e.date = target.date
+              AND e.time = target.time
+              AND e.location = target.location
+              AND e.age_range = target.age_range
+            RETURNING e.id
+            """,
             (event_id,),
+        ).fetchall()
+
+        if not removed:
+            return False
+
+        conn.execute(
+            """
+            UPDATE sportsync.event_reports
+            SET status = 'removed'
+            WHERE event_id = ANY(%s)
+            """,
+            ([row["id"] for row in removed],),
         )
 
         return True
