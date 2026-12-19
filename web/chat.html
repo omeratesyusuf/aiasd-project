@@ -73,6 +73,8 @@
 
     <main>
         <h1>SportSync AI</h1>
+        <p><strong>Günlük mesaj sınırı: 20 mesaj</strong></p>
+
         <p>Spor ve antrenman sorularını sor.</p>
 
 <section style="border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px;">
@@ -140,15 +142,49 @@ aiConsent.addEventListener("change", () => {
             loginAgain();
         }
 
+
+        function renderMarkdown(container, answer) {
+            for (const line of String(answer || "").split(/\r?\n/)) {
+                if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+                    container.appendChild(document.createElement("hr"));
+                    continue;
+                }
+
+                const heading = line.match(/^#{1,6}\s+(.+)$/);
+                const element = document.createElement(heading ? "h3" : "div");
+                const content = heading
+                    ? heading[1]
+                    : line.replace(/^\s*[-*]\s+/, "\u2022 ");
+
+                for (const part of content.split(/(\*\*.+?\*\*)/g)) {
+                    if (part.startsWith("**") && part.endsWith("**")) {
+                        const bold = document.createElement("strong");
+                        bold.textContent = part.slice(2, -2);
+                        element.appendChild(bold);
+                    } else {
+                        element.appendChild(document.createTextNode(part));
+                    }
+                }
+
+                container.appendChild(element);
+            }
+        }
+
         function addAnswer(question, answer) {
+
             const card = document.createElement("div");
             card.className = "answer";
 
             const questionText = document.createElement("p");
             questionText.textContent = "Sen: " + question;
 
-            const answerText = document.createElement("p");
-            answerText.textContent = "AI answer: " + answer;
+
+            const answerText = document.createElement("div");
+            const answerLabel = document.createElement("strong");
+            answerLabel.textContent = "AI answer";
+            answerText.appendChild(answerLabel);
+            renderMarkdown(answerText, answer);
+
 
             const reportButton = document.createElement("button");
             reportButton.className = "report";

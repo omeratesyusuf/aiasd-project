@@ -62,6 +62,39 @@ def test_event_owner_flag():
         response = client.get("/events", headers=headers)
         assert response.status_code == 200
 
-        event = next(item for item in response.json()["events"] if item["id"] == event_id)
+        matching = [
+            item for item in response.json()["events"]
+            if item["location"] == PAYLOAD["location"]
+        ]
+        assert len(matching) == 1
+        event = matching[0]
+        if expected:
+            assert event["id"] == event_id
 
         assert event["is_owner"] is expected
+
+
+def test_identical_events_are_listed_once():
+    headers_a = auth_header_for_tests(client, "dedup_a@example.com")
+    headers_b = auth_header_for_tests(client, "dedup_b@example.com")
+    payload = {**PAYLOAD, "location": "Unique Listing Test"}
+
+    first = client.post("/events", headers=headers_a, json=payload)
+    second = client.post("/events", headers=headers_b, json=payload)
+
+    assert first.status_code == 201
+    assert second.status_code == 201
+    assert first.json()["id"] != second.json()["id"]
+
+    for headers, created in [(headers_a, first), (headers_b, second)]:
+        response = client.get("/events", headers=headers)
+        assert response.status_code == 200
+
+        matching = [
+            item for item in response.json()["events"]
+            if item["location"] == payload["location"]
+        ]
+
+        assert len(matching) == 1
+        assert matching[0]["id"] == created.json()["id"]
+        assert matching[0]["is_owner"] is True

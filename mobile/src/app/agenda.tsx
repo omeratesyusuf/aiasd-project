@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
+import { sportLabel } from '../constants/sport-labels';
+
 const API_URL = 'https://aiasd-project-q9rz.onrender.com';
 
 type Training = {
@@ -58,7 +60,7 @@ export default function AgendaScreen() {
       <Text style={styles.title}>Antrenmanlarım</Text>
 
       <Text style={styles.subtitle}>
-        {sport === 'triathlon' ? 'Triatlon' : sport}
+        {sportLabel(sport || '')}
       </Text>
 
       {loading ? (

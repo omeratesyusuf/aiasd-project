@@ -1,4 +1,5 @@
-﻿
+import { sportLabel } from '../constants/sport-labels';
+
  // serves: REQ-003
 import React, { useRef, useState } from 'react';
 import {
@@ -331,7 +332,7 @@ Alert.alert('Başarılı', 'Kullanıcı engellendi.');
   {events.map((event, index) => (
     <View key={event.id ?? index} style={styles.card}>
       <Text style={styles.detail}>
-        Spor: {event.sport}
+        Spor: {sportLabel(event.sport)}
       </Text>
       <Text style={styles.detail}>
         Tarih: {event.date}

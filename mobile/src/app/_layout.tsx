@@ -5,7 +5,7 @@ export default function RootLayout() {
     <Stack>
       <Stack.Screen
         name="index"
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: 'Ana Sayfa' }}
       />
       <Stack.Screen
         name="create-event"
@@ -13,7 +13,7 @@ export default function RootLayout() {
       />
       <Stack.Screen
         name="agenda"
-        options={{ title: 'Antrenman Ajandas?' }}
+        options={{ title: 'Antrenman Ajandası' }}
       />
       <Stack.Screen
         name="chat"
@@ -21,7 +21,7 @@ export default function RootLayout() {
       />
       <Stack.Screen
         name="explore"
-        options={{ title: 'Ke?fet' }}
+        options={{ title: 'Keşfet' }}
       />
     </Stack>
   );

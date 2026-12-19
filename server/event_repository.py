@@ -51,7 +51,7 @@ def list_events(user=None):
             SELECT id, sport, date, time, location, age_range, is_owner
             FROM (
                 SELECT DISTINCT ON (
-                    e.owner_email, e.sport, e.date,
+                    e.sport, e.date,
                     e.time, e.location, e.age_range
                 )
                     e.id, e.sport, e.date, e.time,
@@ -64,8 +64,9 @@ def list_events(user=None):
                     WHERE b.user_email = %s
                     AND b.blocked_email = e.owner_email
                 )
-                ORDER BY e.owner_email, e.sport, e.date,
-                         e.time, e.location, e.age_range, e.id
+                ORDER BY e.sport, e.date,
+                         e.time, e.location, e.age_range,
+                         is_owner DESC, e.id
             ) AS unique_events
             ORDER BY id
             """,

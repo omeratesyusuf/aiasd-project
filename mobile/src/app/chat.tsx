@@ -20,6 +20,19 @@ function FormattedAnswer({ answer }: { answer: string }) {
   return (
     <View style={{ gap: 5 }}>
       {answer.split(/\r?\n/).map((line, index) => {
+        if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+          return (
+            <View
+              key={index}
+              style={{
+                height: 1,
+                backgroundColor: '#CBD5E1',
+                marginVertical: 8,
+              }}
+            />
+          );
+        }
+
         const heading = line.match(/^#{1,6}\s+(.+)$/);
         const content = heading
           ? heading[1]
@@ -157,6 +170,9 @@ if (!aiConsent) {
         SportSync AI
       </Text>
       <Text>Spor ve antrenman sorularını sor.</Text>
+      <Text style={{ color: '#475569', fontWeight: '600' }}>
+        Günlük mesaj sınırı: 20 mesaj
+      </Text>
 
       <View
         style={{

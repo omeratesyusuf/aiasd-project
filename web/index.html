@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -50,10 +50,12 @@
         <button onclick="logout()">Çıkış Yap</button>
 
         <ul id="sports"></ul>
+<section id="agenda" aria-live="polite"></section>
         <p id="message" role="status"></p>
     </div>
 
-    <script>
+    <script src="/web/sport-labels.js"></script>
+<script>
         const token = sessionStorage.getItem("token");
 
         if (!token) {
@@ -95,15 +97,66 @@
 
                 data.sports.forEach(sport => {
                     const item = document.createElement("li");
-                    item.textContent = sport;
+                    item.textContent = sportLabel(sport);
+
+                    const button = document.createElement("button");
+                    button.textContent = "Ajandayı Gör";
+                    button.style.marginLeft = "12px";
+                    button.addEventListener("click", () => loadAgenda(sport));
+                    item.appendChild(button);
                     list.appendChild(item);
+
                 });
             } catch (error) {
                 message.textContent = "Sunucuya bağlanılamadı.";
             }
         }
 
+
+        async function loadAgenda(sport) {
+            const panel = document.getElementById("agenda");
+            panel.textContent = "Ajanda yükleniyor...";
+
+            try {
+                const response = await fetch(
+                    "/sports/" + encodeURIComponent(sport) + "/agenda",
+                    { headers: { Authorization: "Bearer " + token } }
+                );
+
+                if (response.status === 401) {
+                    logout();
+                    return;
+                }
+
+                if (!response.ok) throw new Error("Agenda error");
+
+                const data = await response.json();
+                panel.replaceChildren();
+
+                const title = document.createElement("h2");
+                title.textContent = sportLabel(sport) + " Antrenman Ajandası";
+                panel.appendChild(title);
+
+                const list = document.createElement("ul");
+
+                for (const entry of data.agenda || []) {
+                    const item = document.createElement("li");
+                    item.textContent = entry.day + ": " + entry.training;
+                    list.appendChild(item);
+                }
+
+                if (!list.children.length) {
+                    panel.append("Antrenman programı bulunamadı.");
+                } else {
+                    panel.appendChild(list);
+                }
+            } catch {
+                panel.textContent = "Ajanda yüklenemedi.";
+            }
+        }
+
         function logout() {
+
             sessionStorage.removeItem("token");
             window.location.replace("/web/login.html");
         }

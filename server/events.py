@@ -125,17 +125,29 @@ def list_events(
         return {"events": event_repository.list_events(user)}
 
     blocked = blocked_users.get(user, set())
+    unique = {}
+
+    for event in events:
+        owner = event_owners.get(event["id"])
+
+        if owner in blocked:
+            continue
+
+        is_owner = user is not None and owner == user
+        key = tuple(
+            event[field]
+            for field in ("sport", "date", "time", "location", "age_range")
+        )
+
+        if key not in unique or (
+            is_owner and not unique[key]["is_owner"]
+        ):
+            unique[key] = {**event, "is_owner": is_owner}
 
     return {
-        "events": [
-            {
-                **event,
-                "is_owner": (user is not None and event_owners.get(event["id"]) == user),
-            }
-            for event in events
-            if event_owners.get(event["id"]) not in blocked
-        ]
+        "events": sorted(unique.values(), key=lambda event: event["id"])
     }
+
 
 
 class EventReportRequest(BaseModel):

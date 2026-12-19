@@ -7,7 +7,7 @@ from server.main import app
 client = TestClient(app)
 
 
-def create_test_event(headers):
+def create_test_event(headers, location="Bakirkoy"):
     response = client.post(
         "/events",
         headers=headers,
@@ -15,7 +15,7 @@ def create_test_event(headers):
             "sport": "football",
             "date": "2026-12-20",
             "time": "10:00",
-            "location": "Bakirkoy",
+            "location": location,
             "age_range": "18-25",
         },
     )
@@ -90,9 +90,9 @@ def test_block_event_owner():
     viewer = auth_header_for_tests(client, "blocking-viewer@example.com")
     other = auth_header_for_tests(client, "other-owner@example.com")
 
-    event_id = create_test_event(owner)
-    second_event_id = create_test_event(owner)
-    other_event_id = create_test_event(other)
+    event_id = create_test_event(owner, "Block Test Location A")
+    second_event_id = create_test_event(owner, "Block Test Location B")
+    other_event_id = create_test_event(other, "Block Test Location C")
 
     response = client.post(
         f"/events/{event_id}/block",
@@ -115,7 +115,10 @@ def test_block_event_owner():
     response = client.get("/events", headers=other)
 
     assert response.status_code == 200
-    assert event_id in {event["id"] for event in response.json()["events"]}
+    visible_ids = {event["id"] for event in response.json()["events"]}
+    assert event_id in visible_ids
+    assert second_event_id in visible_ids
+    assert other_event_id in visible_ids
 
 
 def test_cannot_block_self():
