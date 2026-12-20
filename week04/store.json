@@ -1,72 +1,76 @@
 {
-  "_how_to_fill_this_in": [
-    "Your path to the store, one step at a time. This file stays in week04/ for the rest of the term, as requirements.json stays in week02/: you add the later steps to it in Weeks 6, 8, 9, 10 and 11.",
-    "store: the store that you named in PROPOSAL.md §12, written as 'Google Play', 'Huawei AppGallery', 'Samsung Galaxy Store' or 'Apple App Store'. If you change your mind, change it here and in §12, and add a line to the Change log.",
-    "S1 is your developer account, due this Saturday. Apply in the lecture or on the same day: the identity check takes from one day to a week, and no later step can start without it.",
-    "date: the day you applied, written as 2026-10-13.",
-    "developer_name: the developer name that the store will show under your app.",
-    "status: 'applied' while the store is still checking you, and 'verified' once it has accepted you. 'applied' is enough for this week; change it when the answer comes.",
-    "evidence: the file name of a screenshot of your developer console, or of your application, saved in week04/ (for example week04/store_s1.png). Cover your address, your ID number and any card details before you save it.",
-    "Never write a password, a card number or an ID number in this file or anywhere else in the repository.",
-    "You may delete this block once you have read it; the checker ignores it."
-  ],
-  "store": "Apple App Store",
-  "S1": {
-    "date": "2026-10-17",
-    "developer_name": "Ömer Yusuf Ateş",
-    "status": "applied",
-    "evidence": "apple-basvuru.png"
-  },
-  "S2": {
-    "date": "2026-10-31",
-    "app_name": "SportSync",
-    "package": "com.omerates.sportsync",
-    "evidence": "apple-s2.png"
-  },
-  "S3": {
-    "date": "2026-11-21",
-    "track": "TestFlight",
-    "version": "1.0.0 (2)",
-    "classmate_testers": [
-      "240501020",
-      "230501027",
-      "230501028",
-      "220501003",
-      "240501005",
-      "240501019"
-    ],
-    "other_testers": [
-      "Emir Ahmet Başdemir",
-      "Sude Gündoğan",
-      "Berke Aday",
-      "Berke Yağız Kalafat",
-      "Şifa Bektaş",
-      "İkranur Rogob"
-    ],
-    "privacy_url": "https://github.com/omeratesyusuf/aiasd-project/blob/main/PRIVACY.md",
-    "evidence": "testflight-s3.png"
-  },
-  "S4": {
-    "date": "2026-11-28",
-    "track": "TestFlight",
-    "version": "1.0.0 (7)",
-    "testers_in_lecture": [],
-    "testers_outside": [],
-    "bugs": 0,
-    "fixed": 0
-  },
-  "S5": {
-    "date": "2026-12-16",
-    "version": "1.0.1 (13)",
-    "status": "approved",
-    "screenshots": 2,
-    "privacy_url": "https://aiasd-project-q9rz.onrender.com/web/privacy.html",
-    "evidence": "apple-s5-build13.png"
-  },
-  "S6": {
-    "date": "2026-12-16",
-    "version": "1.0.1 (13)",
-    "store_url": "https://apps.apple.com/tr/app/id6829167784",
-    "evidence": "apple-s6.png"
-  }
+    "_how_to_fill_this_in":  [
+                                 "Your path to the store, one step at a time. This file stays in week04/ for the rest of the term, as requirements.json stays in week02/: you add the later steps to it in Weeks 6, 8, 9, 10 and 11.",
+                                 "store: the store that you named in PROPOSAL.md §12, written as \u0027Google Play\u0027, \u0027Huawei AppGallery\u0027, \u0027Samsung Galaxy Store\u0027 or \u0027Apple App Store\u0027. If you change your mind, change it here and in §12, and add a line to the Change log.",
+                                 "S1 is your developer account, due this Saturday. Apply in the lecture or on the same day: the identity check takes from one day to a week, and no later step can start without it.",
+                                 "date: the day you applied, written as 2026-10-13.",
+                                 "developer_name: the developer name that the store will show under your app.",
+                                 "status: \u0027applied\u0027 while the store is still checking you, and \u0027verified\u0027 once it has accepted you. \u0027applied\u0027 is enough for this week; change it when the answer comes.",
+                                 "evidence: the file name of a screenshot of your developer console, or of your application, saved in week04/ (for example week04/store_s1.png). Cover your address, your ID number and any card details before you save it.",
+                                 "Never write a password, a card number or an ID number in this file or anywhere else in the repository.",
+                                 "You may delete this block once you have read it; the checker ignores it."
+                             ],
+    "store":  "Apple App Store",
+    "S1":  {
+               "date":  "2026-10-17",
+               "developer_name":  "Ömer Yusuf Ateş",
+               "status":  "applied",
+               "evidence":  "apple-basvuru.png"
+           },
+    "S2":  {
+               "date":  "2026-10-31",
+               "app_name":  "SportSync",
+               "package":  "com.omerates.sportsync",
+               "evidence":  "apple-s2.png"
+           },
+    "S3":  {
+               "date":  "2026-11-21",
+               "track":  "TestFlight",
+               "version":  "1.0.0 (2)",
+               "classmate_testers":  [
+                                         "240501020",
+                                         "230501027",
+                                         "230501028",
+                                         "220501003",
+                                         "240501005",
+                                         "240501019"
+                                     ],
+               "other_testers":  [
+                                     "Emir Ahmet Başdemir",
+                                     "Sude Gündoğan",
+                                     "Berke Aday",
+                                     "Berke Yağız Kalafat",
+                                     "Şifa Bektaş",
+                                     "İkranur Rogob"
+                                 ],
+               "privacy_url":  "https://github.com/omeratesyusuf/aiasd-project/blob/main/PRIVACY.md",
+               "evidence":  "testflight-s3.png"
+           },
+    "S4":  {
+               "date":  "2026-11-28",
+               "track":  "TestFlight",
+               "version":  "1.0.0 (7)",
+               "testers_in_lecture":  [
+
+                                      ],
+               "testers_outside":  [
+
+                                   ],
+               "bugs":  0,
+               "fixed":  0
+           },
+    "S5":  {
+               "date":  "2026-12-19",
+               "version":  "1.0.2 (14)",
+               "status":  "approved",
+               "screenshots":  2,
+               "privacy_url":  "https://aiasd-project-q9rz.onrender.com/web/privacy.html",
+               "evidence":  "apple-s5-build14.png"
+           },
+    "S6":  {
+               "date":  "2026-12-19",
+               "version":  "1.0.2 (14)",
+               "store_url":  "https://apps.apple.com/tr/app/id6829167784",
+               "evidence":  "apple-s6-build14.png"
+           }
 }
