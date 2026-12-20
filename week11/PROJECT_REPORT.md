@@ -1,14 +1,6 @@
 # Project report / Proje raporu
 
-<!--
-Write the report in the language of your section, 800 to 1,500 words (ASSIGNMENT_11 §5.6). Every number and date
-must match the records in your repository. You must write parts 7 and 8 yourself, without any AI help.
 
-Raporu şubenin dilinde yaz, 800–1.500 kelime (ASSIGNMENT_11 §5.6). Her sayı ve tarih repo'ndaki kayıtlarla
-uyuşmalıdır. 7. ve 8. bölümleri yapay zeka yardımı olmadan kendin yazmalısın.
-
-Delete the comments when you are done. / Bitirince yorumları sil.
--->
 
 ## 1. The product
 
@@ -100,9 +92,9 @@ Yayınlama sürecinde Apple incelemeleri, uygulama retleri ve e-posta servisinde
 
 19 Aralık 2026 tarihinde öğretim üyesinin geri bildirimleri doğrultusunda SportSync 1.0.2 (Build 14) sürümünü hazırladım ve App Store Connect'e yükledim. Bu sürüm 19 Aralık 2026 tarihinde Apple tarafından onaylandı ve App Store üzerinden yayınlandı.
 
-**App Store bağlantısı:** https://apps.apple.com/tr/app/id6829167784##
- 
-7. My use of AI assistants
+**App Store bağlantısı:** https://apps.apple.com/tr/app/id6829167784
+
+## 7. My use of AI assistants
 
 Proje geliştirme sürecinde yapay zekâ ile fikir alışverişinde bulundum ve karşılaştığım bazı hataların tespit edilmesi ve düzeltilmesi konusunda destek aldım.
 
